@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Growth Agency Landing</title>
+<meta name="claude:search" content="A one-page website for a productized growth agency that runs TikTok Ads, Meta Ads and automated email as one system. It has a drawn route showing how a stranger becomes a booked customer, a 7-day launch plan, pricing tiers, a list of the tools the agency uses with affiliate disclosure, FAQs and a free-audit request form. Pale pink ground, dark ink, teal and claret accents, newspaper-style type.">
+<meta name="description" content="TikTok Ads, Meta Ads and automated email installed as one system in 7 days, so paid clicks turn into booked customers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a confident local-business agency site, plain and specific
+   IDEA a transit route map: a stranger rides from TikTok to Meta to email and gets off at "booked"
+   PICTURE the route drawn large in the hero, three stations and a token travelling to the booking
+   COLOUR pale pink ground, near-black ink, teal for the route, claret for the one action
+   TYPE Libre Franklin 800 display + Libre Franklin text
+   LAYOUT laptop: title band over a full-width route; phone: title, route turned vertical, button */
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f6ece8);--soft:light-dark(#5a4f4b,#c9b9b2);--teal:light-dark(#0d7680,#3fb6bf);--claret:light-dark(#990f3d,#e0507f);--panel:light-dark(#fff5f2,#271d19);--line:light-dark(#e8bfb4,#4a3a33);--deep:light-dark(#1a1817,#0f0b09)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.note{background:var(--deep);color:#f6ece8;font-size:14px;padding:8px 16px;text-align:center}
+.note[hidden]{display:none}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px)}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+nav a.l{text-decoration:none;font-size:15px;color:var(--soft)}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:6px;background:var(--claret);color:#fff;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,58px);max-width:16ch}
+h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:12px}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 12px;max-width:66ch}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--soft);max-width:54ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px 48px;align-items:end;padding-bottom:12px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.fig{position:relative;min-height:300px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Libre Franklin",system-ui,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:16px;margin-top:20px;border-top:2px solid var(--ink);padding-top:16px}
+.facts b{display:block;font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.facts span{color:var(--soft);font-size:15px}
+.dark{background:var(--deep);color:#f6ece8}
+.dark .lead,.dark .muted{color:#c9b9b2}
+.days{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0;border-top:1px solid #4a3a33}
+.days li{padding:16px 16px 16px 0;border-bottom:1px solid #4a3a33}
+.days b{display:block;font-size:30px;font-weight:800;color:#3fb6bf;line-height:1}
+.days strong{display:block;margin:6px 0 4px}
+.days span{color:#c9b9b2;font-size:15px}
+.chan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px}
+.chan div{border-top:4px solid var(--teal);padding-top:14px}
+.chan div:last-child{border-color:var(--claret)}
+.chan p{color:var(--soft);font-size:16px}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.tier{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column}
+.tier.pick{border:2px solid var(--claret)}
+.price{font-size:30px;font-weight:800;letter-spacing:-.02em;margin:8px 0 2px;white-space:nowrap}
+.per{color:var(--soft);font-size:14px;margin-bottom:12px}
+.tier ul{margin:0 0 16px;padding-left:18px;font-size:15px}
+.tier li{margin-bottom:6px}
+.tier .terms{margin-top:auto;font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:10px}
+.small{font-size:14px;color:var(--soft)}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}
+.tools h3{font-size:17px;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:4px}
+.tools ul{list-style:none;margin:0;padding:0}
+.tools li{padding:10px 0;border-bottom:1px solid var(--line)}
+.tools a{font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:28px}
+.tools a:hover{color:var(--teal)}
+.tools a::after{content:"\2197";font-size:13px;color:var(--soft)}
+.tools span{display:block;font-size:14px;color:var(--soft)}
+.disc{margin-top:20px;font-size:14px;color:var(--soft);max-width:80ch}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:16px}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;list-style-position:outside}
+details p{color:var(--soft);font-size:16px}
+.audit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+form{display:grid;gap:14px;background:var(--panel);color:var(--ink);border-radius:8px;padding:24px}
+label{display:grid;gap:6px;font-size:15px;font-weight:600}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.msg{font-size:15px;min-height:1.5em}
+.msg.err{color:var(--claret)}
+.msg.ok{color:var(--teal)}
+.points{margin:16px 0 0;padding-left:20px}
+.points li{margin-bottom:8px}
+footer{border-top:2px solid var(--ink)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:24px}
+footer p,footer li{font-size:15px;color:var(--soft)}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin-bottom:6px}
+@media(max-width:980px){.tiers,.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero,.audit,.faq,footer .wrap{grid-template-columns:minmax(0,1fr)}.chan{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}}
+@media(max-width:600px){.tiers,.tools{grid-template-columns:minmax(0,1fr)}.fig{min-height:420px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.token{display:none}}
+</style>
+</head>
+<body>
+<div class="note" id="sampleNote">Sample business name and contact details. Edit the CONFIG block near the end of this file before you publish.</div>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" data-c="name">Northline Growth</a>
+    <a class="l" href="#how">How it works</a>
+    <a class="l" href="#pricing">Pricing</a>
+    <a class="l" href="#tools">Tools we use</a>
+    <a class="l" href="#faq">FAQ</a>
+    <a class="btn" href="#audit">Get a free audit</a>
+  </div>
+</nav>
+
+<header class="band" id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Paid clicks that keep paying you back</h1>
+      </div>
+      <div>
+        <p class="lead">We install TikTok Ads, Meta Ads and automated email as one system for <span data-c="vertical">local service businesses</span>. It captures leads from day one and follows up until they book.</p>
+        <div class="cta">
+          <a class="btn" href="#audit">Get a free 2-minute audit</a>
+          <a class="btn ghost" href="#pricing">See pricing</a>
+        </div>
+      </div>
+    </div>
+    <div class="fig" id="route" role="img" aria-label="Route from TikTok discovery to Meta conversion to email follow-up, ending at a booked customer"></div>
+    <div class="facts">
+      <div><b>7 days</b><span>from signed proposal to live campaigns</span></div>
+      <div><b>3 channels</b><span>built to work together, not as separate projects</span></div>
+      <div><b>You own it</b><span>your ad accounts, pixels and customer list stay yours</span></div>
+      <div><b>Weekly</b><span>a short video report every Friday</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="system">
+  <div class="wrap">
+    <h2>One system, three jobs</h2>
+    <p class="lead">Most agencies send paid clicks to a homepage and stop there. We connect every channel so nobody who shows interest slips away.</p>
+    <div class="chan">
+      <div><h3>TikTok Ads: get noticed</h3><p>Native 9:16 videos with a strong hook in the first 3 seconds. Well-performing organic posts get boosted as Spark Ads so they keep their likes and comments.</p></div>
+      <div><h3>Meta Ads: turn interest into leads</h3><p>Sales or lead campaigns on Facebook and Instagram with broad targeting, letting the creative find your buyers. Server-side tracking (Conversions API) keeps the data clean.</p></div>
+      <div><h3>Email: follow up until they book</h3><p>A welcome series and a booking-recovery sequence run automatically. Your list becomes an asset that sells without more ad spend.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="how">
+  <div class="wrap">
+    <h2>Live in 7 days</h2>
+    <p class="lead">A fixed launch plan, the same for every client. You sign off each step.</p>
+    <ol class="days">
+      <li><b>1</b><strong>Onboarding</strong><span>Intake form, brand assets, partner access to your ad and email accounts.</span></li>
+      <li><b>2</b><strong>Tracking</strong><span>Meta Pixel + Conversions API, TikTok Pixel + Events API, email domain authentication.</span></li>
+      <li><b>3</b><strong>Landing page</strong><span>One offer, one clear call to action, a form synced to your email list.</span></li>
+      <li><b>4</b><strong>Email flows</strong><span>Welcome series and abandoned booking recovery switched on.</span></li>
+      <li><b>5</b><strong>Creative</strong><span>Vertical videos and direct-response statics, scripted and edited.</span></li>
+      <li><b>6</b><strong>Launch</strong><span>Meta and TikTok campaigns go live.</span></li>
+      <li><b>7+</b><strong>Optimize</strong><span>Weekly: cut what's expensive, test 2 new hooks, send 1 to 2 emails, Friday report.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="lead">Ad spend is paid by you, straight to Meta and TikTok. It never passes through us.</p>
+    <div class="tiers">
+      <div class="tier">
+        <h3>30-day pilot</h3>
+        <div class="price">$750–$1,500</div><div class="per">one-time</div>
+        <ul><li>Meta + email build</li><li>30 days of management</li><li>Credited to month 2 if you continue</li></ul>
+        <p class="terms">Paid upfront at signing.</p>
+      </div>
+      <div class="tier pick">
+        <h3>Core</h3>
+        <div class="price">$1,500–$2,500</div><div class="per">per month + setup</div>
+        <ul><li>Meta Ads + email</li><li>Weekly optimization</li><li>2 new hooks a week</li><li>Friday video report</li></ul>
+        <p class="terms">Setup and month 1 upfront, then autopay on the 1st. 3-month minimum.</p>
+      </div>
+      <div class="tier">
+        <h3>Growth</h3>
+        <div class="price">$2,500–$3,500</div><div class="per">per month + setup</div>
+        <ul><li>Everything in Core</li><li>TikTok Ads</li><li>6–8 new videos a month</li></ul>
+        <p class="terms">For ad budgets of $3,000+ a month.</p>
+      </div>
+      <div class="tier">
+        <h3>Hybrid</h3>
+        <div class="price">$1,000–$1,500</div><div class="per">per month + performance fee</div>
+        <ul><li>Core scope</li><li>Fee per qualified appointment, or 5–10% of attributed revenue</li></ul>
+        <p class="terms">"Qualified" is defined in writing before we start.</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top:16px">Pay by card or bank transfer (ACH). Annual prepay: 10% off.</p>
+  </div>
+</section>
+
+<section class="band" id="tools" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Tools we use</h2>
+    <p class="lead">The software behind every launch. Clients set up their own accounts on these, so everything stays in their name.</p>
+    <div class="tools" id="toolList"></div>
+    <p class="disc" id="disc">Some links above are affiliate links. If you sign up through them, we may earn a commission at no extra cost to you. We recommend tools on fit, not fees.</p>
+  </div>
+</section>
+
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faq">
+      <div>
+        <details><summary>Who owns the ad accounts and data?</summary><p>You do. Ad accounts, pixels and your customer list are set up in your name. We get partner access, which you can remove at any time.</p></details>
+        <details><summary>How much should I spend on ads?</summary><p>We'll set a number on the discovery call based on what a customer is worth to you. TikTok needs about $50 a day to run properly, so it's added only when the budget fits.</p></details>
+        <details><summary>How does billing work?</summary><p>You sign the proposal and pay setup and month 1 in the same step. After that, your card or bank account is billed automatically on the 1st of each month.</p></details>
+      </div>
+      <div>
+        <details><summary>Is there a contract?</summary><p>Retainers have a 3-month minimum, then 30 days' notice to cancel. The pilot is a single 30-day term.</p></details>
+        <details><summary>What do you need from me?</summary><p>About an hour on Day 1 for the intake form and access, raw photos or video of your business, and quick sign-off on each launch step.</p></details>
+        <details><summary>What's in the free audit?</summary><p>A 2-minute screen recording of your website, current ads and sign-up form, pointing out two places you're losing leads. No call needed to get it.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="audit">
+  <div class="wrap audit">
+    <div>
+      <h2>Get a free 2-minute audit</h2>
+      <p class="lead">Send your website and we'll record a short video showing two places you're losing leads.</p>
+      <ul class="points muted">
+        <li>Your website and sign-up flow</li>
+        <li>Your current Meta ads, from the public Ad Library</li>
+        <li>Whether visitors are captured for email follow-up</li>
+      </ul>
+      <p class="muted" style="margin-top:16px">Prefer email? Write to <span data-c="email">hello@example.com</span></p>
+    </div>
+    <form id="auditForm" novalidate>
+      <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
+      <label for="f-biz">Business name<input id="f-biz" name="business" autocomplete="organization" required></label>
+      <label for="f-site">Website<input id="f-site" name="website" type="url" placeholder="https://" inputmode="url" required></label>
+      <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label for="f-spend">Monthly ad spend now
+        <select id="f-spend" name="spend">
+          <option>Not running ads yet</option>
+          <option>Under $1,000</option>
+          <option>$1,000–$3,000</option>
+          <option>Over $3,000</option>
+        </select>
+      </label>
+      <button class="btn" type="submit">Send my audit request</button>
+      <p class="msg" id="formMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <p><b data-c="name" style="color:var(--ink)">Northline Growth</b></p>
+      <p>TikTok Ads, Meta Ads and email systems for <span data-c="vertical">local service businesses</span>.</p>
+      <p>Affiliate disclosure: some tool links on this site earn us a commission at no cost to you.</p>
+    </div>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#tools">Tools we use</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <ul>
+      <li data-c="email">hello@example.com</li>
+      <li data-c="city">Serving clients across the US</li>
+      <li>&copy; <span id="yr"></span> <span data-c="name">Northline Growth</span></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== CONFIG: edit these before you publish ===== */
+const CONFIG = {
+  sample: true,                       // set to false to hide the notice bar at the top
+  name: "Northline Growth",           // your agency name
+  vertical: "local service businesses", // who you serve, e.g. "med spas"
+  email: "hello@example.com",         // your business email
+  city: "Serving clients across the US",
+  formEndpoint: "",                   // a form service URL (e.g. Formspree); empty = ask visitors to email you
+  ref: {                              // paste your referral links here as you get approved
+    ghl:"", skool:"", capcut:"", mailerlite:"", activecampaign:"", klaviyo:"",
+    pandadoc:"", betterproposals:"", notion:"", canva:"", quickbooks:"", wave:"", gumroad:""
+  }
+};
+/* ================================================= */
+
+const TOOLS = [
+  {cat:"Ads and creative", items:[
+    {n:"Meta Ads Manager", u:"Facebook and Instagram campaigns", s:"https://www.facebook.com/business/tools/ads-manager"},
+    {n:"TikTok Ads Manager", u:"TikTok campaigns and Spark Ads", s:"https://ads.tiktok.com"},
+    {n:"CapCut", u:"Editing vertical video ads", s:"https://www.capcut.com", k:"capcut"},
+    {n:"Canva", u:"Static ads and carousels", s:"https://www.canva.com", k:"canva"}]},
+  {cat:"Email and CRM", items:[
+    {n:"GoHighLevel", u:"CRM, landing pages, automations", s:"https://www.gohighlevel.com", k:"ghl"},
+    {n:"Klaviyo", u:"Email for e-commerce brands", s:"https://www.klaviyo.com", k:"klaviyo"},
+    {n:"MailerLite", u:"Simple, low-cost email", s:"https://www.mailerlite.com", k:"mailerlite"},
+    {n:"ActiveCampaign", u:"Email with advanced automation", s:"https://www.activecampaign.com", k:"activecampaign"}]},
+  {cat:"Proposals and billing", items:[
+    {n:"PandaDoc", u:"Proposals and e-signature", s:"https://www.pandadoc.com", k:"pandadoc"},
+    {n:"Better Proposals", u:"Proposals with payment built in", s:"https://betterproposals.io", k:"betterproposals"},
+    {n:"Stripe", u:"Card and ACH payments", s:"https://stripe.com"},
+    {n:"QuickBooks", u:"Bookkeeping", s:"https://quickbooks.intuit.com", k:"quickbooks"},
+    {n:"Wave", u:"Free bookkeeping for small teams", s:"https://www.waveapps.com", k:"wave"}]},
+  {cat:"Operations", items:[
+    {n:"Notion", u:"Checklists and client SOPs", s:"https://www.notion.com", k:"notion"},
+    {n:"Loom", u:"Audits and weekly video reports", s:"https://www.loom.com"},
+    {n:"Skool", u:"Community and training", s:"https://www.skool.com", k:"skool"},
+    {n:"Gumroad", u:"Selling templates and kits", s:"https://gumroad.com", k:"gumroad"}]}
+];
+
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+for (const el of document.querySelectorAll("[data-c]")) {
+  const v = CONFIG[el.dataset.c];
+  if (v) el.textContent = v;
+}
+document.getElementById("sampleNote").hidden = !CONFIG.sample;
+document.getElementById("yr").textContent = new Date().getFullYear();
+if (!CONFIG.sample) document.title = CONFIG.name;
+
+const refOf = t => (t.k && CONFIG.ref[t.k]) || "";
+document.getElementById("toolList").innerHTML = TOOLS.map(g =>
+  `<div><h3>${esc(g.cat)}</h3><ul>${g.items.map(t => {
+    const r = refOf(t);
+    return `<li><a href="${esc(r || t.s)}" target="_blank" rel="${r ? "sponsored noopener" : "noopener"}">${esc(t.n)}</a><span>${esc(t.u)}</span></li>`;
+  }).join("")}</ul></div>`).join("");
+
+/* Hero picture: the route a stranger rides to a booking */
+const fig = document.getElementById("route");
+const NS = "http://www.w3.org/2000/svg";
+const stops = [
+  {t:"TikTok Ads", d:"Gets noticed", c:"var(--teal)"},
+  {t:"Meta Ads", d:"Turns interest into a lead", c:"var(--teal)"},
+  {t:"Email", d:"Follows up automatically", c:"var(--teal)"},
+  {t:"Booked", d:"A paying customer", c:"var(--claret)"}
+];
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const draw = () => {
+  const W = fig.clientWidth, H = fig.clientHeight;
+  if (!W || !H) return;
+  const wide = W >= 600;
+  const pts = stops.map((s, i) => wide
+    ? {x: 70 + i * (W - 140) / 3, y: i % 2 ? H * 0.38 : H * 0.62}
+    : {x: i % 2 ? 88 : 36, y: 40 + i * (H - 90) / 3});
+  let d = `M${pts[0].x} ${pts[0].y}`;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts.at(i - 1), b = pts.at(i);
+    d += wide ? ` C${(a.x + b.x) / 2} ${a.y} ${(a.x + b.x) / 2} ${b.y} ${b.x} ${b.y}`
+              : ` C${a.x} ${(a.y + b.y) / 2} ${b.x} ${(a.y + b.y) / 2} ${b.x} ${b.y}`;
+  }
+  const labels = pts.map((p, i) => {
+    const s = stops.at(i);
+    const below = wide ? (i % 2 === 0) : true;
+    const lx = wide ? p.x : p.x + 30, ly = wide ? (below ? p.y + 50 : p.y - 62) : p.y - 4;
+    const anchor = wide ? "middle" : "start";
+    return `<text x="${lx}" y="${ly}" text-anchor="${anchor}" font-size="${wide ? 19 : 17}" font-weight="800" fill="var(--ink)">${s.t}</text>
+      <text x="${lx}" y="${ly + 21}" text-anchor="${anchor}" font-size="15" fill="var(--soft)">${s.d}</text>`;
+  }).join("");
+  const dots = pts.map((p, i) => {
+    const s = stops.at(i), last = i === pts.length - 1;
+    return `<circle cx="${p.x}" cy="${p.y + 3}" r="${last ? 20 : 17}" fill="var(--ink)" opacity=".12"/>
+      <circle cx="${p.x}" cy="${p.y}" r="${last ? 20 : 17}" fill="var(--bg)" stroke="${s.c}" stroke-width="5"/>
+      <circle cx="${p.x}" cy="${p.y}" r="${last ? 9 : 6}" fill="${s.c}"/>`;
+  }).join("");
+  fig.innerHTML = `<svg xmlns="${NS}" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <path d="${d}" fill="none" stroke="var(--line)" stroke-width="22" stroke-linecap="round"/>
+    <path id="rp" d="${d}" fill="none" stroke="var(--teal)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
+    ${dots}${labels}
+    ${reduce ? "" : `<circle class="token" r="8" fill="var(--claret)"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.85;1" calcMode="linear"><mpath href="#rp"/></animateMotion></circle>`}
+  </svg>`;
+};
+const ro = new ResizeObserver(draw);
+ro.observe(fig);
+
+/* Audit form */
+const form = document.getElementById("auditForm");
+const msg = document.getElementById("formMsg");
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  msg.className = "msg";
+  if (!form.checkValidity()) {
+    msg.className = "msg err";
+    msg.textContent = "Please fill in every field with a valid website and email.";
+    return;
+  }
+  if (!CONFIG.formEndpoint) {
+    msg.className = "msg err";
+    msg.textContent = `This form isn't connected yet. Please email ${CONFIG.email} with your website.`;
+    return;
+  }
+  try {
+    const res = await fetch(CONFIG.formEndpoint, {method:"POST", headers:{Accept:"application/json"}, body:new FormData(form)});
+    if (!res.ok) throw new Error(res.status);
+    form.reset();
+    msg.className = "msg ok";
+    msg.textContent = "Got it. Your audit video will arrive by email.";
+  } catch (err) {
+    msg.className = "msg err";
+    msg.textContent = `Something went wrong sending the form. Please email ${CONFIG.email} instead.`;
+  }
+});
+}
+</script>
+</body>
+</html>

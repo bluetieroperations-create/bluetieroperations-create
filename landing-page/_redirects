@@ -1,0 +1,17 @@
+# Short links: yourdomain.com/go/ghl -> your referral link.
+# Replace each YOUR_..._LINK with the referral link from that program, then redeploy.
+/go/ghl              YOUR_GHL_LINK              302
+/go/skool            YOUR_SKOOL_LINK            302
+/go/capcut           YOUR_CAPCUT_LINK           302
+/go/mailerlite       YOUR_MAILERLITE_LINK       302
+/go/activecampaign   YOUR_ACTIVECAMPAIGN_LINK   302
+/go/klaviyo          YOUR_KLAVIYO_LINK          302
+/go/pandadoc         YOUR_PANDADOC_LINK         302
+/go/betterproposals  YOUR_BETTERPROPOSALS_LINK  302
+/go/notion           YOUR_NOTION_LINK           302
+/go/canva            YOUR_CANVA_LINK            302
+/go/quickbooks       YOUR_QUICKBOOKS_LINK       302
+/go/wave             YOUR_WAVE_LINK             302
+/go/gumroad          YOUR_GUMROAD_LINK          302
+/go/etsy             YOUR_ETSY_LINK             302
+/go/amazon           YOUR_AMAZON_LINK           302
