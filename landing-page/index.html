@@ -98,9 +98,10 @@ footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minm
 footer p,footer li{font-size:15px;color:var(--soft)}
 footer ul{list-style:none;margin:0;padding:0}
 footer li{margin-bottom:6px}
-@media(max-width:980px){.tiers,.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#shopList{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:980px){#shopList,.tiers,.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.hero,.audit,.faq,footer .wrap{grid-template-columns:minmax(0,1fr)}.chan{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}}
-@media(max-width:600px){.tiers,.tools{grid-template-columns:minmax(0,1fr)}.fig{min-height:420px}}
+@media(max-width:600px){#shopList,.tiers,.tools{grid-template-columns:minmax(0,1fr)}.fig{min-height:420px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.token{display:none}}
 </style>
 </head>
@@ -113,6 +114,7 @@ footer li{margin-bottom:6px}
     <a class="l" href="#how">How it works</a>
     <a class="l" href="#pricing">Pricing</a>
     <a class="l" href="#tools">Tools we use</a>
+    <a class="l" href="#shop" id="shopNav" hidden>Shop</a>
     <a class="l" href="#faq">FAQ</a>
     <a class="btn" href="#audit">Get a free audit</a>
   </div>
@@ -213,6 +215,14 @@ footer li{margin-bottom:6px}
   </div>
 </section>
 
+<section class="band" id="shop" hidden>
+  <div class="wrap">
+    <h2>Do it yourself</h2>
+    <p class="lead">Prefer to run it in-house? The same templates and playbook we use with clients.</p>
+    <div class="tiers" id="shopList"></div>
+  </div>
+</section>
+
 <section class="band" id="faq">
   <div class="wrap">
     <h2>Questions</h2>
@@ -293,6 +303,11 @@ const CONFIG = {
   email: "hello@example.com",         // your business email
   city: "Serving clients across the US",
   formEndpoint: "",                   // a form service URL (e.g. Formspree); empty = ask visitors to email you
+  shop: {                             // paste product links here; the shop section appears once any is filled
+    swipe:"",                         // ad hook + email swipe file (Gumroad or Etsy)
+    kit:"",                           // 3-Channel Acquisition Kit (Gumroad)
+    book:""                           // the book on Amazon
+  },
   ref: {                              // paste your referral links here as you get approved
     ghl:"", skool:"", capcut:"", mailerlite:"", activecampaign:"", klaviyo:"",
     pandadoc:"", betterproposals:"", notion:"", canva:"", quickbooks:"", wave:"", gumroad:""
@@ -340,6 +355,18 @@ document.getElementById("toolList").innerHTML = TOOLS.map(g =>
     const r = refOf(t);
     return `<li><a href="${esc(r || t.s)}" target="_blank" rel="${r ? "sponsored noopener" : "noopener"}">${esc(t.n)}</a><span>${esc(t.u)}</span></li>`;
   }).join("")}</ul></div>`).join("");
+
+const PRODUCTS = [
+  {k:"swipe", n:"Ad hook and email swipe file", p:"$15", d:"30 ad hooks, 5 video scripts and 8 email templates with fill-in placeholders.", b:"Get the swipe file"},
+  {k:"kit", n:"3-Channel Acquisition Kit", p:"$97–$297", d:"The full system: CRM snapshot, email flows, tracking checklists and editing presets.", b:"Get the kit"},
+  {k:"book", n:"The Booked Calendar", p:"$9.99+", d:"The playbook as a book, Kindle and paperback, with a free bonus vault.", b:"Buy on Amazon"}
+].filter(x => CONFIG.shop[x.k]);
+if (PRODUCTS.length) {
+  document.getElementById("shop").hidden = false;
+  document.getElementById("shopNav").hidden = false;
+  document.getElementById("shopList").innerHTML = PRODUCTS.map(x =>
+    `<div class="tier"><h3>${esc(x.n)}</h3><div class="price">${esc(x.p)}</div><p class="small">${esc(x.d)}</p><a class="btn" style="margin-top:auto" href="${esc(CONFIG.shop[x.k])}" target="_blank" rel="noopener">${esc(x.b)}</a></div>`).join("");
+}
 
 /* Hero picture: the route a stranger rides to a booking */
 const fig = document.getElementById("route");
