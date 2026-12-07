@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chismosa Media</title>
-<meta name="claude:search" content="A one-page website for Chismosa Media, a productized growth agency that runs TikTok Ads, Meta Ads and automated email as one system. It has a drawn route showing how a stranger becomes a booked customer, a 7-day launch plan, pricing tiers, a list of the tools the agency uses with affiliate disclosure, FAQs and a free-audit request form. Pale pink ground, dark ink, teal and claret accents, newspaper-style type.">
-<meta name="description" content="TikTok Ads, Meta Ads and automated email installed as one system in 7 days, so paid clicks turn into booked customers.">
+<meta name="claude:search" content="A one-page website for Chismosa Media, a productized growth agency that runs TikTok Ads, Meta Ads and automated email as one system, readable in English, Spanish and Tagalog with a language switch. It has a drawn route showing how a stranger becomes a booked customer, a 7-day launch plan, pricing tiers, a list of the tools the agency uses with affiliate disclosure, FAQs and a free-audit request form. Pale pink ground, dark ink, teal and claret accents, newspaper-style type.">
+<meta name="description" content="TikTok Ads, Meta Ads and automated email installed as one system in 7 days. In English, Spanish and Tagalog.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
@@ -103,20 +103,30 @@ footer li{margin-bottom:6px}
 @media(max-width:760px){.hero,.audit,.faq,footer .wrap{grid-template-columns:minmax(0,1fr)}.chan{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}}
 @media(max-width:600px){#shopList,.tiers,.tools{grid-template-columns:minmax(0,1fr)}.fig{min-height:420px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.token{display:none}}
+.langs{display:flex;gap:2px;border:1px solid var(--line);border-radius:6px;padding:2px}
+.langs button{font:inherit;font-size:14px;font-weight:600;min-height:40px;min-width:44px;padding:4px 10px;border:0;border-radius:4px;background:transparent;color:var(--soft);cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.langs button:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+@media(max-width:480px){nav .btn{display:none}}
 </style>
 </head>
 <body>
-<div class="note" id="sampleNote">Setup not finished: add your business email and form link in the CONFIG block near the end of this file.</div>
+<div class="note" id="sampleNote" data-t="note">Setup not finished: add your business email and form link in the CONFIG block near the end of this file.</div>
 
 <nav aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top" data-c="name">Chismosa Media</a>
-    <a class="l" href="#how">How it works</a>
-    <a class="l" href="#pricing">Pricing</a>
-    <a class="l" href="#tools">Tools we use</a>
-    <a class="l" href="#shop" id="shopNav" hidden>Shop</a>
-    <a class="l" href="#faq">FAQ</a>
-    <a class="btn" href="#audit">Get a free audit</a>
+    <a class="l" href="#how" data-t="navHow">How it works</a>
+    <a class="l" href="#pricing" data-t="navPricing">Pricing</a>
+    <a class="l" href="#tools" data-t="navTools">Tools we use</a>
+    <a class="l" href="#shop" id="shopNav" hidden data-t="navShop">Shop</a>
+    <a class="l" href="#faq" data-t="navFaq">FAQ</a>
+    <div class="langs" role="group" aria-label="Language">
+      <button type="button" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
+      <button type="button" data-lang="tl" lang="tl" title="Tagalog" aria-pressed="false">TL</button>
+    </div>
+    <a class="btn" href="#audit" data-t="navCta">Get a free audit</a>
   </div>
 </nav>
 
@@ -124,118 +134,118 @@ footer li{margin-bottom:6px}
   <div class="wrap">
     <div class="hero">
       <div>
-        <h1>Paid clicks that keep paying you back</h1>
+        <h1 data-t="h1">Paid clicks that keep paying you back</h1>
       </div>
       <div>
-        <p class="lead">We install TikTok Ads, Meta Ads and automated email as one system for <span data-c="vertical">local service businesses</span>. It captures leads from day one and follows up until they book.</p>
+        <p class="lead" data-t="lead">We install TikTok Ads, Meta Ads and automated email as one system for {v}. It captures leads from day one and follows up until they book.</p>
         <div class="cta">
-          <a class="btn" href="#audit">Get a free 2-minute audit</a>
-          <a class="btn ghost" href="#pricing">See pricing</a>
+          <a class="btn" href="#audit" data-t="cta1">Get a free 2-minute audit</a>
+          <a class="btn ghost" href="#pricing" data-t="cta2">See pricing</a>
         </div>
       </div>
     </div>
-    <div class="fig" id="route" role="img" aria-label="Route from TikTok discovery to Meta conversion to email follow-up, ending at a booked customer"></div>
+    <div class="fig" id="route" role="img"></div>
     <div class="facts">
-      <div><b>7 days</b><span>from signed proposal to live campaigns</span></div>
-      <div><b>3 channels</b><span>built to work together, not as separate projects</span></div>
-      <div><b>You own it</b><span>your ad accounts, pixels and customer list stay yours</span></div>
-      <div><b>Weekly</b><span>a short video report every Friday</span></div>
+      <div><b data-t="f1b">7 days</b><span data-t="f1s">from signed proposal to live campaigns</span></div>
+      <div><b data-t="f2b">3 channels</b><span data-t="f2s">built to work together, not as separate projects</span></div>
+      <div><b data-t="f3b">You own it</b><span data-t="f3s">your ad accounts, pixels and customer list stay yours</span></div>
+      <div><b data-t="f4b">Weekly</b><span data-t="f4s">a short video report every Friday</span></div>
     </div>
   </div>
 </header>
 
 <section class="band" id="system">
   <div class="wrap">
-    <h2>One system, three jobs</h2>
-    <p class="lead">Most agencies send paid clicks to a homepage and stop there. We connect every channel so nobody who shows interest slips away.</p>
+    <h2 data-t="sysH">One system, three jobs</h2>
+    <p class="lead" data-t="sysLead">Most agencies send paid clicks to a homepage and stop there. We connect every channel so nobody who shows interest slips away.</p>
     <div class="chan">
-      <div><h3>TikTok Ads: get noticed</h3><p>Native 9:16 videos with a strong hook in the first 3 seconds. Well-performing organic posts get boosted as Spark Ads so they keep their likes and comments.</p></div>
-      <div><h3>Meta Ads: turn interest into leads</h3><p>Sales or lead campaigns on Facebook and Instagram with broad targeting, letting the creative find your buyers. Server-side tracking (Conversions API) keeps the data clean.</p></div>
-      <div><h3>Email: follow up until they book</h3><p>A welcome series and a booking-recovery sequence run automatically. Your list becomes an asset that sells without more ad spend.</p></div>
+      <div><h3 data-t="c1h">TikTok Ads: get noticed</h3><p data-t="c1p">Native 9:16 videos with a strong hook in the first 3 seconds. Well-performing organic posts get boosted as Spark Ads so they keep their likes and comments.</p></div>
+      <div><h3 data-t="c2h">Meta Ads: turn interest into leads</h3><p data-t="c2p">Sales or lead campaigns on Facebook and Instagram with broad targeting, letting the creative find your buyers. Server-side tracking (Conversions API) keeps the data clean.</p></div>
+      <div><h3 data-t="c3h">Email: follow up until they book</h3><p data-t="c3p">A welcome series and a booking-recovery sequence run automatically. Your list becomes an asset that sells without more ad spend.</p></div>
     </div>
   </div>
 </section>
 
 <section class="band dark" id="how">
   <div class="wrap">
-    <h2>Live in 7 days</h2>
-    <p class="lead">A fixed launch plan, the same for every client. You sign off each step.</p>
+    <h2 data-t="howH">Live in 7 days</h2>
+    <p class="lead" data-t="howLead">A fixed launch plan, the same for every client. You sign off each step.</p>
     <ol class="days">
-      <li><b>1</b><strong>Onboarding</strong><span>Intake form, brand assets, partner access to your ad and email accounts.</span></li>
-      <li><b>2</b><strong>Tracking</strong><span>Meta Pixel + Conversions API, TikTok Pixel + Events API, email domain authentication.</span></li>
-      <li><b>3</b><strong>Landing page</strong><span>One offer, one clear call to action, a form synced to your email list.</span></li>
-      <li><b>4</b><strong>Email flows</strong><span>Welcome series and abandoned booking recovery switched on.</span></li>
-      <li><b>5</b><strong>Creative</strong><span>Vertical videos and direct-response statics, scripted and edited.</span></li>
-      <li><b>6</b><strong>Launch</strong><span>Meta and TikTok campaigns go live.</span></li>
-      <li><b>7+</b><strong>Optimize</strong><span>Weekly: cut what's expensive, test 2 new hooks, send 1 to 2 emails, Friday report.</span></li>
+      <li><b>1</b><strong data-t="d1t">Onboarding</strong><span data-t="d1s">Intake form, brand assets, partner access to your ad and email accounts.</span></li>
+      <li><b>2</b><strong data-t="d2t">Tracking</strong><span data-t="d2s">Meta Pixel + Conversions API, TikTok Pixel + Events API, email domain authentication.</span></li>
+      <li><b>3</b><strong data-t="d3t">Landing page</strong><span data-t="d3s">One offer, one clear call to action, a form synced to your email list.</span></li>
+      <li><b>4</b><strong data-t="d4t">Email flows</strong><span data-t="d4s">Welcome series and abandoned booking recovery switched on.</span></li>
+      <li><b>5</b><strong data-t="d5t">Creative</strong><span data-t="d5s">Vertical videos and direct-response statics, scripted and edited.</span></li>
+      <li><b>6</b><strong data-t="d6t">Launch</strong><span data-t="d6s">Meta and TikTok campaigns go live.</span></li>
+      <li><b>7+</b><strong data-t="d7t">Optimize</strong><span data-t="d7s">Weekly: cut what's expensive, test 2 new hooks, send 1 to 2 emails, Friday report.</span></li>
     </ol>
   </div>
 </section>
 
 <section class="band" id="pricing">
   <div class="wrap">
-    <h2>Pricing</h2>
-    <p class="lead">Ad spend is paid by you, straight to Meta and TikTok. It never passes through us.</p>
+    <h2 data-t="prH">Pricing</h2>
+    <p class="lead" data-t="prLead">Ad spend is paid by you, straight to Meta and TikTok. It never passes through us.</p>
     <div class="tiers">
       <div class="tier">
-        <h3>30-day pilot</h3>
-        <div class="price">$750–$1,500</div><div class="per">one-time</div>
-        <ul><li>Meta + email build</li><li>30 days of management</li><li>Credited to month 2 if you continue</li></ul>
-        <p class="terms">Paid upfront at signing.</p>
+        <h3 data-t="t1h">30-day pilot</h3>
+        <div class="price">$750–$1,500</div><div class="per" data-t="t1per">one-time</div>
+        <ul><li data-t="t1a">Meta + email build</li><li data-t="t1b">30 days of management</li><li data-t="t1c">Credited to month 2 if you continue</li></ul>
+        <p class="terms" data-t="t1terms">Paid upfront at signing.</p>
       </div>
       <div class="tier pick">
         <h3>Core</h3>
-        <div class="price">$1,500–$2,500</div><div class="per">per month + setup</div>
-        <ul><li>Meta Ads + email</li><li>Weekly optimization</li><li>2 new hooks a week</li><li>Friday video report</li></ul>
-        <p class="terms">Setup and month 1 upfront, then autopay on the 1st. 3-month minimum.</p>
+        <div class="price">$1,500–$2,500</div><div class="per" data-t="t2per">per month + setup</div>
+        <ul><li data-t="t2a">Meta Ads + email</li><li data-t="t2b">Weekly optimization</li><li data-t="t2c">2 new hooks a week</li><li data-t="t2d">Friday video report</li></ul>
+        <p class="terms" data-t="t2terms">Setup and month 1 upfront, then autopay on the 1st. 3-month minimum.</p>
       </div>
       <div class="tier">
         <h3>Growth</h3>
-        <div class="price">$2,500–$3,500</div><div class="per">per month + setup</div>
-        <ul><li>Everything in Core</li><li>TikTok Ads</li><li>6–8 new videos a month</li></ul>
-        <p class="terms">For ad budgets of $3,000+ a month.</p>
+        <div class="price">$2,500–$3,500</div><div class="per" data-t="t2per">per month + setup</div>
+        <ul><li data-t="t3a">Everything in Core</li><li data-t="t3b">TikTok Ads</li><li data-t="t3c">6–8 new videos a month</li></ul>
+        <p class="terms" data-t="t3terms">For ad budgets of $3,000+ a month.</p>
       </div>
       <div class="tier">
-        <h3>Hybrid</h3>
-        <div class="price">$1,000–$1,500</div><div class="per">per month + performance fee</div>
-        <ul><li>Core scope</li><li>Fee per qualified appointment, or 5–10% of attributed revenue</li></ul>
-        <p class="terms">"Qualified" is defined in writing before we start.</p>
+        <h3 data-t="t4h">Hybrid</h3>
+        <div class="price">$1,000–$1,500</div><div class="per" data-t="t4per">per month + performance fee</div>
+        <ul><li data-t="t4a">Core scope</li><li data-t="t4b">Fee per qualified appointment, or 5–10% of attributed revenue</li></ul>
+        <p class="terms" data-t="t4terms">"Qualified" is defined in writing before we start.</p>
       </div>
     </div>
-    <p class="small" style="margin-top:16px">Pay by card or bank transfer (ACH). Annual prepay: 10% off.</p>
+    <p class="small" style="margin-top:16px" data-t="prNote">Pay by card or bank transfer (ACH). Annual prepay: 10% off.</p>
   </div>
 </section>
 
 <section class="band" id="tools" style="background:var(--panel)">
   <div class="wrap">
-    <h2>Tools we use</h2>
-    <p class="lead">The software behind every launch. Clients set up their own accounts on these, so everything stays in their name.</p>
+    <h2 data-t="toolsH">Tools we use</h2>
+    <p class="lead" data-t="toolsLead">The software behind every launch. Clients set up their own accounts on these, so everything stays in their name.</p>
     <div class="tools" id="toolList"></div>
-    <p class="disc" id="disc">Some links above are affiliate links. If you sign up through them, we may earn a commission at no extra cost to you. We recommend tools on fit, not fees.</p>
+    <p class="disc" data-t="disc">Some links above are affiliate links. If you sign up through them, we may earn a commission at no extra cost to you. We recommend tools on fit, not fees.</p>
   </div>
 </section>
 
 <section class="band" id="shop" hidden>
   <div class="wrap">
-    <h2>Do it yourself</h2>
-    <p class="lead">Prefer to run it in-house? The same templates and playbook we use with clients.</p>
+    <h2 data-t="shopH">Do it yourself</h2>
+    <p class="lead" data-t="shopLead">Prefer to run it in-house? The same templates and playbook we use with clients.</p>
     <div class="tiers" id="shopList"></div>
   </div>
 </section>
 
 <section class="band" id="faq">
   <div class="wrap">
-    <h2>Questions</h2>
+    <h2 data-t="faqH">Questions</h2>
     <div class="faq">
       <div>
-        <details><summary>Who owns the ad accounts and data?</summary><p>You do. Ad accounts, pixels and your customer list are set up in your name. We get partner access, which you can remove at any time.</p></details>
-        <details><summary>How much should I spend on ads?</summary><p>We'll set a number on the discovery call based on what a customer is worth to you. TikTok needs about $50 a day to run properly, so it's added only when the budget fits.</p></details>
-        <details><summary>How does billing work?</summary><p>You sign the proposal and pay setup and month 1 in the same step. After that, your card or bank account is billed automatically on the 1st of each month.</p></details>
+        <details><summary data-t="q1">Who owns the ad accounts and data?</summary><p data-t="a1">You do. Ad accounts, pixels and your customer list are set up in your name. We get partner access, which you can remove at any time.</p></details>
+        <details><summary data-t="q2">How much should I spend on ads?</summary><p data-t="a2">We'll set a number on the discovery call based on what a customer is worth to you. TikTok needs about $50 a day to run properly, so it's added only when the budget fits.</p></details>
+        <details><summary data-t="q3">How does billing work?</summary><p data-t="a3">You sign the proposal and pay setup and month 1 in the same step. After that, your card or bank account is billed automatically on the 1st of each month.</p></details>
       </div>
       <div>
-        <details><summary>Is there a contract?</summary><p>Retainers have a 3-month minimum, then 30 days' notice to cancel. The pilot is a single 30-day term.</p></details>
-        <details><summary>What do you need from me?</summary><p>About an hour on Day 1 for the intake form and access, raw photos or video of your business, and quick sign-off on each launch step.</p></details>
-        <details><summary>What's in the free audit?</summary><p>A 2-minute screen recording of your website, current ads and sign-up form, pointing out two places you're losing leads. No call needed to get it.</p></details>
+        <details><summary data-t="q4">Is there a contract?</summary><p data-t="a4">Retainers have a 3-month minimum, then 30 days' notice to cancel. The pilot is a single 30-day term.</p></details>
+        <details><summary data-t="q5">What do you need from me?</summary><p data-t="a5">About an hour on Day 1 for the intake form and access, raw photos or video of your business, and quick sign-off on each launch step.</p></details>
+        <details><summary data-t="q6">What's in the free audit?</summary><p data-t="a6">A 2-minute screen recording of your website, current ads and sign-up form, pointing out two places you're losing leads. No call needed to get it.</p></details>
       </div>
     </div>
   </div>
@@ -244,29 +254,30 @@ footer li{margin-bottom:6px}
 <section class="band dark" id="audit">
   <div class="wrap audit">
     <div>
-      <h2>Get a free 2-minute audit</h2>
-      <p class="lead">Send your website and we'll record a short video showing two places you're losing leads.</p>
+      <h2 data-t="auH">Get a free 2-minute audit</h2>
+      <p class="lead" data-t="auLead">Send your website and we'll record a short video showing two places you're losing leads.</p>
       <ul class="points muted">
-        <li>Your website and sign-up flow</li>
-        <li>Your current Meta ads, from the public Ad Library</li>
-        <li>Whether visitors are captured for email follow-up</li>
+        <li data-t="p1">Your website and sign-up flow</li>
+        <li data-t="p2">Your current Meta ads, from the public Ad Library</li>
+        <li data-t="p3">Whether visitors are captured for email follow-up</li>
       </ul>
-      <p class="muted" style="margin-top:16px">Prefer email? Write to <span data-c="email">hello@example.com</span></p>
+      <p class="muted" style="margin-top:16px" data-t="prefer">Prefer email? Write to {e}</p>
     </div>
     <form id="auditForm" novalidate>
-      <label for="f-name">Your name<input id="f-name" name="name" autocomplete="name" required></label>
-      <label for="f-biz">Business name<input id="f-biz" name="business" autocomplete="organization" required></label>
-      <label for="f-site">Website<input id="f-site" name="website" type="url" placeholder="https://" inputmode="url" required></label>
-      <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
-      <label for="f-spend">Monthly ad spend now
+      <label for="f-name"><span data-t="lName">Your name</span><input id="f-name" name="name" autocomplete="name" required></label>
+      <label for="f-biz"><span data-t="lBiz">Business name</span><input id="f-biz" name="business" autocomplete="organization" required></label>
+      <label for="f-site"><span data-t="lSite">Website</span><input id="f-site" name="website" type="url" placeholder="https://" inputmode="url" required></label>
+      <label for="f-email"><span data-t="lEmail">Email</span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
+      <label for="f-spend"><span data-t="lSpend">Monthly ad spend now</span>
         <select id="f-spend" name="spend">
-          <option>Not running ads yet</option>
-          <option>Under $1,000</option>
-          <option>$1,000–$3,000</option>
-          <option>Over $3,000</option>
+          <option value="none" data-t="s1">Not running ads yet</option>
+          <option value="under-1000" data-t="s2">Under $1,000</option>
+          <option value="1000-3000" data-t="s3">$1,000–$3,000</option>
+          <option value="over-3000" data-t="s4">Over $3,000</option>
         </select>
       </label>
-      <button class="btn" type="submit">Send my audit request</button>
+      <input type="hidden" name="language" id="f-lang" value="en">
+      <button class="btn" type="submit" data-t="submit">Send my audit request</button>
       <p class="msg" id="formMsg" role="status" aria-live="polite"></p>
     </form>
   </div>
@@ -276,18 +287,18 @@ footer li{margin-bottom:6px}
   <div class="wrap">
     <div>
       <p><b data-c="name" style="color:var(--ink)">Chismosa Media</b></p>
-      <p>A chismosa spreads the word. We do it for your business: TikTok Ads, Meta Ads and email systems for <span data-c="vertical">local service businesses</span>.</p>
-      <p>Affiliate disclosure: some tool links on this site earn us a commission at no cost to you.</p>
+      <p data-t="footTag">A chismosa spreads the word. We do it for your business: TikTok Ads, Meta Ads and email systems for {v}.</p>
+      <p data-t="footDisc">Affiliate disclosure: some tool links on this site earn us a commission at no cost to you.</p>
     </div>
     <ul>
-      <li><a href="#how">How it works</a></li>
-      <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#tools">Tools we use</a></li>
-      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#how" data-t="navHow">How it works</a></li>
+      <li><a href="#pricing" data-t="navPricing">Pricing</a></li>
+      <li><a href="#tools" data-t="navTools">Tools we use</a></li>
+      <li><a href="#faq" data-t="navFaq">FAQ</a></li>
     </ul>
     <ul>
       <li data-c="email">hello@example.com</li>
-      <li data-c="city">Serving clients across the US</li>
+      <li data-t="city">Serving clients across the US</li>
       <li>&copy; <span id="yr"></span> <span data-c="name">Chismosa Media</span></li>
     </ul>
   </div>
@@ -298,10 +309,13 @@ footer li{margin-bottom:6px}
 /* ===== CONFIG: edit these before you publish ===== */
 const CONFIG = {
   sample: true,                       // set to false once email and formEndpoint are filled in
-  name: "Chismosa Media",           // your agency name
-  vertical: "local service businesses", // who you serve, e.g. "med spas"
+  name: "Chismosa Media",             // your agency name
+  vertical: {                         // who you serve, in each language
+    en: "local service businesses",
+    es: "negocios locales de servicios",
+    tl: "mga lokal na service business"
+  },
   email: "hello@example.com",         // your business email
-  city: "Serving clients across the US",
   formEndpoint: "",                   // a form service URL (e.g. Formspree); empty = ask visitors to email you
   shop: {                             // paste product links here; the shop section appears once any is filled
     swipe:"",                         // ad hook + email swipe file (Gumroad or Etsy)
@@ -315,72 +329,197 @@ const CONFIG = {
 };
 /* ================================================= */
 
+/* Spanish and Tagalog copy. English lives in the HTML above. */
+const T = {
+  es: {
+    note:"Configuración pendiente: agrega tu correo y el enlace del formulario en el bloque CONFIG al final de este archivo.",
+    navHow:"Cómo funciona", navPricing:"Precios", navTools:"Herramientas", navShop:"Tienda", navFaq:"Preguntas", navCta:"Auditoría gratis",
+    h1:"Clics pagados que siguen dando ganancias",
+    lead:"Instalamos TikTok Ads, Meta Ads y email automatizado como un solo sistema para {v}. Capta clientes potenciales desde el primer día y les da seguimiento hasta que reservan.",
+    cta1:"Pide tu auditoría gratis de 2 minutos", cta2:"Ver precios",
+    f1b:"7 días", f1s:"desde la propuesta firmada hasta las campañas activas",
+    f2b:"3 canales", f2s:"diseñados para trabajar juntos, no como proyectos sueltos",
+    f3b:"Todo es tuyo", f3s:"tus cuentas de anuncios, píxeles y lista de clientes siguen a tu nombre",
+    f4b:"Cada semana", f4s:"un reporte corto en video cada viernes",
+    sysH:"Un sistema, tres trabajos",
+    sysLead:"La mayoría de las agencias mandan los clics pagados a la página principal y ahí se quedan. Nosotros conectamos cada canal para que nadie interesado se pierda.",
+    c1h:"TikTok Ads: que te descubran", c1p:"Videos verticales 9:16 con un gancho fuerte en los primeros 3 segundos. Las publicaciones orgánicas que funcionan se impulsan como Spark Ads y conservan sus likes y comentarios.",
+    c2h:"Meta Ads: convierte el interés en clientes", c2p:"Campañas de ventas o de clientes potenciales en Facebook e Instagram con segmentación amplia, para que el anuncio encuentre a tus compradores. El rastreo del lado del servidor (Conversions API) mantiene los datos limpios.",
+    c3h:"Email: seguimiento hasta que reservan", c3p:"Una serie de bienvenida y una secuencia para recuperar reservas abandonadas funcionan solas. Tu lista se vuelve un activo que vende sin gastar más en anuncios.",
+    howH:"En marcha en 7 días", howLead:"Un plan de lanzamiento fijo, igual para cada cliente. Tú apruebas cada paso.",
+    d1t:"Arranque", d1s:"Formulario de inicio, materiales de marca y acceso de socio a tus cuentas de anuncios y email.",
+    d2t:"Rastreo", d2s:"Meta Pixel + Conversions API, TikTok Pixel + Events API y autenticación del dominio de email.",
+    d3t:"Página de destino", d3s:"Una oferta, un llamado a la acción claro y un formulario conectado a tu lista de email.",
+    d4t:"Flujos de email", d4s:"Serie de bienvenida y recuperación de reservas abandonadas activadas.",
+    d5t:"Creativos", d5s:"Videos verticales y anuncios estáticos de respuesta directa, con guion y editados.",
+    d6t:"Lanzamiento", d6s:"Las campañas de Meta y TikTok salen al aire.",
+    d7t:"Optimización", d7s:"Cada semana: quitamos lo caro, probamos 2 ganchos nuevos, enviamos 1 o 2 emails y reporte el viernes.",
+    prH:"Precios", prLead:"Tú pagas la inversión en anuncios directo a Meta y TikTok. Nunca pasa por nosotros.",
+    t1h:"Piloto de 30 días", t1per:"pago único", t1a:"Montaje de Meta + email", t1b:"30 días de gestión", t1c:"Se abona al mes 2 si continúas", t1terms:"Se paga por adelantado al firmar.",
+    t2per:"al mes + instalación", t2a:"Meta Ads + email", t2b:"Optimización semanal", t2c:"2 ganchos nuevos por semana", t2d:"Reporte en video los viernes",
+    t2terms:"Instalación y mes 1 por adelantado, luego cobro automático el día 1. Mínimo 3 meses.",
+    t3a:"Todo lo de Core", t3b:"TikTok Ads", t3c:"6–8 videos nuevos al mes", t3terms:"Para presupuestos de anuncios de $3,000+ al mes.",
+    t4h:"Híbrido", t4per:"al mes + pago por resultados", t4a:"Alcance de Core", t4b:"Pago por cita calificada, o 5–10% de los ingresos atribuidos", t4terms:"Definimos por escrito qué es una cita \"calificada\" antes de empezar.",
+    prNote:"Paga con tarjeta o transferencia bancaria (ACH). Pago anual por adelantado: 10% de descuento.",
+    toolsH:"Herramientas que usamos", toolsLead:"El software detrás de cada lanzamiento. Cada cliente abre sus propias cuentas, así todo queda a su nombre.",
+    disc:"Algunos enlaces de arriba son de afiliado. Si te registras con ellos, podemos recibir una comisión sin costo extra para ti. Recomendamos herramientas por lo que te sirven, no por la comisión.",
+    shopH:"Hazlo tú mismo", shopLead:"¿Prefieres hacerlo por tu cuenta? Las mismas plantillas y guía que usamos con nuestros clientes.",
+    faqH:"Preguntas",
+    q1:"¿De quién son las cuentas de anuncios y los datos?", a1:"Tuyos. Las cuentas de anuncios, los píxeles y tu lista de clientes se crean a tu nombre. Nosotros tenemos acceso de socio, que puedes quitar cuando quieras.",
+    q2:"¿Cuánto debo invertir en anuncios?", a2:"Lo definimos en la llamada inicial según lo que vale un cliente para ti. TikTok necesita unos $50 al día para funcionar bien, así que solo lo agregamos cuando el presupuesto alcanza.",
+    q3:"¿Cómo funciona el cobro?", a3:"Firmas la propuesta y pagas la instalación y el mes 1 en el mismo paso. Después, se cobra automáticamente a tu tarjeta o cuenta bancaria el día 1 de cada mes.",
+    q4:"¿Hay contrato?", a4:"Los planes mensuales tienen un mínimo de 3 meses y luego 30 días de aviso para cancelar. El piloto es un solo periodo de 30 días.",
+    q5:"¿Qué necesitas de mí?", a5:"Más o menos una hora el día 1 para el formulario y los accesos, fotos o videos de tu negocio, y tu aprobación rápida en cada paso.",
+    q6:"¿Qué incluye la auditoría gratis?", a6:"Una grabación de pantalla de 2 minutos sobre tu sitio web, tus anuncios actuales y tu formulario, señalando dos lugares donde pierdes clientes. No necesitas una llamada.",
+    auH:"Pide tu auditoría gratis de 2 minutos", auLead:"Mándanos tu sitio web y grabamos un video corto con dos lugares donde estás perdiendo clientes.",
+    p1:"Tu sitio web y tu proceso de registro", p2:"Tus anuncios actuales de Meta, desde la Biblioteca de Anuncios pública", p3:"Si estás captando a los visitantes para darles seguimiento por email",
+    prefer:"¿Prefieres email? Escríbenos a {e}",
+    lName:"Tu nombre", lBiz:"Nombre del negocio", lSite:"Sitio web", lEmail:"Email", lSpend:"Inversión mensual actual en anuncios",
+    s1:"Todavía no tengo anuncios", s2:"Menos de $1,000", s3:"$1,000–$3,000", s4:"Más de $3,000",
+    submit:"Enviar mi solicitud",
+    footTag:"Una chismosa corre la voz. Nosotros lo hacemos por tu negocio: sistemas de TikTok Ads, Meta Ads y email para {v}.",
+    footDisc:"Aviso de afiliados: algunos enlaces de herramientas en este sitio nos dan una comisión sin costo para ti.",
+    city:"Atendemos clientes en todo Estados Unidos",
+    routeAria:"Ruta de TikTok a Meta a email, que termina en un cliente con cita reservada",
+    stops:[["TikTok Ads","Te descubren"],["Meta Ads","Convierte interés en clientes"],["Email","Seguimiento automático"],["Reservado","Un cliente que paga"]],
+    cats:["Anuncios y creativos","Email y CRM","Propuestas y cobros","Operaciones"],
+    uses:{meta:"Campañas en Facebook e Instagram", tiktok:"Campañas en TikTok y Spark Ads", capcut:"Edición de videos verticales", canva:"Anuncios estáticos y carruseles",
+      ghl:"CRM, páginas de destino y automatizaciones", klaviyo:"Email para tiendas en línea", mailerlite:"Email sencillo y económico", activecampaign:"Email con automatización avanzada",
+      pandadoc:"Propuestas y firma electrónica", betterproposals:"Propuestas con pago integrado", stripe:"Pagos con tarjeta y ACH", quickbooks:"Contabilidad", wave:"Contabilidad gratis para equipos pequeños",
+      notion:"Listas de verificación y procesos", loom:"Auditorías y reportes en video", skool:"Comunidad y capacitación", gumroad:"Venta de plantillas y kits"},
+    products:{swipe:["Archivo de ganchos y emails","30 ganchos para anuncios, 5 guiones de video y 8 plantillas de email listas para llenar.","Obtener el archivo"],
+      kit:["Kit de Captación en 3 Canales","El sistema completo: snapshot de CRM, flujos de email, listas de rastreo y ajustes de edición.","Obtener el kit"],
+      book:["The Booked Calendar","La guía en formato libro, Kindle y pasta blanda, con material extra gratis.","Comprar en Amazon"]},
+    msgInvalid:"Por favor llena todos los campos con un sitio web y un email válidos.",
+    msgNoEndpoint:"Este formulario todavía no está conectado. Escríbenos a {e} con tu sitio web.",
+    msgOk:"¡Listo! Recibirás tu video de auditoría por email.",
+    msgFail:"Algo salió mal al enviar el formulario. Escríbenos a {e}."
+  },
+  tl: {
+    note:"Hindi pa tapos ang setup: ilagay ang iyong business email at form link sa CONFIG block sa dulo ng file na ito.",
+    navHow:"Paano ito gumagana", navPricing:"Presyo", navTools:"Mga tool", navShop:"Shop", navFaq:"Mga tanong", navCta:"Libreng audit",
+    h1:"Bayad na clicks na patuloy na kumikita para sa iyo",
+    lead:"Ini-install namin ang TikTok Ads, Meta Ads at automated email bilang iisang sistema para sa {v}. Kumukuha ito ng leads mula sa unang araw at nagfo-follow up hanggang mag-book sila.",
+    cta1:"Kumuha ng libreng 2-minutong audit", cta2:"Tingnan ang presyo",
+    f1b:"7 araw", f1s:"mula sa pirmadong proposal hanggang live na campaigns",
+    f2b:"3 channel", f2s:"sabay-sabay na gumagana, hindi magkakahiwalay na proyekto",
+    f3b:"Sa iyo lahat", f3s:"nasa pangalan mo ang ad accounts, pixels at listahan ng customer",
+    f4b:"Linggo-linggo", f4s:"maikling video report tuwing Biyernes",
+    sysH:"Iisang sistema, tatlong trabaho",
+    sysLead:"Karamihan sa mga agency ay nagpapadala ng bayad na clicks sa homepage at doon na lang. Pinagdudugtong namin ang bawat channel para walang interesadong customer na makakawala.",
+    c1h:"TikTok Ads: mapansin ka", c1p:"Mga 9:16 na video na may malakas na hook sa unang 3 segundo. Ang mga organic post na patok ay pinapalakas bilang Spark Ads para manatili ang likes at comments.",
+    c2h:"Meta Ads: gawing leads ang interes", c2p:"Sales o lead campaigns sa Facebook at Instagram na malawak ang targeting, para ang ad mismo ang humanap ng mga mamimili mo. Malinis ang data dahil sa server-side tracking (Conversions API).",
+    c3h:"Email: follow up hanggang mag-book", c3p:"Kusang tumatakbo ang welcome series at ang sequence para mabawi ang mga naiwang booking. Nagiging asset ang listahan mo na nagbebenta kahit walang dagdag na gastos sa ads.",
+    howH:"Live sa loob ng 7 araw", howLead:"Isang nakatakdang launch plan, pare-pareho para sa bawat kliyente. Ikaw ang nag-aapruba sa bawat hakbang.",
+    d1t:"Onboarding", d1s:"Intake form, brand assets at partner access sa iyong ad at email accounts.",
+    d2t:"Tracking", d2s:"Meta Pixel + Conversions API, TikTok Pixel + Events API at authentication ng email domain.",
+    d3t:"Landing page", d3s:"Isang alok, isang malinaw na call to action at form na naka-sync sa email list mo.",
+    d4t:"Email flows", d4s:"Naka-on ang welcome series at ang pagbawi ng mga naiwang booking.",
+    d5t:"Creative", d5s:"Mga vertical video at direct-response na static ads, may script at edited na.",
+    d6t:"Launch", d6s:"Live na ang Meta at TikTok campaigns.",
+    d7t:"Optimize", d7s:"Linggo-linggo: tinatanggal ang mahal, sinusubok ang 2 bagong hook, nagpapadala ng 1 o 2 email at report tuwing Biyernes.",
+    prH:"Presyo", prLead:"Ikaw ang direktang nagbabayad ng ad spend sa Meta at TikTok. Hindi ito dumadaan sa amin.",
+    t1h:"30-araw na pilot", t1per:"isang bayad", t1a:"Setup ng Meta + email", t1b:"30 araw na pamamahala", t1c:"Ibabawas sa buwan 2 kung magpapatuloy ka", t1terms:"Bayad nang buo sa pagpirma.",
+    t2per:"kada buwan + setup", t2a:"Meta Ads + email", t2b:"Lingguhang optimization", t2c:"2 bagong hook kada linggo", t2d:"Video report tuwing Biyernes",
+    t2terms:"Setup at buwan 1 bayad agad, tapos autopay tuwing ika-1. Minimum na 3 buwan.",
+    t3a:"Lahat ng nasa Core", t3b:"TikTok Ads", t3c:"6–8 bagong video kada buwan", t3terms:"Para sa ad budget na $3,000 pataas kada buwan.",
+    t4h:"Hybrid", t4per:"kada buwan + performance fee", t4a:"Saklaw ng Core", t4b:"Bayad kada qualified na appointment, o 5–10% ng kitang galing sa ads", t4terms:"Isusulat muna natin kung ano ang \"qualified\" bago magsimula.",
+    prNote:"Magbayad gamit ang card o bank transfer (ACH). Bayad nang taunan: 10% diskwento.",
+    toolsH:"Mga tool na ginagamit namin", toolsLead:"Ang software sa likod ng bawat launch. Ang mga kliyente ang gumagawa ng sarili nilang accounts, kaya nasa pangalan nila ang lahat.",
+    disc:"Ang ilang link sa itaas ay affiliate links. Kung mag-sign up ka gamit ang mga ito, maaari kaming kumita ng komisyon nang walang dagdag na bayad sa iyo. Nirerekomenda namin ang tool batay sa kung bagay ito sa iyo, hindi sa komisyon.",
+    shopH:"Gawin mo mismo", shopLead:"Gusto mong ikaw na ang magpatakbo? Ang parehong templates at playbook na ginagamit namin sa mga kliyente.",
+    faqH:"Mga tanong",
+    q1:"Kanino ang ad accounts at data?", a1:"Sa iyo. Nasa pangalan mo ang ad accounts, pixels at listahan ng customer. Partner access lang ang sa amin, at puwede mo itong alisin kahit kailan.",
+    q2:"Magkano ang dapat kong gastusin sa ads?", a2:"Pag-uusapan natin sa unang tawag batay sa halaga ng isang customer sa iyo. Kailangan ng TikTok ng mga $50 kada araw para gumana nang maayos, kaya idinadagdag lang ito kapag kaya ng budget.",
+    q3:"Paano ang singilan?", a3:"Pipirmahan mo ang proposal at babayaran ang setup at buwan 1 sa iisang hakbang. Pagkatapos noon, awtomatikong sisingilin ang card o bank account mo tuwing ika-1 ng buwan.",
+    q4:"May kontrata ba?", a4:"May minimum na 3 buwan ang monthly plans, tapos 30 araw na abiso para mag-cancel. Ang pilot ay isang 30-araw na termino lang.",
+    q5:"Ano ang kailangan ninyo sa akin?", a5:"Mga isang oras sa Araw 1 para sa intake form at access, mga litrato o video ng negosyo mo, at mabilis na pag-apruba sa bawat hakbang.",
+    q6:"Ano ang laman ng libreng audit?", a6:"Isang 2-minutong screen recording ng website mo, kasalukuyang ads at sign-up form, na nagtuturo ng dalawang lugar kung saan ka nawawalan ng leads. Hindi kailangan ng tawag.",
+    auH:"Kumuha ng libreng 2-minutong audit", auLead:"Ipadala ang website mo at gagawa kami ng maikling video na nagpapakita ng dalawang lugar kung saan ka nawawalan ng leads.",
+    p1:"Ang website at sign-up flow mo", p2:"Ang kasalukuyan mong Meta ads, mula sa pampublikong Ad Library", p3:"Kung nakukuha mo ang mga bisita para ma-follow up sa email",
+    prefer:"Mas gusto mo ng email? Sumulat sa {e}",
+    lName:"Pangalan mo", lBiz:"Pangalan ng negosyo", lSite:"Website", lEmail:"Email", lSpend:"Buwanang ad spend ngayon",
+    s1:"Wala pang ads", s2:"Mas mababa sa $1,000", s3:"$1,000–$3,000", s4:"Higit sa $3,000",
+    submit:"Ipadala ang audit request ko",
+    footTag:"Ang chismosa ang nagpapakalat ng balita. Ginagawa namin iyon para sa negosyo mo: TikTok Ads, Meta Ads at email systems para sa {v}.",
+    footDisc:"Paalala sa affiliate: may mga link ng tool sa site na ito na nagbibigay sa amin ng komisyon nang walang bayad sa iyo.",
+    city:"Naglilingkod sa mga kliyente sa buong US",
+    routeAria:"Ruta mula TikTok papuntang Meta papuntang email, na nagtatapos sa isang naka-book na customer",
+    stops:[["TikTok Ads","Napapansin ka"],["Meta Ads","Nagiging lead ang interes"],["Email","Kusang nagfo-follow up"],["Booked na","Customer na nagbabayad"]],
+    cats:["Ads at creative","Email at CRM","Proposals at singilan","Operations"],
+    uses:{meta:"Campaigns sa Facebook at Instagram", tiktok:"TikTok campaigns at Spark Ads", capcut:"Pag-edit ng vertical video ads", canva:"Static ads at carousels",
+      ghl:"CRM, landing pages at automations", klaviyo:"Email para sa online stores", mailerlite:"Simple at murang email", activecampaign:"Email na may advanced na automation",
+      pandadoc:"Proposals at e-signature", betterproposals:"Proposals na may kasamang bayaran", stripe:"Bayad sa card at ACH", quickbooks:"Bookkeeping", wave:"Libreng bookkeeping para sa maliliit na team",
+      notion:"Checklists at SOPs ng kliyente", loom:"Audits at lingguhang video report", skool:"Community at training", gumroad:"Pagbebenta ng templates at kits"},
+    products:{swipe:["Swipe file ng ad hooks at email","30 ad hooks, 5 video script at 8 email template na pupunan mo na lang.","Kunin ang swipe file"],
+      kit:["3-Channel Acquisition Kit","Ang buong sistema: CRM snapshot, email flows, tracking checklists at editing presets.","Kunin ang kit"],
+      book:["The Booked Calendar","Ang playbook bilang libro, Kindle at paperback, may libreng bonus vault.","Bilhin sa Amazon"]},
+    msgInvalid:"Pakisagutan ang lahat ng field gamit ang tamang website at email.",
+    msgNoEndpoint:"Hindi pa konektado ang form na ito. Mag-email sa {e} kasama ang website mo.",
+    msgOk:"Natanggap na. Darating sa email mo ang audit video.",
+    msgFail:"Nagka-problema sa pagpapadala. Mag-email na lang sa {e}."
+  }
+};
+
+/* English for the parts drawn by script */
+const EN = {
+  routeAria:"Route from TikTok discovery to Meta conversion to email follow-up, ending at a booked customer",
+  stops:[["TikTok Ads","Gets noticed"],["Meta Ads","Turns interest into a lead"],["Email","Follows up automatically"],["Booked","A paying customer"]],
+  cats:["Ads and creative","Email and CRM","Proposals and billing","Operations"],
+  uses:{meta:"Facebook and Instagram campaigns", tiktok:"TikTok campaigns and Spark Ads", capcut:"Editing vertical video ads", canva:"Static ads and carousels",
+    ghl:"CRM, landing pages, automations", klaviyo:"Email for e-commerce brands", mailerlite:"Simple, low-cost email", activecampaign:"Email with advanced automation",
+    pandadoc:"Proposals and e-signature", betterproposals:"Proposals with payment built in", stripe:"Card and ACH payments", quickbooks:"Bookkeeping", wave:"Free bookkeeping for small teams",
+    notion:"Checklists and client SOPs", loom:"Audits and weekly video reports", skool:"Community and training", gumroad:"Selling templates and kits"},
+  products:{swipe:["Ad hook and email swipe file","30 ad hooks, 5 video scripts and 8 email templates with fill-in placeholders.","Get the swipe file"],
+    kit:["3-Channel Acquisition Kit","The full system: CRM snapshot, email flows, tracking checklists and editing presets.","Get the kit"],
+    book:["The Booked Calendar","The playbook as a book, Kindle and paperback, with a free bonus vault.","Buy on Amazon"]},
+  msgInvalid:"Please fill in every field with a valid website and email.",
+  msgNoEndpoint:"This form isn't connected yet. Please email {e} with your website.",
+  msgOk:"Got it. Your audit video will arrive by email.",
+  msgFail:"Something went wrong sending the form. Please email {e} instead."
+};
+
 const TOOLS = [
-  {cat:"Ads and creative", items:[
-    {n:"Meta Ads Manager", u:"Facebook and Instagram campaigns", s:"https://www.facebook.com/business/tools/ads-manager"},
-    {n:"TikTok Ads Manager", u:"TikTok campaigns and Spark Ads", s:"https://ads.tiktok.com"},
-    {n:"CapCut", u:"Editing vertical video ads", s:"https://www.capcut.com", k:"capcut"},
-    {n:"Canva", u:"Static ads and carousels", s:"https://www.canva.com", k:"canva"}]},
-  {cat:"Email and CRM", items:[
-    {n:"GoHighLevel", u:"CRM, landing pages, automations", s:"https://www.gohighlevel.com", k:"ghl"},
-    {n:"Klaviyo", u:"Email for e-commerce brands", s:"https://www.klaviyo.com", k:"klaviyo"},
-    {n:"MailerLite", u:"Simple, low-cost email", s:"https://www.mailerlite.com", k:"mailerlite"},
-    {n:"ActiveCampaign", u:"Email with advanced automation", s:"https://www.activecampaign.com", k:"activecampaign"}]},
-  {cat:"Proposals and billing", items:[
-    {n:"PandaDoc", u:"Proposals and e-signature", s:"https://www.pandadoc.com", k:"pandadoc"},
-    {n:"Better Proposals", u:"Proposals with payment built in", s:"https://betterproposals.io", k:"betterproposals"},
-    {n:"Stripe", u:"Card and ACH payments", s:"https://stripe.com"},
-    {n:"QuickBooks", u:"Bookkeeping", s:"https://quickbooks.intuit.com", k:"quickbooks"},
-    {n:"Wave", u:"Free bookkeeping for small teams", s:"https://www.waveapps.com", k:"wave"}]},
-  {cat:"Operations", items:[
-    {n:"Notion", u:"Checklists and client SOPs", s:"https://www.notion.com", k:"notion"},
-    {n:"Loom", u:"Audits and weekly video reports", s:"https://www.loom.com"},
-    {n:"Skool", u:"Community and training", s:"https://www.skool.com", k:"skool"},
-    {n:"Gumroad", u:"Selling templates and kits", s:"https://gumroad.com", k:"gumroad"}]}
+  [{n:"Meta Ads Manager", id:"meta", s:"https://www.facebook.com/business/tools/ads-manager"},
+   {n:"TikTok Ads Manager", id:"tiktok", s:"https://ads.tiktok.com"},
+   {n:"CapCut", id:"capcut", s:"https://www.capcut.com", k:"capcut"},
+   {n:"Canva", id:"canva", s:"https://www.canva.com", k:"canva"}],
+  [{n:"GoHighLevel", id:"ghl", s:"https://www.gohighlevel.com", k:"ghl"},
+   {n:"Klaviyo", id:"klaviyo", s:"https://www.klaviyo.com", k:"klaviyo"},
+   {n:"MailerLite", id:"mailerlite", s:"https://www.mailerlite.com", k:"mailerlite"},
+   {n:"ActiveCampaign", id:"activecampaign", s:"https://www.activecampaign.com", k:"activecampaign"}],
+  [{n:"PandaDoc", id:"pandadoc", s:"https://www.pandadoc.com", k:"pandadoc"},
+   {n:"Better Proposals", id:"betterproposals", s:"https://betterproposals.io", k:"betterproposals"},
+   {n:"Stripe", id:"stripe", s:"https://stripe.com"},
+   {n:"QuickBooks", id:"quickbooks", s:"https://quickbooks.intuit.com", k:"quickbooks"},
+   {n:"Wave", id:"wave", s:"https://www.waveapps.com", k:"wave"}],
+  [{n:"Notion", id:"notion", s:"https://www.notion.com", k:"notion"},
+   {n:"Loom", id:"loom", s:"https://www.loom.com"},
+   {n:"Skool", id:"skool", s:"https://www.skool.com", k:"skool"},
+   {n:"Gumroad", id:"gumroad", s:"https://gumroad.com", k:"gumroad"}]
 ];
+const PRICES = {swipe:"$15", kit:"$97–$297", book:"$9.99+"};
 
 const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LANGS = ["en","es","tl"];
+let lang = "en";
 
-for (const el of document.querySelectorAll("[data-c]")) {
-  const v = CONFIG[el.dataset.c];
-  if (v) el.textContent = v;
-}
-document.getElementById("sampleNote").hidden = !CONFIG.sample;
-document.getElementById("yr").textContent = new Date().getFullYear();
-document.title = CONFIG.name;
+/* Remember the English text that sits in the HTML */
+const nodes = [...document.querySelectorAll("[data-t]")];
+for (const el of nodes) el.dataset.en = el.textContent;
 
-const refOf = t => (t.k && CONFIG.ref[t.k]) || "";
-document.getElementById("toolList").innerHTML = TOOLS.map(g =>
-  `<div><h3>${esc(g.cat)}</h3><ul>${g.items.map(t => {
-    const r = refOf(t);
-    return `<li><a href="${esc(r || t.s)}" target="_blank" rel="${r ? "sponsored noopener" : "noopener"}">${esc(t.n)}</a><span>${esc(t.u)}</span></li>`;
-  }).join("")}</ul></div>`).join("");
+const str = k => (lang === "en" ? EN : T[lang])[k];
+const fill = s => esc(s)
+  .replace("{v}", `<span>${esc(CONFIG.vertical[lang] || CONFIG.vertical.en)}</span>`)
+  .replace("{e}", `<span>${esc(CONFIG.email)}</span>`);
 
-const PRODUCTS = [
-  {k:"swipe", n:"Ad hook and email swipe file", p:"$15", d:"30 ad hooks, 5 video scripts and 8 email templates with fill-in placeholders.", b:"Get the swipe file"},
-  {k:"kit", n:"3-Channel Acquisition Kit", p:"$97–$297", d:"The full system: CRM snapshot, email flows, tracking checklists and editing presets.", b:"Get the kit"},
-  {k:"book", n:"The Booked Calendar", p:"$9.99+", d:"The playbook as a book, Kindle and paperback, with a free bonus vault.", b:"Buy on Amazon"}
-].filter(x => CONFIG.shop[x.k]);
-if (PRODUCTS.length) {
-  document.getElementById("shop").hidden = false;
-  document.getElementById("shopNav").hidden = false;
-  document.getElementById("shopList").innerHTML = PRODUCTS.map(x =>
-    `<div class="tier"><h3>${esc(x.n)}</h3><div class="price">${esc(x.p)}</div><p class="small">${esc(x.d)}</p><a class="btn" style="margin-top:auto" href="${esc(CONFIG.shop[x.k])}" target="_blank" rel="noopener">${esc(x.b)}</a></div>`).join("");
-}
-
-/* Hero picture: the route a stranger rides to a booking */
 const fig = document.getElementById("route");
-const NS = "http://www.w3.org/2000/svg";
-const stops = [
-  {t:"TikTok Ads", d:"Gets noticed", c:"var(--teal)"},
-  {t:"Meta Ads", d:"Turns interest into a lead", c:"var(--teal)"},
-  {t:"Email", d:"Follows up automatically", c:"var(--teal)"},
-  {t:"Booked", d:"A paying customer", c:"var(--claret)"}
-];
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const draw = () => {
   const W = fig.clientWidth, H = fig.clientHeight;
   if (!W || !H) return;
+  const stops = str("stops");
   const wide = W >= 600;
   const pts = stops.map((s, i) => wide
     ? {x: 70 + i * (W - 140) / 3, y: i % 2 ? H * 0.38 : H * 0.62}
@@ -393,53 +532,101 @@ const draw = () => {
   }
   const labels = pts.map((p, i) => {
     const s = stops.at(i);
-    const below = wide ? (i % 2 === 0) : true;
-    const lx = wide ? p.x : p.x + 30, ly = wide ? (below ? p.y + 50 : p.y - 62) : p.y - 4;
-    const anchor = wide ? "middle" : "start";
-    return `<text x="${lx}" y="${ly}" text-anchor="${anchor}" font-size="${wide ? 19 : 17}" font-weight="800" fill="var(--ink)">${s.t}</text>
-      <text x="${lx}" y="${ly + 21}" text-anchor="${anchor}" font-size="15" fill="var(--soft)">${s.d}</text>`;
+    const below = wide ? i % 2 === 0 : true;
+    const last = i === pts.length - 1;
+    const lx = wide ? (last ? p.x + 22 : p.x) : p.x + 30, ly = wide ? (below ? p.y + 50 : p.y - 62) : p.y - 4;
+    const anchor = wide ? (last ? "end" : "middle") : "start";
+    return `<text x="${lx}" y="${ly}" text-anchor="${anchor}" font-size="${wide ? 19 : 17}" font-weight="800" fill="var(--ink)">${esc(s[0])}</text>
+      <text x="${lx}" y="${ly + 21}" text-anchor="${anchor}" font-size="15" fill="var(--soft)">${esc(s[1])}</text>`;
   }).join("");
   const dots = pts.map((p, i) => {
-    const s = stops.at(i), last = i === pts.length - 1;
-    return `<circle cx="${p.x}" cy="${p.y + 3}" r="${last ? 20 : 17}" fill="var(--ink)" opacity=".12"/>
-      <circle cx="${p.x}" cy="${p.y}" r="${last ? 20 : 17}" fill="var(--bg)" stroke="${s.c}" stroke-width="5"/>
-      <circle cx="${p.x}" cy="${p.y}" r="${last ? 9 : 6}" fill="${s.c}"/>`;
+    const last = i === pts.length - 1, c = last ? "var(--claret)" : "var(--teal)", r = last ? 20 : 17;
+    return `<circle cx="${p.x}" cy="${p.y + 3}" r="${r}" fill="var(--ink)" opacity=".12"/>
+      <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="var(--bg)" stroke="${c}" stroke-width="5"/>
+      <circle cx="${p.x}" cy="${p.y}" r="${last ? 9 : 6}" fill="${c}"/>`;
   }).join("");
-  fig.innerHTML = `<svg xmlns="${NS}" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+  fig.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" aria-hidden="true">
     <path d="${d}" fill="none" stroke="var(--line)" stroke-width="22" stroke-linecap="round"/>
     <path id="rp" d="${d}" fill="none" stroke="var(--teal)" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
     ${dots}${labels}
     ${reduce ? "" : `<circle class="token" r="8" fill="var(--claret)"><animateMotion dur="6s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.85;1" calcMode="linear"><mpath href="#rp"/></animateMotion></circle>`}
   </svg>`;
 };
+
+const renderTools = () => {
+  const cats = str("cats"), uses = str("uses");
+  document.getElementById("toolList").innerHTML = TOOLS.map((g, i) =>
+    `<div><h3>${esc(cats.at(i))}</h3><ul>${g.map(t => {
+      const r = (t.k && CONFIG.ref[t.k]) || "";
+      return `<li><a href="${esc(r || t.s)}" target="_blank" rel="${r ? "sponsored noopener" : "noopener"}">${esc(t.n)}</a><span>${esc(uses[t.id])}</span></li>`;
+    }).join("")}</ul></div>`).join("");
+};
+
+const renderShop = () => {
+  const keys = ["swipe","kit","book"].filter(k => CONFIG.shop[k]);
+  document.getElementById("shop").hidden = !keys.length;
+  document.getElementById("shopNav").hidden = !keys.length;
+  const pr = str("products");
+  document.getElementById("shopList").innerHTML = keys.map(k => {
+    const [n, d, b] = pr[k];
+    return `<div class="tier"><h3>${esc(n)}</h3><div class="price">${esc(PRICES[k])}</div><p class="small">${esc(d)}</p><a class="btn" style="margin-top:auto" href="${esc(CONFIG.shop[k])}" target="_blank" rel="noopener">${esc(b)}</a></div>`;
+  }).join("");
+};
+
+const apply = l => {
+  lang = LANGS.includes(l) ? l : "en";
+  document.documentElement.lang = lang === "tl" ? "tl" : lang;
+  for (const el of nodes) {
+    const k = el.dataset.t;
+    el.innerHTML = fill(lang === "en" ? el.dataset.en : (T[lang][k] ?? el.dataset.en));
+  }
+  for (const b of document.querySelectorAll(".langs button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  fig.setAttribute("aria-label", str("routeAria"));
+  document.getElementById("f-lang").value = lang;
+  document.getElementById("formMsg").textContent = "";
+  renderTools();
+  renderShop();
+  draw();
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+};
+
+for (const el of document.querySelectorAll("[data-c]")) {
+  const v = CONFIG[el.dataset.c];
+  if (typeof v === "string" && v) el.textContent = v;
+}
+document.getElementById("sampleNote").hidden = !CONFIG.sample;
+document.getElementById("yr").textContent = new Date().getFullYear();
+document.title = CONFIG.name;
+
+for (const b of document.querySelectorAll(".langs button")) b.addEventListener("click", () => apply(b.dataset.lang));
+
+let start = "en";
+try { start = localStorage.getItem("lang") || ""; } catch (e) {}
+if (!LANGS.includes(start)) {
+  const pref = (navigator.languages || [navigator.language || "en"]).map(x => String(x).toLowerCase());
+  start = pref.find(x => x.startsWith("es")) ? "es" : pref.find(x => x.startsWith("tl") || x.startsWith("fil")) ? "tl" : "en";
+}
+apply(start);
+
 const ro = new ResizeObserver(draw);
 ro.observe(fig);
 
 /* Audit form */
 const form = document.getElementById("auditForm");
 const msg = document.getElementById("formMsg");
+const say = (cls, k) => { msg.className = "msg " + cls; msg.textContent = str(k).replace("{e}", CONFIG.email); };
 form.addEventListener("submit", async e => {
   e.preventDefault();
-  msg.className = "msg";
-  if (!form.checkValidity()) {
-    msg.className = "msg err";
-    msg.textContent = "Please fill in every field with a valid website and email.";
-    return;
-  }
-  if (!CONFIG.formEndpoint) {
-    msg.className = "msg err";
-    msg.textContent = `This form isn't connected yet. Please email ${CONFIG.email} with your website.`;
-    return;
-  }
+  if (!form.checkValidity()) return say("err", "msgInvalid");
+  if (!CONFIG.formEndpoint) return say("err", "msgNoEndpoint");
   try {
     const res = await fetch(CONFIG.formEndpoint, {method:"POST", headers:{Accept:"application/json"}, body:new FormData(form)});
     if (!res.ok) throw new Error(res.status);
     form.reset();
-    msg.className = "msg ok";
-    msg.textContent = "Got it. Your audit video will arrive by email.";
+    document.getElementById("f-lang").value = lang;
+    say("ok", "msgOk");
   } catch (err) {
-    msg.className = "msg err";
-    msg.textContent = `Something went wrong sending the form. Please email ${CONFIG.email} instead.`;
+    say("err", "msgFail");
   }
 });
 }
