@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Growth Agency Landing</title>
-<meta name="claude:search" content="A one-page website for a productized growth agency that runs TikTok Ads, Meta Ads and automated email as one system. It has a drawn route showing how a stranger becomes a booked customer, a 7-day launch plan, pricing tiers, a list of the tools the agency uses with affiliate disclosure, FAQs and a free-audit request form. Pale pink ground, dark ink, teal and claret accents, newspaper-style type.">
+<title>Chismosa Media</title>
+<meta name="claude:search" content="A one-page website for Chismosa Media, a productized growth agency that runs TikTok Ads, Meta Ads and automated email as one system. It has a drawn route showing how a stranger becomes a booked customer, a 7-day launch plan, pricing tiers, a list of the tools the agency uses with affiliate disclosure, FAQs and a free-audit request form. Pale pink ground, dark ink, teal and claret accents, newspaper-style type.">
 <meta name="description" content="TikTok Ads, Meta Ads and automated email installed as one system in 7 days, so paid clicks turn into booked customers.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,11 +105,11 @@ footer li{margin-bottom:6px}
 </style>
 </head>
 <body>
-<div class="note" id="sampleNote">Sample business name and contact details. Edit the CONFIG block near the end of this file before you publish.</div>
+<div class="note" id="sampleNote">Setup not finished: add your business email and form link in the CONFIG block near the end of this file.</div>
 
 <nav aria-label="Main">
   <div class="wrap">
-    <a class="logo" href="#top" data-c="name">Northline Growth</a>
+    <a class="logo" href="#top" data-c="name">Chismosa Media</a>
     <a class="l" href="#how">How it works</a>
     <a class="l" href="#pricing">Pricing</a>
     <a class="l" href="#tools">Tools we use</a>
@@ -265,8 +265,8 @@ footer li{margin-bottom:6px}
 <footer class="band">
   <div class="wrap">
     <div>
-      <p><b data-c="name" style="color:var(--ink)">Northline Growth</b></p>
-      <p>TikTok Ads, Meta Ads and email systems for <span data-c="vertical">local service businesses</span>.</p>
+      <p><b data-c="name" style="color:var(--ink)">Chismosa Media</b></p>
+      <p>A chismosa spreads the word. We do it for your business: TikTok Ads, Meta Ads and email systems for <span data-c="vertical">local service businesses</span>.</p>
       <p>Affiliate disclosure: some tool links on this site earn us a commission at no cost to you.</p>
     </div>
     <ul>
@@ -278,7 +278,7 @@ footer li{margin-bottom:6px}
     <ul>
       <li data-c="email">hello@example.com</li>
       <li data-c="city">Serving clients across the US</li>
-      <li>&copy; <span id="yr"></span> <span data-c="name">Northline Growth</span></li>
+      <li>&copy; <span id="yr"></span> <span data-c="name">Chismosa Media</span></li>
     </ul>
   </div>
 </footer>
@@ -287,8 +287,8 @@ footer li{margin-bottom:6px}
 {
 /* ===== CONFIG: edit these before you publish ===== */
 const CONFIG = {
-  sample: true,                       // set to false to hide the notice bar at the top
-  name: "Northline Growth",           // your agency name
+  sample: true,                       // set to false once email and formEndpoint are filled in
+  name: "Chismosa Media",           // your agency name
   vertical: "local service businesses", // who you serve, e.g. "med spas"
   email: "hello@example.com",         // your business email
   city: "Serving clients across the US",
@@ -332,7 +332,7 @@ for (const el of document.querySelectorAll("[data-c]")) {
 }
 document.getElementById("sampleNote").hidden = !CONFIG.sample;
 document.getElementById("yr").textContent = new Date().getFullYear();
-if (!CONFIG.sample) document.title = CONFIG.name;
+document.title = CONFIG.name;
 
 const refOf = t => (t.k && CONFIG.ref[t.k]) || "";
 document.getElementById("toolList").innerHTML = TOOLS.map(g =>
