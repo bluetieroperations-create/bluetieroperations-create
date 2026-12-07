@@ -1,0 +1,4 @@
+[build]
+  base = "landing-page"
+  publish = "."
+  command = ""
