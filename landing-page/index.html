@@ -151,6 +151,10 @@ footer li{margin-bottom:6px}
 .guide.pick{border:2px solid var(--claret)}
 .guide .fmt{font-size:14px;color:var(--soft);margin:2px 0 12px}
 .guide ul{margin:0 0 16px;padding-left:18px;font-size:15px}
+.guide h3 a{text-decoration:none}.guide h3 a:hover{text-decoration:underline}
+.guide .more{font-size:15px;margin:-4px 0 14px}.guide .more a{color:var(--claret);font-weight:600}
+footer .wrap.allpages{display:block;margin-top:24px;padding-top:16px;border-top:1px solid var(--line)}
+.allpages p{margin:0 0 6px;font-size:14px;max-width:none}.allpages a{margin-right:12px;display:inline-block;padding:4px 0}
 .guide li{margin-bottom:6px}
 .guide .btn{margin-top:auto}
 .guide .soon{margin-top:auto;font-size:14px;color:var(--soft)}
@@ -306,6 +310,7 @@ footer li{margin-bottom:6px}
       <li>&copy; <span id="yr"></span> <span data-c="name">Chismosa Media</span></li>
     </ul>
   </div>
+  <nav class="wrap allpages" aria-label="All guide pages"><!-- ALLPAGES:start --><p lang="en"><b>English:</b> <a href="/google-reviews-kit/">The Google Reviews Kit</a> <a href="/money-tracker/">Simple Money Tracker</a> <a href="/customer-text-scripts/">Customer Text Scripts</a> <a href="/client-paperwork-kit/">The Client Paperwork Kit</a> <a href="/tiktok-meta-email-setup-kit/">The 3-Channel Setup Kit</a> <a href="/ad-hook-swipe-file/">The Ad Hook &amp; Email Swipe File</a> <a href="/starter-bundle/">The Small Business Starter Bundle</a></p><p lang="es"><b>Español:</b> <a href="/es/kit-resenas-google/">Kit de reseñas de Google</a> <a href="/es/control-de-dinero-impuestos/">Control de dinero simple</a> <a href="/es/mensajes-para-clientes/">Mensajes listos para tus clientes</a> <a href="/es/plantillas-contrato-cotizacion-factura/">Kit de documentos para clientes</a> <a href="/es/kit-anuncios-tiktok-meta-email/">Kit de 3 Canales</a> <a href="/es/archivo-de-ganchos-para-anuncios/">Archivo de ganchos y emails</a> <a href="/es/paquete-para-negocios/">Paquete inicial para tu negocio</a></p><p lang="tl"><b>Tagalog:</b> <a href="/tl/google-reviews-kit/">Ang Google Reviews Kit</a> <a href="/tl/money-tracker/">Simpleng Money Tracker</a> <a href="/tl/customer-text-scripts/">Mga Handang Text para sa Customer</a> <a href="/tl/client-paperwork-kit/">Ang Client Paperwork Kit</a> <a href="/tl/tiktok-meta-email-setup-kit/">Ang 3-Channel Setup Kit</a> <a href="/tl/ad-hook-swipe-file/">Swipe file ng ad hooks at email</a> <a href="/tl/starter-bundle/">Small Business Starter Bundle</a></p><!-- ALLPAGES:end --></nav>
 </footer>
 
 <script>
@@ -559,14 +564,18 @@ const draw = () => {
   </svg>`;
 };
 
+/* PAGES:start (written by site-tools/build-pages.js) */
+const PAGES = {"reviews":{"en":"/google-reviews-kit/","es":"/es/kit-resenas-google/","tl":"/tl/google-reviews-kit/"},"money":{"en":"/money-tracker/","es":"/es/control-de-dinero-impuestos/","tl":"/tl/money-tracker/"},"texts":{"en":"/customer-text-scripts/","es":"/es/mensajes-para-clientes/","tl":"/tl/customer-text-scripts/"},"paper":{"en":"/client-paperwork-kit/","es":"/es/plantillas-contrato-cotizacion-factura/","tl":"/tl/client-paperwork-kit/"},"kit":{"en":"/tiktok-meta-email-setup-kit/","es":"/es/kit-anuncios-tiktok-meta-email/","tl":"/tl/tiktok-meta-email-setup-kit/"},"swipe":{"en":"/ad-hook-swipe-file/","es":"/es/archivo-de-ganchos-para-anuncios/","tl":"/tl/ad-hook-swipe-file/"},"bundle":{"en":"/starter-bundle/","es":"/es/paquete-para-negocios/","tl":"/tl/starter-bundle/"}};
+/* PAGES:end */
+const DETAILS = {en: "Full details and free sample", es: "Detalles y muestra gratis", tl: "Buong detalye at libreng sample"};
 const renderGuides = () => {
   const g = str("guides"), soon = str("soon");
   const card = x => {
-    const t = g[x.k], link = CONFIG.shop[x.k][lang] || "";
+    const t = g[x.k], link = CONFIG.shop[x.k][lang] || "", page = PAGES[x.k] && PAGES[x.k][lang];
     const action = link
       ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${esc(t.buy.replace("{p}", x.price))}</a>`
       : `<p class="soon">${esc(soon)}</p>`;
-    return `<div class="guide${x.pick ? " pick" : ""}"><h3>${esc(t.n)}</h3><div class="price">${esc(x.price)}</div><div class="fmt">${esc(t.f)}</div><ul>${t.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>${action}</div>`;
+    return `<div class="guide${x.pick ? " pick" : ""}"><h3>${page ? `<a href="${page}">${esc(t.n)}</a>` : esc(t.n)}</h3><div class="price">${esc(x.price)}</div><div class="fmt">${esc(t.f)}</div><ul>${t.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul>${page ? `<p class="more"><a href="${page}">${esc(DETAILS[lang])} →</a></p>` : ""}${action}</div>`;
   };
   const gr = str("groups");
   document.getElementById("guideList").innerHTML = GUIDES.map(grp =>

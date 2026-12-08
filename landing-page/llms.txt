@@ -17,6 +17,18 @@ Languages: English, Spanish (español), Tagalog. Add ?lang=es or ?lang=tl to the
 - The Booked Calendar (book): coming soon.
 - Free 7-day launch checklist: free with email signup on the website (signup opening soon).
 
+## Product pages
+
+Each product has its own page with what's inside, a free sample and an FAQ, in three languages.
+
+- The Google Reviews Kit: [English](https://xn--chismosacaf-lbb.com/google-reviews-kit/), [Español](https://xn--chismosacaf-lbb.com/es/kit-resenas-google/), [Tagalog](https://xn--chismosacaf-lbb.com/tl/google-reviews-kit/)
+- Simple Money Tracker: [English](https://xn--chismosacaf-lbb.com/money-tracker/), [Español](https://xn--chismosacaf-lbb.com/es/control-de-dinero-impuestos/), [Tagalog](https://xn--chismosacaf-lbb.com/tl/money-tracker/)
+- Customer Text Scripts: [English](https://xn--chismosacaf-lbb.com/customer-text-scripts/), [Español](https://xn--chismosacaf-lbb.com/es/mensajes-para-clientes/), [Tagalog](https://xn--chismosacaf-lbb.com/tl/customer-text-scripts/)
+- The Client Paperwork Kit: [English](https://xn--chismosacaf-lbb.com/client-paperwork-kit/), [Español](https://xn--chismosacaf-lbb.com/es/plantillas-contrato-cotizacion-factura/), [Tagalog](https://xn--chismosacaf-lbb.com/tl/client-paperwork-kit/)
+- The 3-Channel Setup Kit: [English](https://xn--chismosacaf-lbb.com/tiktok-meta-email-setup-kit/), [Español](https://xn--chismosacaf-lbb.com/es/kit-anuncios-tiktok-meta-email/), [Tagalog](https://xn--chismosacaf-lbb.com/tl/tiktok-meta-email-setup-kit/)
+- The Ad Hook & Email Swipe File: [English](https://xn--chismosacaf-lbb.com/ad-hook-swipe-file/), [Español](https://xn--chismosacaf-lbb.com/es/archivo-de-ganchos-para-anuncios/), [Tagalog](https://xn--chismosacaf-lbb.com/tl/ad-hook-swipe-file/)
+- The Small Business Starter Bundle: [English](https://xn--chismosacaf-lbb.com/starter-bundle/), [Español](https://xn--chismosacaf-lbb.com/es/paquete-para-negocios/), [Tagalog](https://xn--chismosacaf-lbb.com/tl/starter-bundle/)
+
 ## What the guides teach (the 7 steps)
 
 1. Accounts: create ad and email accounts in your own name.
