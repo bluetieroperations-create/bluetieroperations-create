@@ -1,7 +1,7 @@
 # For GoDaddy cPanel (Linux) hosting only. Same short links as _redirects.
 # Replace each YOUR_..._LINK with your referral link.
 RewriteEngine On
-RewriteRule ^go/ghl/?$ https://www.gohighlevel.com/?fp_ref=samuel-12fbba [R=302,L]
+RewriteRule ^go/ghl/?$ https://www.gohighlevel.com/?fp_ref=chismosacafe [R=302,L]
 RewriteRule ^go/skool/?$ YOUR_SKOOL_LINK [R=302,L]
 RewriteRule ^go/capcut/?$ YOUR_CAPCUT_LINK [R=302,L]
 RewriteRule ^go/mailerlite/?$ YOUR_MAILERLITE_LINK [R=302,L]
