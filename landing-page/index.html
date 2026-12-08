@@ -36,6 +36,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://xn--chismosacaf-lbb.com/#site", "name": "Chismosa Media", "url": "https://xn--chismosacaf-lbb.com/", "inLanguage": ["en", "es", "tl"], "publisher": {"@id": "https://xn--chismosacaf-lbb.com/#org"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "The Ad Hook & Email Swipe File", "description": "30 ad hooks sorted by angle, 5 short video scripts and 8 fill-in email templates for small businesses. Three PDFs: English, Spanish and Tagalog.", "image": "https://xn--chismosacaf-lbb.com/og-image.png", "brand": {"@id": "https://xn--chismosacaf-lbb.com/#org"}, "offers": {"@type": "Offer", "price": "15.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://bluetier.gumroad.com/l/swipe-file"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "The 3-Channel Setup Kit", "description": "Set up TikTok Ads, Meta Ads and email in 7 steps: setup guide, tracking and email-domain checklists, 8 welcome and booking-recovery emails, the Ad Hook & Email Swipe File and 2 Google Sheets trackers. Three PDFs: English, Spanish and Tagalog.", "image": "https://xn--chismosacaf-lbb.com/og-image.png", "brand": {"@id": "https://xn--chismosacaf-lbb.com/#org"}, "offers": {"@type": "Offer", "price": "47.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://bluetier.gumroad.com/l/3-channel-kit"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "The Client Paperwork Kit", "description": "Five bilingual (English and Spanish) Google Docs and Sheets templates for small service businesses: client intake form, quote, one-page proposal, service agreement and invoice, plus a how-to guide with payment reminder messages.", "image": "https://xn--chismosacaf-lbb.com/og-image.png", "brand": {"@id": "https://xn--chismosacaf-lbb.com/#org"}, "offers": {"@type": "Offer", "price": "24.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://bluetier.gumroad.com/l/paperwork-kit"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this a subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. Each guide is a one-time purchase. You download the PDF and keep it."}}, {"@type": "Question", "name": "What format are the guides?", "acceptedAnswer": {"@type": "Answer", "text": "PDFs with clickable links that you can read on a phone, tablet or computer. A book edition is coming soon."}}, {"@type": "Question", "name": "Which languages are available?", "acceptedAnswer": {"@type": "Answer", "text": "English, Spanish and Tagalog. Use the EN / ES / TL switch at the top to read this page in your language."}}, {"@type": "Question", "name": "Do I need marketing experience?", "acceptedAnswer": {"@type": "Answer", "text": "No. The guides start with creating your accounts and go one step at a time."}}, {"@type": "Question", "name": "Will I need to pay for other tools?", "acceptedAnswer": {"@type": "Answer", "text": "Some steps use paid tools, such as an email platform. The guides point out free plans where they exist. Ad spend is paid directly to Meta and TikTok."}}, {"@type": "Question", "name": "Are there affiliate links in the guides?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Some tool links are affiliate links. If you sign up through them, we may earn a commission at no extra cost to you."}}, {"@type": "Question", "name": "What's in the $15 swipe file?", "acceptedAnswer": {"@type": "Answer", "text": "30 ad hooks sorted by angle, 5 short video scripts and 8 fill-in email templates, in English, Spanish and Tagalog. You get all three PDFs right after you buy."}}, {"@type": "Question", "name": "Who are the guides for?", "acceptedAnswer": {"@type": "Answer", "text": "Small business owners, freelancers and new online sellers who want customers from TikTok, Facebook, Instagram and email, especially owners who'd rather learn in Spanish or Tagalog."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -138,7 +139,7 @@ footer li{margin-bottom:6px}
 .langs button{font:inherit;font-size:14px;font-weight:600;min-height:40px;min-width:44px;padding:4px 10px;border:0;border-radius:4px;background:transparent;color:var(--soft);cursor:pointer}
 .langs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .langs button:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
-.guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.guides{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
 .guide{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column}
 .guide.pick{border:2px solid var(--claret)}
 .guide .fmt{font-size:14px;color:var(--soft);margin:2px 0 12px}
@@ -311,6 +312,7 @@ const CONFIG = {
   shop: {                             // checkout links per guide and language (Gumroad, Payhip, Amazon, Google Play)
     swipe: {en:"https://bluetier.gumroad.com/l/swipe-file", es:"https://bluetier.gumroad.com/l/swipe-file", tl:"https://bluetier.gumroad.com/l/swipe-file"},
     kit:   {en:"https://bluetier.gumroad.com/l/3-channel-kit", es:"https://bluetier.gumroad.com/l/3-channel-kit", tl:"https://bluetier.gumroad.com/l/3-channel-kit"},
+    paper: {en:"https://bluetier.gumroad.com/l/paperwork-kit", es:"https://bluetier.gumroad.com/l/paperwork-kit", tl:"https://bluetier.gumroad.com/l/paperwork-kit"},
     book:  {en:"", es:"", tl:""}      // en and es: Amazon; tl: Google Play Books
   },
   ref: {                              // your referral links, as you get approved
@@ -323,6 +325,7 @@ const CONFIG = {
 const GUIDES = [
   {k:"swipe", price:"$15"},
   {k:"kit", price:"$47", pick:true},
+  {k:"paper", price:"$24"},
   {k:"book", price:"$9.99+"}
 ];
 
@@ -333,6 +336,7 @@ const EN = {
   guides:{
     swipe:{n:"Ad hook and email swipe file", f:"PDF, instant download", items:["30 ad hooks sorted by angle","5 short video scripts","8 fill-in email templates"], buy:"Buy for {p}"},
     kit:{n:"3-Channel Setup Kit", f:"PDF guide + checklists + templates", items:["The full 7-step setup guide","Tracking and email domain checklists","Welcome and booking-recovery emails","Everything in the swipe file"], buy:"Buy for {p}"},
+    paper:{n:"Client Paperwork Kit", f:"Google Docs + Sheets, English and Spanish", items:["Quote and invoice sheet that does the math","One-page proposal and service agreement","New client intake form","How-to guide with payment reminders"], buy:"Buy for {p}"},
     book:{n:"The Booked Calendar", f:"Book: Kindle and paperback", items:["The whole system explained, start to finish","Free bonus vault with templates","Spanish edition on Amazon, Tagalog on Google Play"], buy:"Get the book"}
   },
   soon:"Coming soon. Get the free checklist to hear first.",
@@ -390,6 +394,7 @@ const T = {
     guides:{
       swipe:{n:"Archivo de ganchos y emails", f:"PDF, descarga inmediata", items:["30 ganchos para anuncios por tipo","5 guiones de video corto","8 plantillas de email para llenar"], buy:"Comprar por {p}"},
       kit:{n:"Kit de 3 Canales", f:"Guía en PDF + listas + plantillas", items:["La guía completa de 7 pasos","Listas de rastreo y dominio de email","Emails de bienvenida y de recuperación de reservas","Todo lo del archivo de ganchos"], buy:"Comprar por {p}"},
+      paper:{n:"Kit de documentos para clientes", f:"Google Docs + Hojas, inglés y español", items:["Cotización y factura que hacen las cuentas","Propuesta de una página y contrato de servicios","Formulario de datos del cliente nuevo","Guía con recordatorios de pago"], buy:"Comprar por {p}"},
       book:{n:"El Calendario Lleno", f:"Libro: Kindle y pasta blanda", items:["Todo el sistema explicado de principio a fin","Material extra gratis con plantillas","Edición en español en Amazon"], buy:"Ver el libro"}
     },
     soon:"Muy pronto. Pide la lista gratis para enterarte primero.",
@@ -445,6 +450,7 @@ const T = {
     guides:{
       swipe:{n:"Swipe file ng ad hooks at email", f:"PDF, agad na download", items:["30 ad hooks ayon sa anggulo","5 script para sa maikling video","8 email template na pupunan mo na lang"], buy:"Bilhin sa {p}"},
       kit:{n:"3-Channel Setup Kit", f:"PDF guide + checklists + templates", items:["Ang buong 7-hakbang na setup guide","Checklists para sa tracking at email domain","Welcome at booking-recovery emails","Lahat ng nasa swipe file"], buy:"Bilhin sa {p}"},
+      paper:{n:"Client Paperwork Kit", f:"Google Docs + Sheets, English at Spanish", items:["Quote at invoice sheet na nagko-compute para sa iyo","Isang-pahinang proposal at service agreement","Intake form para sa bagong client","How-to guide na may payment reminders"], buy:"Bilhin sa {p}"},
       book:{n:"Puno ang Kalendaryo", f:"Libro: ebook sa Google Play Books", items:["Ang buong sistema mula umpisa hanggang dulo","Libreng bonus vault na may templates","Tagalog edition sa Google Play Books"], buy:"Tingnan ang libro"}
     },
     soon:"Malapit na. Kunin ang libreng checklist para mauna kang makaalam.",
