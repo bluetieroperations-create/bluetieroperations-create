@@ -1,17 +1,17 @@
 # Short links: yourdomain.com/go/ghl -> your referral link.
-# Replace each YOUR_..._LINK with the referral link from that program, then redeploy.
+# Links to a plain homepage are placeholders until that program approves us; swap in the referral link then.
 /go/ghl              https://www.gohighlevel.com/?fp_ref=chismosacafe              302
 /go/skool            https://www.skool.com/signup?ref=2df3935245334ca59582b07f5eb682cf            302
-/go/capcut           YOUR_CAPCUT_LINK           302
-/go/mailerlite       YOUR_MAILERLITE_LINK       302
-/go/activecampaign   YOUR_ACTIVECAMPAIGN_LINK   302
-/go/klaviyo          YOUR_KLAVIYO_LINK          302
-/go/pandadoc         YOUR_PANDADOC_LINK         302
-/go/betterproposals  YOUR_BETTERPROPOSALS_LINK  302
-/go/notion           YOUR_NOTION_LINK           302
-/go/canva            YOUR_CANVA_LINK            302
-/go/quickbooks       YOUR_QUICKBOOKS_LINK       302
-/go/wave             YOUR_WAVE_LINK             302
+/go/capcut           https://www.capcut.com/           302
+/go/mailerlite       https://www.mailerlite.com/       302
+/go/activecampaign   https://www.activecampaign.com/   302
+/go/klaviyo          https://www.klaviyo.com/          302
+/go/pandadoc         https://www.pandadoc.com/         302
+/go/betterproposals  https://betterproposals.io/  302
+/go/notion           https://www.notion.com/           302
+/go/canva            https://www.canva.com/            302
+/go/quickbooks       https://quickbooks.intuit.com/       302
+/go/wave             https://www.waveapps.com/             302
 /go/gumroad          https://bluetier.gumroad.com/l/swipe-file          302
-/go/etsy             YOUR_ETSY_LINK             302
-/go/amazon           YOUR_AMAZON_LINK           302
+/go/etsy             https://www.etsy.com/             302
+/go/amazon           https://www.amazon.com/           302
