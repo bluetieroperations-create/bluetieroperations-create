@@ -2,7 +2,7 @@
 # Replace each YOUR_..._LINK with your referral link.
 RewriteEngine On
 RewriteRule ^go/ghl/?$ https://www.gohighlevel.com/?fp_ref=chismosacafe [R=302,L]
-RewriteRule ^go/skool/?$ YOUR_SKOOL_LINK [R=302,L]
+RewriteRule ^go/skool/?$ https://www.skool.com/signup?ref=2df3935245334ca59582b07f5eb682cf [R=302,L]
 RewriteRule ^go/capcut/?$ YOUR_CAPCUT_LINK [R=302,L]
 RewriteRule ^go/mailerlite/?$ YOUR_MAILERLITE_LINK [R=302,L]
 RewriteRule ^go/activecampaign/?$ YOUR_ACTIVECAMPAIGN_LINK [R=302,L]
