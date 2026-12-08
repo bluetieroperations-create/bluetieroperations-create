@@ -262,7 +262,7 @@ footer li{margin-bottom:6px}
       <li><a href="#faq" data-t="navFaq">FAQ</a></li>
     </ul>
     <ul>
-      <li data-c="email">hello@example.com</li>
+      <li data-c="email" id="footEmail"></li>
       <li>&copy; <span id="yr"></span> <span data-c="name">Chismosa Media</span></li>
     </ul>
   </div>
@@ -272,17 +272,17 @@ footer li{margin-bottom:6px}
 {
 /* ===== CONFIG: edit these before you publish ===== */
 const CONFIG = {
-  sample: true,                       // set to false once email, signupEndpoint and product links are filled in
+  sample: false,                      // set to false once email, signupEndpoint and product links are filled in
   name: "Chismosa Media",
-  email: "hello@example.com",         // your business email
+  email: "",                          // your business email (shown in the footer); empty = hidden
   signupEndpoint: "",                 // your email platform's form URL (e.g. a MailerLite form); empty = ask visitors to email you
   shop: {                             // checkout links per guide and language (Gumroad, Payhip, Amazon, Google Play)
-    swipe: {en:"", es:"", tl:""},
+    swipe: {en:"https://bluetier.gumroad.com/l/swipe-file", es:"https://bluetier.gumroad.com/l/swipe-file", tl:"https://bluetier.gumroad.com/l/swipe-file"},
     kit:   {en:"", es:"", tl:""},
     book:  {en:"", es:"", tl:""}      // en and es: Amazon; tl: Google Play Books
   },
   ref: {                              // your referral links, as you get approved
-    ghl:"", skool:"", capcut:"", mailerlite:"", activecampaign:"", klaviyo:"",
+    ghl:"/go/ghl", skool:"/go/skool", capcut:"", mailerlite:"", activecampaign:"", klaviyo:"",
     pandadoc:"", betterproposals:"", notion:"", canva:"", quickbooks:"", wave:"", gumroad:""
   }
 };
@@ -311,6 +311,7 @@ const EN = {
     notion:"Checklists and notes", loom:"Quick screen recordings", skool:"Online community", gumroad:"Selling your own digital products"},
   msgInvalid:"Please add your first name and a valid email.",
   msgNoEndpoint:"Signup isn't connected yet. Email {e} and we'll send the checklist.",
+  msgSoon:"Signup opens soon. Please check back in a few days.",
   msgOk:"Done. Check your inbox for the checklist.",
   msgFail:"Something went wrong. Email {e} and we'll send it."
 };
@@ -365,6 +366,7 @@ const T = {
       notion:"Listas y notas", loom:"Grabaciones de pantalla rápidas", skool:"Comunidad en línea", gumroad:"Vender tus propios productos digitales"},
     msgInvalid:"Por favor escribe tu nombre y un email válido.",
     msgNoEndpoint:"El registro todavía no está conectado. Escríbenos a {e} y te mandamos la lista.",
+    msgSoon:"El registro abre pronto. Vuelve en unos días.",
     msgOk:"Listo. Revisa tu bandeja de entrada.",
     msgFail:"Algo salió mal. Escríbenos a {e} y te la mandamos."
   },
@@ -417,6 +419,7 @@ const T = {
       notion:"Checklists at notes", loom:"Mabilis na screen recording", skool:"Online community", gumroad:"Pagbebenta ng sarili mong digital products"},
     msgInvalid:"Pakilagay ang pangalan mo at tamang email.",
     msgNoEndpoint:"Hindi pa konektado ang signup. Mag-email sa {e} at ipapadala namin ang checklist.",
+    msgSoon:"Malapit nang magbukas ang signup. Bumalik ka sa loob ng ilang araw.",
     msgOk:"Tapos na. Tingnan ang inbox mo.",
     msgFail:"Nagka-problema. Mag-email sa {e} at ipapadala namin."
   }
@@ -528,6 +531,7 @@ for (const el of document.querySelectorAll("[data-c]")) {
   if (typeof v === "string" && v) el.textContent = v;
 }
 document.getElementById("sampleNote").hidden = !CONFIG.sample;
+document.getElementById("footEmail").hidden = !CONFIG.email;
 document.getElementById("yr").textContent = new Date().getFullYear();
 document.title = CONFIG.name;
 
@@ -550,7 +554,7 @@ const say = (cls, k) => { msg.className = "msg " + cls; msg.textContent = str(k)
 form.addEventListener("submit", async e => {
   e.preventDefault();
   if (!form.checkValidity()) return say("err", "msgInvalid");
-  if (!CONFIG.signupEndpoint) return say("err", "msgNoEndpoint");
+  if (!CONFIG.signupEndpoint) return say("err", CONFIG.email ? "msgNoEndpoint" : "msgSoon");
   try {
     const res = await fetch(CONFIG.signupEndpoint, {method:"POST", headers:{Accept:"application/json"}, body:new FormData(form)});
     if (!res.ok) throw new Error(res.status);
