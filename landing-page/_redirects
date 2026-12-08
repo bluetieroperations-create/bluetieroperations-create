@@ -1,6 +1,6 @@
 # Short links: yourdomain.com/go/ghl -> your referral link.
 # Replace each YOUR_..._LINK with the referral link from that program, then redeploy.
-/go/ghl              YOUR_GHL_LINK              302
+/go/ghl              https://www.gohighlevel.com/?fp_ref=samuel-12fbba              302
 /go/skool            YOUR_SKOOL_LINK            302
 /go/capcut           YOUR_CAPCUT_LINK           302
 /go/mailerlite       YOUR_MAILERLITE_LINK       302
