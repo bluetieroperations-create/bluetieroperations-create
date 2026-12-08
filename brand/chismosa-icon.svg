@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(-8,6)">
+    <!-- speech bubble -->
+    <rect x="170" y="104" width="196" height="112" rx="44" fill="#ffe3dc"/>
+    <path d="M226 210 L208 258 L270 210 Z" fill="#ffe3dc"/>
+    <circle cx="222" cy="160" r="14" fill="#990f3d"/>
+    <circle cx="268" cy="160" r="14" fill="#990f3d"/>
+    <circle cx="314" cy="160" r="14" fill="#990f3d"/>
+    <!-- cup -->
+    <path d="M150 272 H334 V300 C334 368 296 404 242 404 C188 404 150 368 150 300 Z" fill="#ffe3dc"/>
+    <path d="M330 296 C392 290 392 362 318 366" fill="none" stroke="#ffe3dc" stroke-width="22" stroke-linecap="round"/>
+    <rect x="124" y="418" width="236" height="20" rx="10" fill="#ffe3dc"/>
+    <!-- teal band -->
+    <rect x="150" y="272" width="184" height="18" fill="#3fb6bf"/>
+  </g>
+</svg>
