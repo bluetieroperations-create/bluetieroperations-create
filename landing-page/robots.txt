@@ -1,0 +1,7 @@
+# Search engines and AI assistants are welcome to read this site.
+User-agent: *
+Allow: /
+# /go/ links are affiliate redirects, not pages.
+Disallow: /go/
+
+Sitemap: https://xn--chismosacaf-lbb.com/sitemap.xml

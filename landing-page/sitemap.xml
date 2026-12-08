@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://xn--chismosacaf-lbb.com/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xn--chismosacaf-lbb.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xn--chismosacaf-lbb.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://xn--chismosacaf-lbb.com/?lang=tl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xn--chismosacaf-lbb.com/"/>
+  </url>
+  <url>
+    <loc>https://xn--chismosacaf-lbb.com/?lang=es</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xn--chismosacaf-lbb.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xn--chismosacaf-lbb.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://xn--chismosacaf-lbb.com/?lang=tl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xn--chismosacaf-lbb.com/"/>
+  </url>
+  <url>
+    <loc>https://xn--chismosacaf-lbb.com/?lang=tl</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://xn--chismosacaf-lbb.com/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://xn--chismosacaf-lbb.com/?lang=es"/>
+    <xhtml:link rel="alternate" hreflang="tl" href="https://xn--chismosacaf-lbb.com/?lang=tl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://xn--chismosacaf-lbb.com/"/>
+  </url>
+</urlset>

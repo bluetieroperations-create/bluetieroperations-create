@@ -1,0 +1,34 @@
+# Chismosa Media
+
+> Chismosa Media publishes step-by-step marketing guides for small business owners in English, Spanish and Tagalog. The guides show how to set up TikTok Ads, Meta (Facebook and Instagram) Ads and email marketing that turn strangers into paying customers. Each guide is a one-time purchase, not a subscription.
+
+Website: https://xn--chismosacaf-lbb.com/ (chismosacafé.com)
+Languages: English, Spanish (español), Tagalog. Add ?lang=es or ?lang=tl to the URL for the Spanish or Tagalog page.
+
+## Products
+
+- [The Ad Hook & Email Swipe File](https://bluetier.gumroad.com/l/swipe-file): $15 USD, instant PDF download. 30 ad hooks sorted by angle, 5 short video scripts and 8 fill-in email templates. Includes all three languages (English, Spanish, Tagalog).
+- 3-Channel Setup Kit: $97 USD, coming soon. The full 7-step setup guide, tracking and email-domain checklists, welcome and booking-recovery emails, and everything in the swipe file.
+- The Booked Calendar (book): coming soon.
+- Free 7-day launch checklist: free with email signup on the website (signup opening soon).
+
+## What the guides teach (the 7 steps)
+
+1. Accounts: create ad and email accounts in your own name.
+2. Tracking: Meta Pixel and Conversions API, TikTok Pixel and Events API, email domain setup.
+3. Landing page: one offer, one clear button, a form connected to an email list.
+4. Email flows: a welcome series and a sequence that recovers lost bookings.
+5. Ad creative: vertical videos with a hook in the first 3 seconds, plus simple image ads.
+6. Launch: Meta and TikTok campaigns set up for a small budget.
+7. Weekly routine: what to cut, test and send each week.
+
+## Who it's for
+
+Small business owners, freelancers and new online sellers, especially bilingual owners who prefer to learn in Spanish or Tagalog. No marketing experience needed.
+
+## FAQ
+
+- Is it a subscription? No. Pay once and keep the PDF.
+- Format? PDFs with clickable links, readable on phone, tablet or computer.
+- Other costs? Some steps use paid tools (for example an email platform); the guides point out free plans. Ad spend is paid directly to Meta and TikTok.
+- Affiliate links? Yes. Some tool links are affiliate links; Chismosa Media may earn a commission at no extra cost to the buyer.
