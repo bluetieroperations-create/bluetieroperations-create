@@ -3,7 +3,7 @@
 RewriteEngine On
 RewriteRule ^go/ghl/?$ https://www.gohighlevel.com/?fp_ref=chismosacafe [R=302,L]
 RewriteRule ^go/skool/?$ https://www.skool.com/signup?ref=2df3935245334ca59582b07f5eb682cf [R=302,L]
-RewriteRule ^go/capcut/?$ https://www.capcut.com/ [R=302,L]
+RewriteRule ^go/capcut/?$ https://capcutaffiliateprogram.pxf.io/aN73GM [R=302,L]
 RewriteRule ^go/mailerlite/?$ https://www.mailerlite.com/ [R=302,L]
 RewriteRule ^go/activecampaign/?$ https://www.activecampaign.com/ [R=302,L]
 RewriteRule ^go/klaviyo/?$ https://www.klaviyo.com/ [R=302,L]
