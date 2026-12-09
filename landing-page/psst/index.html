@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Psst… you found the chisme | Chismosa Media</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#990f3d">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,600;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#990f3d;color:#ffe3dc;font:17px/1.55 "Libre Franklin",system-ui,sans-serif;display:flex;justify-content:center;padding:24px 16px 48px}
+main{width:100%;max-width:520px;text-align:center}
+.langs{display:inline-flex;gap:2px;border:1px solid rgba(255,227,220,.4);border-radius:6px;padding:2px;margin-bottom:28px}
+.langs button{font:600 14px "Libre Franklin",sans-serif;min-height:40px;min-width:44px;border:0;border-radius:4px;background:transparent;color:#ffe3dc;cursor:pointer}
+.langs button[aria-pressed=true]{background:#ffe3dc;color:#990f3d}
+.bubble{position:relative;background:#ffe3dc;color:#1a1817;border-radius:36px;padding:28px 24px 24px;margin:0 0 56px;animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.bubble:after{content:"";position:absolute;left:34%;bottom:-38px;border:20px solid transparent;border-top:38px solid #ffe3dc;border-bottom:0}
+.dots{display:flex;gap:10px;justify-content:center;margin-bottom:14px}
+.dots i{width:14px;height:14px;border-radius:50%;background:#990f3d;animation:type 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+h1{font-size:clamp(30px,8vw,42px);font-style:italic;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0 0 10px;color:#990f3d}
+p{margin:0 0 12px}
+.code{display:inline-block;font:800 26px/1 "Libre Franklin",sans-serif;letter-spacing:.14em;border:3px dashed #990f3d;border-radius:10px;padding:12px 18px;margin:6px 0 10px;color:#990f3d}
+.small{font-size:14px;color:#5a4f4b}
+.btn{display:block;background:#990f3d;color:#fff;text-decoration:none;font-weight:800;border-radius:8px;padding:14px 18px;margin:12px 0 0;min-height:48px}
+.btn.alt{background:transparent;color:#990f3d;border:2px solid #990f3d}
+.cup{width:110px;margin:0 auto 18px;display:block}
+footer a{color:#ffe3dc}
+footer{font-size:14px}
+[hidden]{display:none!important}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@keyframes type{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-6px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.bubble,.dots i{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="langs" role="group" aria-label="Language"><button data-l="en">EN</button><button data-l="es">ES</button><button data-l="tl">TL</button></div>
+  <div class="bubble">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h1 data-t="h">Psst… you found the chisme.</h1>
+    <p data-t="p">You just scanned a logo. That's the whole trick: a QR code hiding in plain sight, and it worked on you.</p>
+    <div id="deal">
+      <p data-t="deal">Here's your secret: $3 off the Scan Me QR Kit.</p>
+      <div class="code">SCANME3</div>
+      <p class="small" data-t="until">Good through December 31, 2026. It's already applied with this button.</p>
+      <a class="btn" href="https://bluetier.gumroad.com/l/scan-me-qr-kit?code=SCANME3" data-t="buy">Teach my logo to talk ($12)</a>
+    </div>
+    <a class="btn alt" id="kit" href="/qr-code-with-logo/" data-t="kit">See how the kit works</a>
+    <a class="btn alt" href="/free-tax-guide" data-t="free">Free guide: Venmo, Zelle & taxes</a>
+  </div>
+  <svg class="cup" viewBox="120 268 270 175" aria-hidden="true"><path d="M150 272 H334 V300 C334 368 296 404 242 404 C188 404 150 368 150 300 Z" fill="#ffe3dc"/><path d="M330 296 C392 290 392 362 318 366" fill="none" stroke="#ffe3dc" stroke-width="22" stroke-linecap="round"/><rect x="124" y="418" width="236" height="20" rx="10" fill="#ffe3dc"/><rect x="150" y="272" width="184" height="18" fill="#3fb6bf"/></svg>
+  <p data-t="share">Know a business owner who'd love this? Pass the chisme.</p>
+  <footer><p><a href="/" id="home">chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="noopener">Instagram</a></p></footer>
+</main>
+<script>
+const S = {
+  en:{h:"Psst… you found the chisme.", p:"You just scanned a logo. That's the whole trick: a QR code hiding in plain sight, and it worked on you.", deal:"Here's your secret: $3 off the Scan Me QR Kit.", until:"Good through December 31, 2026. It's already applied with this button.", buy:"Teach my logo to talk ($12)", kit:"See how the kit works", free:"Free guide: Venmo, Zelle & taxes", share:"Know a business owner who'd love this? Pass the chisme.", kitHref:"/qr-code-with-logo/", home:"/"},
+  es:{h:"Psst… encontraste el chisme.", p:"Acabas de escanear un logo. Ese es todo el truco: un código QR escondido a plena vista, y funcionó contigo.", deal:"Tu secreto: $3 de descuento en el Kit QR Escanéame.", until:"Válido hasta el 31 de diciembre de 2026. Ya está aplicado con este botón.", buy:"Que mi logo también hable ($12)", kit:"Mira cómo funciona el kit", free:"Guía gratis: Venmo, Zelle e impuestos", share:"¿Conoces a alguien con negocio a quien le encantaría? Pasa el chisme.", kitHref:"/es/codigo-qr-con-logo/", home:"/?lang=es"},
+  tl:{h:"Psst… nahanap mo ang chika.", p:"Nag-scan ka lang ng logo. Iyan ang buong trick: QR code na nakatago sa harap mo mismo, at gumana sa iyo.", deal:"Ang sikreto mo: $3 off sa Scan Me QR Kit.", until:"Valid hanggang December 31, 2026. Naka-apply na ito sa button na ito.", buy:"Pagsalitain ang logo ko ($12)", kit:"Tingnan kung paano gumagana ang kit", free:"Libreng guide: Venmo, Zelle at tax", share:"May kilala kang may negosyo na magugustuhan ito? Ipasa ang chika.", kitHref:"/tl/qr-code-with-logo/", home:"/?lang=tl"}
+};
+// the launch code ends Dec 31, 2026 (Pacific time); after that, hide the offer
+if (Date.now() > Date.parse("2027-01-01T08:00:00Z")) document.getElementById("deal").hidden = true;
+const q = new URLSearchParams(location.search).get("lang");
+const nav = (navigator.language || "en").slice(0, 2).toLowerCase();
+let lang = S[q] ? q : nav === "es" ? "es" : (nav === "tl" || nav === "fil") ? "tl" : "en";
+function apply(l) {
+  lang = l; document.documentElement.lang = l;
+  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = S[l][e.dataset.t]; });
+  document.getElementById("kit").href = S[l].kitHref; document.getElementById("home").href = S[l].home;
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === l));
+}
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => apply(b.dataset.l)));
+apply(lang);
+</script>
+</body>
+</html>

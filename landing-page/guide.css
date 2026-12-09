@@ -52,3 +52,11 @@ footer{border-top:2px solid var(--ink)}
 footer p,footer li{font-size:15px;color:var(--soft)}
 footer ul{list-style:none;margin:0;padding:0}footer li{margin-bottom:6px}
 @media(max-width:760px){.hero,.two,.faq,.foot{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}}
+.psst{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.psstwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 48px;align-items:center}
+.psst figure{margin:0;width:min(300px,80vw);justify-self:center}
+.psst img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 40px -18px rgba(153,15,61,.55);animation:psst 4.5s ease-in-out infinite;transform-origin:50% 90%}
+.psst h2{color:var(--claret)}
+@keyframes psst{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-3deg)}82%{transform:rotate(2.5deg)}88%{transform:rotate(-1.5deg)}94%{transform:rotate(.5deg)}}
+@media (prefers-reduced-motion:reduce){.psst img{animation:none}}
+@media (max-width:720px){.psstwrap{grid-template-columns:1fr}}

@@ -30,7 +30,7 @@ function page(p, l) {
   const d = p[l], u = UI[l];
   const alts = LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${url(p, x)}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${url(p, "en")}">`;
   const product = { "@context": "https://schema.org", "@type": "Product", "@id": url(p, l) + "#product", name: d.name, description: d.desc, url: url(p, l), inLanguage: l,
-    image: `${SITE}/og-image.png`, brand: { "@id": `${SITE}/#org` },
+    image: SITE + (p.image || "/og-image.png"), brand: { "@id": `${SITE}/#org` },
     offers: { "@type": "Offer", price: p.priceNum, priceCurrency: "USD", availability: "https://schema.org/InStock", url: p.gumroad } };
   const faq = { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: l, mainEntity: d.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -59,7 +59,7 @@ ${alts}
 <meta property="og:title" content="${esc(d.title)}">
 <meta property="og:description" content="${esc(d.desc)}">
 <meta property="og:url" content="${url(p, l)}">
-<meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:image" content="${SITE}${p.image || "/og-image.png"}">
 <meta property="og:locale" content="${LOCALE[l]}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Site summary for AI assistants">
@@ -92,7 +92,11 @@ ${ld(crumbs)}
     <p class="small"><b>${esc(u.format)}:</b> ${esc(d.format)}</p>
   </aside>
 </div></header>
-<section class="band panel"><div class="wrap two">
+${d.feature ? `<section class="band psst"><div class="wrap psstwrap">
+  <figure><img src="${d.feature.img}" width="300" height="360" alt="${esc(d.feature.alt)}"></figure>
+  <div><h2>${esc(d.feature.h)}</h2><p>${esc(d.feature.p)}</p><p class="small">${esc(d.feature.small)}</p></div>
+</div></section>
+` : ""}<section class="band panel"><div class="wrap two">
   <div><h2>${esc(u.inside)}</h2><ul class="ticks">${d.inside.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>
   <div><h2>${esc(u.who)}</h2><p>${esc(d.who)}</p>
     <div class="sample"><h3>${esc(d.sampleH)}</h3><ol>${d.samples.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div></div>
@@ -170,6 +174,14 @@ footer{border-top:2px solid var(--ink)}
 footer p,footer li{font-size:15px;color:var(--soft)}
 footer ul{list-style:none;margin:0;padding:0}footer li{margin-bottom:6px}
 @media(max-width:760px){.hero,.two,.faq,.foot{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}}
+.psst{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.psstwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 48px;align-items:center}
+.psst figure{margin:0;width:min(300px,80vw);justify-self:center}
+.psst img{display:block;width:100%;height:auto;border-radius:20px;box-shadow:0 18px 40px -18px rgba(153,15,61,.55);animation:psst 4.5s ease-in-out infinite;transform-origin:50% 90%}
+.psst h2{color:var(--claret)}
+@keyframes psst{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-3deg)}82%{transform:rotate(2.5deg)}88%{transform:rotate(-1.5deg)}94%{transform:rotate(.5deg)}}
+@media (prefers-reduced-motion:reduce){.psst img{animation:none}}
+@media (max-width:720px){.psstwrap{grid-template-columns:1fr}}
 `;
 
 for (const p of P) for (const l of LANGS) {
