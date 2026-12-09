@@ -1,5 +1,6 @@
 // Cloudflare settings: serve the landing-page folder as a static site.
 // _redirects (the /go/ short links) and pretty URLs work the same as on Netlify.
+// Production branch (set in the Cloudflare dashboard): ccr-a80a3523-wjnseo
 {
   "name": "chismosa",
   "compatibility_date": "2026-12-01",
