@@ -3,5 +3,6 @@ User-agent: *
 Allow: /
 # /go/ links are affiliate redirects, not pages.
 Disallow: /go/
+Disallow: /social/
 
 Sitemap: https://xn--chismosacaf-lbb.com/sitemap.xml
