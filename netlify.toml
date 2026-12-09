@@ -2,3 +2,7 @@
   base = "landing-page"
   publish = "."
   command = ""
+
+[functions]
+  # relative to the base directory (landing-page), so this is the repo's netlify/functions
+  directory = "../netlify/functions"
