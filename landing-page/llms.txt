@@ -6,6 +6,7 @@ Website: https://xn--chismosacaf-lbb.com/ (chismosacafé.com)
 Contact: hola@chismosacafé.com (hola@xn--chismosacaf-lbb.com)
 Instagram: https://www.instagram.com/chismosa.media/
 About us: [English](https://xn--chismosacaf-lbb.com/about/), [Español](https://xn--chismosacaf-lbb.com/es/sobre-nosotros/), [Tagalog](https://xn--chismosacaf-lbb.com/tl/tungkol-sa-amin/)
+Free QR code maker: [English](https://xn--chismosacaf-lbb.com/qr-code-generator/), [Español](https://xn--chismosacaf-lbb.com/es/generador-de-codigo-qr/), [Tagalog](https://xn--chismosacaf-lbb.com/tl/qr-code-generator/)
 Languages: English, Spanish (español), Tagalog. Add ?lang=es or ?lang=tl to the URL for the Spanish or Tagalog page.
 
 ## Products

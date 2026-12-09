@@ -4,6 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const P = require("./products.js");
 const A = require("./about.js");
+const TL = require("./tool.js");
 const ROOT = path.join(__dirname, "..", "landing-page");
 const SITE = "https://xn--chismosacaf-lbb.com";
 const DISPLAY = "chismosacafé.com";
@@ -173,6 +174,31 @@ footer{border-top:2px solid var(--ink)}
 .foot{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
 footer p,footer li{font-size:15px;color:var(--soft)}
 footer ul{list-style:none;margin:0;padding:0}footer li{margin-bottom:6px}
+[hidden]{display:none!important}
+.qm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.qm-form fieldset{border:0;padding:0;margin:0 0 20px}
+.qm-form legend{font-weight:800;font-size:22px;letter-spacing:-.01em;margin-bottom:10px;padding:0}
+.qm-form label{display:grid;gap:6px;font-size:15px;font-weight:600;margin-bottom:14px}
+.qm-form input:not([type=radio]):not([type=checkbox]):not([type=range]):not([type=color]),.qm-form select{font:inherit;font-size:16px;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.qm-form input[type=range]{width:100%;accent-color:var(--claret);min-height:32px}
+.qm-form input[type=color]{width:64px;height:44px;border:1px solid var(--line);border-radius:6px;padding:2px;background:var(--bg)}
+.qm-row{display:flex!important;align-items:center;gap:14px}
+.qm-check{display:flex!important;align-items:center;gap:10px;font-weight:600}.qm-check input{width:22px;height:22px;accent-color:var(--claret)}
+.qm-tabs{display:flex;gap:8px;margin-bottom:14px}.qm-tabs label{flex:1;display:flex!important;align-items:center;justify-content:center;gap:8px;min-height:48px;border:2px solid var(--ink);border-radius:8px;margin:0;cursor:pointer}
+.qm-tabs label:has(input:checked){background:var(--ink);color:var(--bg)}.qm-tabs input{accent-color:var(--claret)}
+.linkbtn{background:none;border:0;color:var(--claret);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:0 0 14px;min-height:32px}
+.qm-preview{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;max-width:440px}
+.qm-preview canvas,.qm-sign canvas{display:block;width:100%;height:auto}
+.qm-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:32px;margin:0;color:#5a4f4b;background:#fff;border-radius:12px;max-width:none}
+.qm-msg{min-height:1.5em;font-size:15px;font-weight:600;margin-top:12px}.qm-msg.ok{color:var(--teal)}.qm-msg.bad{color:var(--claret)}
+.qm-h{font-size:22px;margin:20px 0 10px}
+.qm-btns{display:flex;flex-wrap:wrap;gap:10px}.qm-btns .btn{width:auto;flex:1 1 200px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--claret);border:2px solid var(--claret)!important}
+.qm-sign{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px;max-width:420px;box-shadow:0 18px 40px -24px rgba(26,24,23,.45)}
+.qm-how{padding-left:22px}.qm-how li{margin-bottom:10px}
+.qm button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:760px){.qm{grid-template-columns:minmax(0,1fr)}}
+@media print{body *{visibility:hidden}.qm-print,.qm-print *{visibility:visible}.qm-print{position:fixed;inset:0;width:100%}}
 @media(max-width:760px){.hero,.two,.faq,.foot{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}}
 .psst{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .psstwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 48px;align-items:center}
@@ -258,16 +284,130 @@ for (const l of LANGS) {
   fs.writeFileSync(path.join(dir, "index.html"), aboutPage(l));
 }
 
+// Free QR maker: one page per language; the maker script is landing-page/js/qr-maker.js
+const turl = l => `${SITE}/${TL[l].slug}/`;
+function toolPage(l) {
+  const d = TL[l], u = UI[l], t = d.ui, kit = byKey.qr;
+  const alts = LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${turl(x)}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${turl("en")}">`;
+  const switcher = LANGS.map(x => x === l ? `<span aria-current="page">${x.toUpperCase()}</span>` : `<a href="/${TL[x].slug}/" hreflang="${x}" lang="${x}">${x.toUpperCase()}</a>`).join("");
+  const app = { "@context": "https://schema.org", "@type": "WebApplication", name: d.h1, description: d.desc, url: turl(l), inLanguage: l, applicationCategory: "UtilitiesApplication", operatingSystem: "Any (web browser)", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@id": `${SITE}/#org` } };
+  const faq = { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: l, mainEntity: d.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+  const allLinks = P.map(r => `<li><a href="/${r[l].slug}/">${esc(r[l].name)}</a></li>`).join("");
+  return `<!DOCTYPE html>
+<html lang="${l}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(d.title)} | Chismosa Media</title>
+<meta name="description" content="${esc(d.desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#990f3d">
+<link rel="canonical" href="${turl(l)}">
+${alts}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chismosa Media">
+<meta property="og:title" content="${esc(d.h1)}">
+<meta property="og:description" content="${esc(d.desc)}">
+<meta property="og:url" content="${turl(l)}">
+<meta property="og:image" content="${SITE}/img/scan-me-qr-kit.png">
+<meta property="og:locale" content="${LOCALE[l]}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guide.css">
+${ld(app)}
+${ld(faq)}
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="${HOME[l]}">Chismosa Media</a>
+  <a class="l" href="${HOME[l]}#guides">${esc(u.all)}</a>
+  <div class="langs" role="group" aria-label="${esc(u.lang)}">${switcher}</div>
+</div></nav>
+<main>
+<header class="band"><div class="wrap">
+  <p class="crumb"><a href="${HOME[l]}">${esc(u.home)}</a> / ${esc(d.nav)}</p>
+  <h1>${esc(d.h1)}</h1>
+  <p class="lead">${esc(d.lead)}</p>
+</div></header>
+<section class="band panel" id="maker"><div class="wrap qm">
+  <form class="qm-form" onsubmit="return false">
+    <fieldset><legend>${esc(t.step1)}</legend>
+      <div class="qm-tabs" role="radiogroup"><label><input type="radio" name="mode" value="link" checked> ${esc(t.tabLink)}</label><label><input type="radio" name="mode" value="wifi"> ${esc(t.tabWifi)}</label></div>
+      <div data-show="link"><label>${esc(t.url)}<input id="qUrl" type="url" inputmode="url" placeholder="${esc(t.urlPh)}" autocomplete="url"></label></div>
+      <div data-show="wifi" hidden>
+        <label>${esc(t.ssid)}<input id="qSsid" autocomplete="off" spellcheck="false"></label>
+        <label>${esc(t.pass)}<input id="qPass" autocomplete="off" spellcheck="false"></label>
+        <label>${esc(t.sec)}<select id="qSec"><option value="WPA">${esc(t.secWpa)}</option><option value="WEP">${esc(t.secWep)}</option><option value="nopass">${esc(t.secNone)}</option></select></label>
+        <label class="qm-check"><input id="qHidden" type="checkbox"> ${esc(t.hidden)}</label>
+      </div>
+    </fieldset>
+    <fieldset><legend>${esc(t.step2)}</legend>
+      <label>${esc(t.logo)}<input id="qLogo" type="file" accept="image/*"></label>
+      <button type="button" class="linkbtn" id="qLogoX" hidden>${esc(t.removeLogo)}</button>
+      <label>${esc(t.logoSize)}: <output id="qSizeOut">20%</output><input id="qSize" type="range" min="10" max="25" value="20"></label>
+      <label class="qm-row">${esc(t.color)} <input id="qColor" type="color" value="#1a1817"></label>
+    </fieldset>
+    <p class="small">🔒 ${esc(t.private)}<br>${esc(t.static)}</p>
+  </form>
+  <div class="qm-out">
+    <div class="qm-preview"><canvas id="qCanvas" width="600" height="600" role="img" aria-label="${esc(t.previewAlt)}"></canvas><p class="qm-empty" id="qEmpty">${esc(t.empty)}</p></div>
+    <p class="qm-msg" id="qMsg" role="status"></p>
+    <h2 class="qm-h">${esc(t.step3)}</h2>
+    <div class="qm-btns"><button type="button" class="btn" id="qPng">${esc(t.png)}</button><button type="button" class="btn ghost" id="qSvg">${esc(t.svg)}</button></div>
+  </div>
+</div></section>
+<section class="band" id="sign"><div class="wrap qm">
+  <form class="qm-form" onsubmit="return false"><fieldset><legend>${esc(t.step4)}</legend>
+    <label>${esc(t.heading)}<input id="sTitle"></label>
+    <label>${esc(t.business)}<input id="sBiz"></label>
+    <label data-show="link">${esc(t.line)}<input id="sLine" placeholder="${esc(t.linePh)}"></label>
+    <label class="qm-check" data-show="wifi" hidden><input id="sShow" type="checkbox" checked> ${esc(t.showPass)}</label>
+    <label class="qm-check"><input id="sCredit" type="checkbox" checked> ${esc(t.credit)}</label>
+  </fieldset>
+  <div class="qm-btns"><button type="button" class="btn" id="sPng">${esc(t.signPng)}</button><button type="button" class="btn ghost" id="sPrint">${esc(t.print)}</button></div></form>
+  <div class="qm-sign"><canvas id="sCanvas" width="1275" height="1650" role="img" aria-label="${esc(t.signAlt)}"></canvas></div>
+</div></section>
+<section class="band panel"><div class="wrap two">
+  <div><h2>${esc(d.howH)}</h2><ol class="qm-how">${d.how.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>
+  <div class="sample"><h3>${esc(d.kitH)}</h3><p>${esc(d.kitP)}</p><a class="btn" href="/${kit[l].slug}/">${esc(d.kitCta)} · ${esc(kit.price)}</a></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>${esc(d.faqH)}</h2>
+  <div class="faq">${d.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap foot">
+  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a></p></div>
+  <div><p><b>${esc(u.all)}</b></p><ul>${allLinks}</ul></div>
+</div></footer>
+<script>window.QM_TEXT = ${JSON.stringify(t).replace(/</g, "\\u003c")};</script>
+<script src="/js/qrcode.js"></script>
+<script src="/js/qr-maker.js"></script>
+</body>
+</html>
+`;
+}
+for (const l of LANGS) {
+  const dir = path.join(ROOT, TL[l].slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), toolPage(l));
+}
+
 // sitemap: home (3 languages) + every product page, each with its alternates
 const alt = (m) => LANGS.map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${m[x]}"/>`).join("\n") + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${m.en}"/>`;
 const entry = (loc, m) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${TODAY}</lastmod>\n${alt(m)}\n  </url>`;
 const homeM = { en: SITE + "/", es: SITE + "/?lang=es", tl: SITE + "/?lang=tl" };
 const urls = LANGS.map(l => entry(homeM[l], homeM));
 { const m = Object.fromEntries(LANGS.map(l => [l, aurl(l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
+{ const m = Object.fromEntries(LANGS.map(l => [l, turl(l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 for (const p of P) { const m = Object.fromEntries(LANGS.map(l => [l, url(p, l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
 
-console.log(`built ${P.length * LANGS.length} product pages + 3 about pages + guide.css + sitemap.xml`);
+console.log(`built ${P.length * LANGS.length} product pages + 3 about pages + 3 QR maker pages + guide.css + sitemap.xml`);
 
 // wire the home page: card links (PAGES map) and a static, crawlable list of every page
 const HP = path.join(ROOT, "index.html");
@@ -286,5 +426,6 @@ let llms = fs.readFileSync(LP, "utf8").replace(/\n## Product pages[^]*?(?=\n## |
 const sec = `\n## Product pages\n\nEach product has its own page with what's inside, a free sample and an FAQ, in three languages.\n\n` +
   P.map(p => `- ${p.en.name}: ${LANGS.map(l => `[${NAMES[l]}](${url(p, l)})`).join(", ")}`).join("\n") + "\n";
 llms = llms.replace("\n## What the guides teach", sec + "\n## What the guides teach");
+llms = llms.replace(/\nFree QR code maker: .*/, "").replace(/(\nInstagram: .*)/, `$1\nFree QR code maker: ${LANGS.map(l => `[${NAMES[l]}](${turl(l)})`).join(", ")}`);
 llms = llms.replace(/\nAbout us: .*/, "").replace(/(\nInstagram: .*)/, `$1\nAbout us: ${LANGS.map(l => `[${NAMES[l]}](${aurl(l)})`).join(", ")}`);
 fs.writeFileSync(LP, llms);

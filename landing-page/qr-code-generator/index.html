@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free QR Code Generator With Logo + Wi-Fi QR Sign (No Sign-Up) | Chismosa Media</title>
+<meta name="description" content="Make a free QR code with your logo for your website, booking page, review link or Wi-Fi. Static codes that never expire, no sign-up, and a printable sign in English, Spanish and Tagalog.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#990f3d">
+<link rel="canonical" href="https://xn--chismosacaf-lbb.com/qr-code-generator/">
+<link rel="alternate" hreflang="en" href="https://xn--chismosacaf-lbb.com/qr-code-generator/">
+<link rel="alternate" hreflang="es" href="https://xn--chismosacaf-lbb.com/es/generador-de-codigo-qr/">
+<link rel="alternate" hreflang="tl" href="https://xn--chismosacaf-lbb.com/tl/qr-code-generator/">
+<link rel="alternate" hreflang="x-default" href="https://xn--chismosacaf-lbb.com/qr-code-generator/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chismosa Media">
+<meta property="og:title" content="Free QR code maker with your logo">
+<meta property="og:description" content="Make a free QR code with your logo for your website, booking page, review link or Wi-Fi. Static codes that never expire, no sign-up, and a printable sign in English, Spanish and Tagalog.">
+<meta property="og:url" content="https://xn--chismosacaf-lbb.com/qr-code-generator/">
+<meta property="og:image" content="https://xn--chismosacaf-lbb.com/img/scan-me-qr-kit.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guide.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free QR code maker with your logo","description":"Make a free QR code with your logo for your website, booking page, review link or Wi-Fi. Static codes that never expire, no sign-up, and a printable sign in English, Spanish and Tagalog.","url":"https://xn--chismosacaf-lbb.com/qr-code-generator/","inLanguage":"en","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@id":"https://xn--chismosacaf-lbb.com/#org"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Is this QR code generator really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No sign-up, no trial, no watermark on the code. The codes are static, so they never expire and have no scan limits."}},{"@type":"Question","name":"How does a Wi-Fi QR code work?","acceptedAnswer":{"@type":"Answer","text":"It holds your network name, password and security type. When a customer scans it, their phone offers to join your Wi-Fi without typing the password. It works on iPhone and Android cameras."}},{"@type":"Question","name":"Is my Wi-Fi password safe?","acceptedAnswer":{"@type":"Answer","text":"The code is made in your browser. Your password and logo are never sent anywhere. Anyone who scans the sign can join your network, so use a guest network for customers."}},{"@type":"Question","name":"Can I put my logo in the middle?","acceptedAnswer":{"@type":"Answer","text":"Yes. The maker uses the strongest error correction (H), so up to about 30% of the code can be covered. Keep the logo at 25% or less, and always test before printing."}}]}</script>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="/">Chismosa Media</a>
+  <a class="l" href="/#guides">All guides</a>
+  <div class="langs" role="group" aria-label="Language"><span aria-current="page">EN</span><a href="/es/generador-de-codigo-qr/" hreflang="es" lang="es">ES</a><a href="/tl/qr-code-generator/" hreflang="tl" lang="tl">TL</a></div>
+</div></nav>
+<main>
+<header class="band"><div class="wrap">
+  <p class="crumb"><a href="/">Home</a> / Free QR maker</p>
+  <h1>Free QR code maker with your logo</h1>
+  <p class="lead">Make a QR code for your link or your Wi-Fi, put your logo in the middle, and print a sign in English, Spanish and Tagalog. Free, no sign-up, and it never expires.</p>
+</div></header>
+<section class="band panel" id="maker"><div class="wrap qm">
+  <form class="qm-form" onsubmit="return false">
+    <fieldset><legend>1. What should it open?</legend>
+      <div class="qm-tabs" role="radiogroup"><label><input type="radio" name="mode" value="link" checked> Website link</label><label><input type="radio" name="mode" value="wifi"> Wi-Fi</label></div>
+      <div data-show="link"><label>Link (website, booking page, Google review link, menu…)<input id="qUrl" type="url" inputmode="url" placeholder="https://" autocomplete="url"></label></div>
+      <div data-show="wifi" hidden>
+        <label>Network name<input id="qSsid" autocomplete="off" spellcheck="false"></label>
+        <label>Password<input id="qPass" autocomplete="off" spellcheck="false"></label>
+        <label>Security<select id="qSec"><option value="WPA">WPA / WPA2 / WPA3 (most common)</option><option value="WEP">WEP (old routers)</option><option value="nopass">No password</option></select></label>
+        <label class="qm-check"><input id="qHidden" type="checkbox"> Hidden network</label>
+      </div>
+    </fieldset>
+    <fieldset><legend>2. Make it yours</legend>
+      <label>Your logo (optional)<input id="qLogo" type="file" accept="image/*"></label>
+      <button type="button" class="linkbtn" id="qLogoX" hidden>Remove logo</button>
+      <label>Logo size: <output id="qSizeOut">20%</output><input id="qSize" type="range" min="10" max="25" value="20"></label>
+      <label class="qm-row">Code color <input id="qColor" type="color" value="#1a1817"></label>
+    </fieldset>
+    <p class="small">🔒 Private: your Wi-Fi password and logo never leave your device. Nothing is uploaded.<br>These are static QR codes: they never expire and have no scan limits.</p>
+  </form>
+  <div class="qm-out">
+    <div class="qm-preview"><canvas id="qCanvas" width="600" height="600" role="img" aria-label="Your QR code"></canvas><p class="qm-empty" id="qEmpty">Type a link or your Wi-Fi details to see your code.</p></div>
+    <p class="qm-msg" id="qMsg" role="status"></p>
+    <h2 class="qm-h">3. Save it</h2>
+    <div class="qm-btns"><button type="button" class="btn" id="qPng">Download PNG</button><button type="button" class="btn ghost" id="qSvg">Download SVG (best for printing)</button></div>
+  </div>
+</div></section>
+<section class="band" id="sign"><div class="wrap qm">
+  <form class="qm-form" onsubmit="return false"><fieldset><legend>4. Print a sign</legend>
+    <label>Big title on the sign<input id="sTitle"></label>
+    <label>Business name (optional)<input id="sBiz"></label>
+    <label data-show="link">Line under the code (optional)<input id="sLine" placeholder="Leave us a review ⭐"></label>
+    <label class="qm-check" data-show="wifi" hidden><input id="sShow" type="checkbox" checked> Print the network name and password on the sign</label>
+    <label class="qm-check"><input id="sCredit" type="checkbox" checked> Small “free sign from chismosacafé.com” line</label>
+  </fieldset>
+  <div class="qm-btns"><button type="button" class="btn" id="sPng">Download sign (PNG)</button><button type="button" class="btn ghost" id="sPrint">Print sign</button></div></form>
+  <div class="qm-sign"><canvas id="sCanvas" width="1275" height="1650" role="img" aria-label="Your sign"></canvas></div>
+</div></section>
+<section class="band panel"><div class="wrap two">
+  <div><h2>How to use it</h2><ol class="qm-how"><li>Pick Website link or Wi-Fi, then type your link or your network name and password.</li><li>Add your logo if you want. Keep it at 25% or less so phones can still read the code.</li><li>Download the PNG for screens and Instagram, or the SVG for printing.</li><li>Make the sign, print it, and test it with two phones before you put it out.</li></ol></div>
+  <div class="sample"><h3>Want table tents, coasters and business cards too?</h3><p>The Scan Me QR Kit has editable templates for counter signs, table tents, business cards, coasters, stickers and Instagram, plus how to help customers scan from a screen.</p><a class="btn" href="/qr-code-with-logo/">See the Scan Me QR Kit · $15</a></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>Questions</h2>
+  <div class="faq"><details><summary>Is this QR code generator really free?</summary><p>Yes. No sign-up, no trial, no watermark on the code. The codes are static, so they never expire and have no scan limits.</p></details><details><summary>How does a Wi-Fi QR code work?</summary><p>It holds your network name, password and security type. When a customer scans it, their phone offers to join your Wi-Fi without typing the password. It works on iPhone and Android cameras.</p></details><details><summary>Is my Wi-Fi password safe?</summary><p>The code is made in your browser. Your password and logo are never sent anywhere. Anyone who scans the sign can join your network, so use a guest network for customers.</p></details><details><summary>Can I put my logo in the middle?</summary><p>Yes. The maker uses the strongest error correction (H), so up to about 30% of the code can be covered. Keep the logo at 25% or less, and always test before printing.</p></details></div>
+</div></section>
+</main>
+<footer class="band"><div class="wrap foot">
+  <div><p><b>Chismosa Media</b></p><p>A chismosa spreads the word. Our guides show small businesses how to spread theirs.</p><p><a href="/">chismosacafé.com</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/about/">About us</a></p></div>
+  <div><p><b>All guides</b></p><ul><li><a href="/google-reviews-kit/">The Google Reviews Kit</a></li><li><a href="/money-tracker/">Simple Money Tracker</a></li><li><a href="/customer-text-scripts/">Customer Text Scripts</a></li><li><a href="/client-paperwork-kit/">The Client Paperwork Kit</a></li><li><a href="/tiktok-meta-email-setup-kit/">The 3-Channel Setup Kit</a></li><li><a href="/ad-hook-swipe-file/">The Ad Hook &amp; Email Swipe File</a></li><li><a href="/qr-code-with-logo/">Scan Me QR Kit</a></li><li><a href="/starter-bundle/">The Small Business Starter Bundle</a></li></ul></div>
+</div></footer>
+<script>window.QM_TEXT = {"step1":"1. What should it open?","tabLink":"Website link","tabWifi":"Wi-Fi","url":"Link (website, booking page, Google review link, menu…)","urlPh":"https://","ssid":"Network name","pass":"Password","sec":"Security","secWpa":"WPA / WPA2 / WPA3 (most common)","secWep":"WEP (old routers)","secNone":"No password","hidden":"Hidden network","step2":"2. Make it yours","logo":"Your logo (optional)","logoSize":"Logo size","color":"Code color","removeLogo":"Remove logo","step3":"3. Save it","png":"Download PNG","svg":"Download SVG (best for printing)","step4":"4. Print a sign","heading":"Big title on the sign","business":"Business name (optional)","line":"Line under the code (optional)","linePh":"Leave us a review ⭐","showPass":"Print the network name and password on the sign","credit":"Small “free sign from chismosacafé.com” line","signPng":"Download sign (PNG)","print":"Print sign","wifiTitle":"Free Wi-Fi","scanTitle":"Scan me","ssidLabel":"Network","passLabel":"Password","empty":"Type a link or your Wi-Fi details to see your code.","ok":"✓ Scan check passed: your browser's QR reader read it. Still test it with two phones before printing.","bad":"Your browser couldn't read it. Make the logo smaller or the color darker.","test":"Test it with two phones (iPhone and Android) before printing.","light":"That color is too light. Pick a darker one so phones can read it.","long":"That's too long to fit in a QR code. Use a shorter link.","private":"Private: your Wi-Fi password and logo never leave your device. Nothing is uploaded.","static":"These are static QR codes: they never expire and have no scan limits.","previewAlt":"Your QR code","signAlt":"Your sign"};</script>
+<script src="/js/qrcode.js"></script>
+<script src="/js/qr-maker.js"></script>
+</body>
+</html>

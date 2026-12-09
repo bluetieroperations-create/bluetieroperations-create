@@ -123,6 +123,7 @@ details{border-bottom:1px solid var(--line);padding:4px 0}
 summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;list-style-position:outside}
 details p{color:var(--soft);font-size:16px}
 .audit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.freemore{margin:6px 0 0;font-size:15px;border-top:1px solid var(--line);padding-top:12px;width:100%;max-width:none}.freemore a{color:var(--claret);font-weight:700}
 .freecard{display:grid;gap:14px;justify-items:start;background:var(--panel);color:var(--ink);border-radius:8px;padding:24px}
 label{display:grid;gap:6px;font-size:15px;font-weight:600}
 input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
@@ -292,6 +293,7 @@ footer .wrap.allpages{display:block;margin-top:24px;padding-top:16px;border-top:
     <div class="freecard">
       <a class="btn" href="/free-tax-guide" target="_blank" rel="noopener" data-t="fSubmit">Get the free guide</a>
       <p class="small" data-t="fNote">Free on Gumroad: enter $0 and your email, and the 3 PDFs arrive right away. We'll also email you when a new guide comes out. Unsubscribe any time.</p>
+      <p class="freemore"><b data-t="fMoreH">Also free:</b> <a href="/qr-code-generator/" data-qrtool data-t="fMore">QR code maker with your logo + Wi-Fi sign</a> →</p>
     </div>
   </div>
 </section>
@@ -434,6 +436,7 @@ const T = {
     frH:"Gratis: Venmo, Zelle e impuestos (guía 2026)", frLead:"¿Te pagan por Venmo, Zelle, Cash App o PayPal? Esta guía de 4 páginas explica lo que espera el IRS en palabras sencillas. PDFs en español, inglés y tagalo.",
     fr1:"Qué cambió: la regla del 1099-K de $20,000 y 200 pagos", fr2:"Pagos de clientes vs. reembolsos y regalos, lado a lado", fr3:"Pagar a ayudantes: la nueva regla de $2,000 del 1099-NEC y una rutina mensual de 15 minutos",
     fName:"Nombre", fEmail:"Email", fLang:"Idioma", fSubmit:"Quiero la guía gratis",
+    fMoreH:"También gratis:", fMore:"Generador de código QR con tu logo + letrero de Wi-Fi",
     fNote:"Gratis en Gumroad: escribe $0 y tu email, y los 3 PDFs llegan al momento. También te avisaremos por email cuando salga una guía nueva. Puedes darte de baja cuando quieras.",
     toolsH:"Herramientas que usan las guías", toolsLead:"El software que las guías te enseñan a usar. Muchas tienen planes gratis para empezar.",
     disc:"Algunos enlaces de arriba y dentro de las guías son de afiliado. Si te registras con ellos, podemos recibir una comisión sin costo extra para ti. Solo incluimos herramientas que las guías realmente usan.",
@@ -497,6 +500,7 @@ const T = {
     frH:"Libre: Venmo, Zelle at Buwis (2026 guide)", frLead:"Binabayaran ka ba sa Venmo, Zelle, Cash App o PayPal? Ipinapaliwanag ng 4-pahinang guide na ito ang inaasahan ng IRS sa simpleng salita. May PDF sa English, Spanish at Tagalog.",
     fr1:"Ano ang nagbago: ang 1099-K rule na $20,000 at 200 bayad", fr2:"Bayad ng customer vs. ibinalik na pera at regalo, magkatabi", fr3:"Pagbabayad sa helper: ang bagong $2,000 rule sa 1099-NEC, at 15-minutong buwanang routine",
     fName:"Pangalan", fEmail:"Email", fLang:"Wika", fSubmit:"Kunin ang libreng guide",
+    fMoreH:"Libre rin:", fMore:"QR code maker na may logo mo + Wi-Fi sign",
     fNote:"Libre sa Gumroad: ilagay ang $0 at ang email mo, at darating agad ang 3 PDF. Mag-e-email din kami kapag may bagong guide. Puwede kang mag-unsubscribe kahit kailan.",
     toolsH:"Mga tool na ginagamit ng mga guide", toolsLead:"Ang software na itinuturo ng mga guide. Marami ang may libreng plan para makapagsimula.",
     disc:"Ang ilang link sa itaas at sa loob ng mga guide ay affiliate links. Kung mag-sign up ka gamit ang mga ito, maaari kaming kumita ng komisyon nang walang dagdag na bayad sa iyo. Isinasama lang namin ang mga tool na talagang ginagamit sa mga guide.",
@@ -645,6 +649,7 @@ const apply = l => {
   for (const el of nodes) el.textContent = lang === "en" ? el.dataset.en : (T[lang][el.dataset.t] ?? el.dataset.en);
   for (const b of document.querySelectorAll(".langs button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
   for (const a of document.querySelectorAll("a[data-about]")) a.href = ABOUT[lang];
+  for (const a of document.querySelectorAll("a[data-qrtool]")) a.href = {en:"/qr-code-generator/", es:"/es/generador-de-codigo-qr/", tl:"/tl/qr-code-generator/"}[lang];
   fig.setAttribute("aria-label", str("routeAria"));
   renderGuides();
   renderTools();
