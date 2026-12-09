@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name='impact-site-verification' value='ce4f03a0-0814-4073-a064-7724aaa07b14'>
-<meta name="claude:search" content="A one-page shop for Chismosa Media's step-by-step marketing guides for small business owners, in English, Spanish and Tagalog with a language switch. It shows a drawn route of the TikTok, Meta and email system the guides teach, guide cards with one-time prices, a free checklist signup, the tools the guides use with affiliate disclosure, and FAQs. Pale pink ground, dark ink, teal and claret accents, newspaper-style type.">
+<meta name="claude:search" content="A one-page shop for Chismosa Media's step-by-step marketing guides for small business owners, in English, Spanish and Tagalog with a language switch. It shows a drawn route of the TikTok, Meta and email system the guides teach, guide cards with one-time prices, a free tax guide download, the tools the guides use with affiliate disclosure, and FAQs. Pale pink ground, dark ink, teal and claret accents, newspaper-style type.">
 <title>Chismosa Media | Step-by-step marketing guides in English, Spanish & Tagalog</title>
 <meta name="description" content="Step-by-step PDF guides that show small business owners how to set up TikTok Ads, Meta (Facebook and Instagram) Ads and email marketing. Pay once. In English, Spanish and Tagalog.">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -122,7 +122,7 @@ details{border-bottom:1px solid var(--line);padding:4px 0}
 summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px;list-style-position:outside}
 details p{color:var(--soft);font-size:16px}
 .audit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
-form{display:grid;gap:14px;background:var(--panel);color:var(--ink);border-radius:8px;padding:24px}
+.freecard{display:grid;gap:14px;justify-items:start;background:var(--panel);color:var(--ink);border-radius:8px;padding:24px}
 label{display:grid;gap:6px;font-size:15px;font-weight:600}
 input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
 .msg{font-size:15px;min-height:1.5em}
@@ -184,7 +184,7 @@ footer .wrap.allpages{display:block;margin-top:24px;padding-top:16px;border-top:
       <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="tl" lang="tl" title="Tagalog" aria-pressed="false">TL</button>
     </div>
-    <a class="btn" href="#free" data-t="navCta">Free checklist</a>
+    <a class="btn" href="#free" data-t="navCta">Free guide</a>
   </div>
 </nav>
 
@@ -198,7 +198,7 @@ footer .wrap.allpages{display:block;margin-top:24px;padding-top:16px;border-top:
         <p class="lead" data-t="lead">Step-by-step PDF guides for small business owners. Set up TikTok Ads, Meta Ads and email that turn strangers into paying customers, in English, Spanish or Tagalog.</p>
         <div class="cta">
           <a class="btn" href="#guides" data-t="cta1">See the guides</a>
-          <a class="btn ghost" href="#free" data-t="cta2">Get the free checklist</a>
+          <a class="btn ghost" href="#free" data-t="cta2">Get the free tax guide</a>
         </div>
       </div>
     </div>
@@ -239,28 +239,18 @@ footer .wrap.allpages{display:block;margin-top:24px;padding-top:16px;border-top:
 <section class="band" id="free">
   <div class="wrap audit">
     <div>
-      <h2 data-t="frH">Free: the 7-day launch checklist</h2>
-      <p class="lead" data-t="frLead">The one-page checklist from the kit. Tell us where to send it and in which language.</p>
+      <h2 data-t="frH">Free: Venmo, Zelle &amp; Taxes (2026 guide)</h2>
+      <p class="lead" data-t="frLead">Get paid on Venmo, Zelle, Cash App or PayPal? This 4-page guide explains what the IRS expects in plain language. PDFs in English, Spanish and Tagalog.</p>
       <ul class="points">
-        <li data-t="fr1">Every setup step in order, one line each</li>
-        <li data-t="fr2">The settings most beginners get wrong</li>
-        <li data-t="fr3">Links to the free plans of the tools you need</li>
+        <li data-t="fr1">What changed: the $20,000 / 200-payment 1099-K rule</li>
+        <li data-t="fr2">Customer payments vs. paybacks and gifts, side by side</li>
+        <li data-t="fr3">Paying helpers: the new $2,000 1099-NEC rule, plus a 15-minute monthly routine</li>
       </ul>
     </div>
-    <form id="freeForm" novalidate>
-      <label for="f-name"><span data-t="fName">First name</span><input id="f-name" name="name" autocomplete="given-name" required></label>
-      <label for="f-email"><span data-t="fEmail">Email</span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
-      <label for="f-lang"><span data-t="fLang">Language</span>
-        <select id="f-lang" name="language">
-          <option value="en">English</option>
-          <option value="es">Español</option>
-          <option value="tl">Tagalog</option>
-        </select>
-      </label>
-      <button class="btn" type="submit" data-t="fSubmit">Send me the checklist</button>
-      <p class="msg" id="formMsg" role="status" aria-live="polite"></p>
-      <p class="small" data-t="fNote">We'll also email you when a new guide comes out. Unsubscribe any time.</p>
-    </form>
+    <div class="freecard">
+      <a class="btn" href="/go/free" target="_blank" rel="noopener" data-t="fSubmit">Get the free guide</a>
+      <p class="small" data-t="fNote">Free on Gumroad: enter $0 and your email, and the 3 PDFs arrive right away. We'll also email you when a new guide comes out. Unsubscribe any time.</p>
+    </div>
   </div>
 </section>
 
@@ -361,7 +351,7 @@ const EN = {
     bundle:{n:"Small Business Starter Bundle", f:"3 products, $80 value: save $21", items:["3-Channel Setup Kit","Client Paperwork Kit","Customer Text Scripts","Get customers, look professional, get paid"], buy:"Buy for {p}"},
     book:{n:"The Booked Calendar", f:"Book: Kindle and paperback", items:["The whole system explained, start to finish","Free bonus vault with templates","Spanish edition on Amazon, Tagalog on Google Play"], buy:"Get the book"}
   },
-  soon:"Coming soon. Get the free checklist to hear first.",
+  soon:"Coming soon. Get the free guide to hear first.",
   cats:["Ads and creative","Email and CRM","Payments and paperwork","Workspace and selling"],
   uses:{meta:"Facebook and Instagram ads", tiktok:"TikTok ads and Spark Ads", capcut:"Editing vertical video ads", canva:"Image ads and carousels",
     ghl:"CRM, landing pages, automations", klaviyo:"Email for online stores", mailerlite:"Simple email with a free plan", activecampaign:"Email with advanced automation",
@@ -377,10 +367,10 @@ const EN = {
 const T = {
   es: {
     note:"Configuración pendiente: agrega tu correo, el enlace del formulario y los enlaces de productos en el bloque CONFIG al final de este archivo.",
-    navGuides:"Guías", navLearn:"Qué aprenderás", navTools:"Herramientas", navFaq:"Preguntas", navCta:"Lista gratis",
+    navGuides:"Guías", navLearn:"Qué aprenderás", navTools:"Herramientas", navFaq:"Preguntas", navCta:"Guía gratis",
     h1:"Guías de marketing que te dicen exactamente qué hacer",
     lead:"Guías en PDF paso a paso para dueños de pequeños negocios. Configura TikTok Ads, Meta Ads y email que convierten desconocidos en clientes que pagan, en inglés, español o tagalo.",
-    cta1:"Ver las guías", cta2:"Obtener la lista gratis",
+    cta1:"Ver las guías", cta2:"Obtener la guía gratis",
     f1b:"Pagas una vez", f1s:"sin suscripción, el PDF es tuyo para siempre",
     f2b:"3 idiomas", f2s:"cada guía en inglés, español y tagalo",
     f3b:"Paso a paso", f3s:"listas que sigues en orden, sin teoría",
@@ -394,10 +384,10 @@ const T = {
     s5t:"Anuncios", s5s:"Videos verticales con un gancho en los primeros 3 segundos, más anuncios de imagen sencillos.",
     s6t:"Lanzamiento", s6s:"Campañas de Meta y TikTok con los ajustes que importan cuando el presupuesto es pequeño.",
     s7t:"Rutina semanal", s7s:"Qué quitar, qué probar y qué enviar, cada semana.",
-    frH:"Gratis: la lista de lanzamiento en 7 días", frLead:"La lista de una página que viene en el kit. Dinos a dónde mandarla y en qué idioma.",
-    fr1:"Cada paso de configuración en orden, una línea por paso", fr2:"Los ajustes que más se equivocan los principiantes", fr3:"Enlaces a los planes gratis de las herramientas que necesitas",
-    fName:"Nombre", fEmail:"Email", fLang:"Idioma", fSubmit:"Mándame la lista",
-    fNote:"También te avisaremos por email cuando salga una guía nueva. Puedes darte de baja cuando quieras.",
+    frH:"Gratis: Venmo, Zelle e impuestos (guía 2026)", frLead:"¿Te pagan por Venmo, Zelle, Cash App o PayPal? Esta guía de 4 páginas explica lo que espera el IRS en palabras sencillas. PDFs en español, inglés y tagalo.",
+    fr1:"Qué cambió: la regla del 1099-K de $20,000 y 200 pagos", fr2:"Pagos de clientes vs. reembolsos y regalos, lado a lado", fr3:"Pagar a ayudantes: la nueva regla de $2,000 del 1099-NEC y una rutina mensual de 15 minutos",
+    fName:"Nombre", fEmail:"Email", fLang:"Idioma", fSubmit:"Quiero la guía gratis",
+    fNote:"Gratis en Gumroad: escribe $0 y tu email, y los 3 PDFs llegan al momento. También te avisaremos por email cuando salga una guía nueva. Puedes darte de baja cuando quieras.",
     toolsH:"Herramientas que usan las guías", toolsLead:"El software que las guías te enseñan a usar. Muchas tienen planes gratis para empezar.",
     disc:"Algunos enlaces de arriba y dentro de las guías son de afiliado. Si te registras con ellos, podemos recibir una comisión sin costo extra para ti. Solo incluimos herramientas que las guías realmente usan.",
     faqH:"Preguntas",
@@ -424,7 +414,7 @@ const T = {
       bundle:{n:"Paquete inicial para tu negocio", f:"3 productos, valor de $80: ahorras $21", items:["Kit de 3 Canales","Kit de documentos para clientes","Mensajes listos para tus clientes","Consigue clientes, luce profesional, cobra"], buy:"Comprar por {p}"},
       book:{n:"El Calendario Lleno", f:"Libro: Kindle y pasta blanda", items:["Todo el sistema explicado de principio a fin","Material extra gratis con plantillas","Edición en español en Amazon"], buy:"Ver el libro"}
     },
-    soon:"Muy pronto. Pide la lista gratis para enterarte primero.",
+    soon:"Muy pronto. Pide la guía gratis para enterarte primero.",
     cats:["Anuncios y creativos","Email y CRM","Pagos y papeleo","Trabajo y ventas"],
     uses:{meta:"Anuncios en Facebook e Instagram", tiktok:"Anuncios en TikTok y Spark Ads", capcut:"Edición de videos verticales", canva:"Anuncios de imagen y carruseles",
       ghl:"CRM, páginas de destino y automatizaciones", klaviyo:"Email para tiendas en línea", mailerlite:"Email sencillo con plan gratis", activecampaign:"Email con automatización avanzada",
@@ -438,10 +428,10 @@ const T = {
   },
   tl: {
     note:"Hindi pa tapos ang setup: ilagay ang email mo, ang link ng signup form at ang mga link ng produkto sa CONFIG block sa dulo ng file na ito.",
-    navGuides:"Mga guide", navLearn:"Matututunan mo", navTools:"Mga tool", navFaq:"Mga tanong", navCta:"Libreng checklist",
+    navGuides:"Mga guide", navLearn:"Matututunan mo", navTools:"Mga tool", navFaq:"Mga tanong", navCta:"Libreng guide",
     h1:"Mga marketing guide na nagsasabi kung ano mismo ang gagawin mo",
     lead:"Step-by-step na PDF guides para sa mga may-ari ng maliit na negosyo. I-set up ang TikTok Ads, Meta Ads at email na ginagawang paying customers ang mga estranghero, sa English, Spanish o Tagalog.",
-    cta1:"Tingnan ang mga guide", cta2:"Kunin ang libreng checklist",
+    cta1:"Tingnan ang mga guide", cta2:"Kunin ang libreng guide",
     f1b:"Isang bayad", f1s:"walang subscription, sa iyo na ang PDF",
     f2b:"3 wika", f2s:"bawat guide sa English, Spanish at Tagalog",
     f3b:"Step by step", f3s:"mga checklist na susundan mo nang sunod-sunod, walang teorya",
@@ -455,10 +445,10 @@ const T = {
     s5t:"Ad creative", s5s:"Mga vertical video na may hook sa unang 3 segundo, at simpleng image ads.",
     s6t:"Launch", s6s:"Meta at TikTok campaigns na may tamang settings para sa maliit na budget.",
     s7t:"Lingguhang routine", s7s:"Ano ang tatanggalin, susubukan at ipapadala, linggo-linggo.",
-    frH:"Libre: ang 7-araw na launch checklist", frLead:"Ang isang-pahinang checklist mula sa kit. Sabihin kung saan ipapadala at sa anong wika.",
-    fr1:"Bawat hakbang ng setup nang sunod-sunod, isang linya bawat isa", fr2:"Ang mga setting na madalas magkamali ang mga nagsisimula", fr3:"Mga link sa libreng plan ng mga tool na kailangan mo",
-    fName:"Pangalan", fEmail:"Email", fLang:"Wika", fSubmit:"Ipadala ang checklist",
-    fNote:"Mag-e-email din kami kapag may bagong guide. Puwede kang mag-unsubscribe kahit kailan.",
+    frH:"Libre: Venmo, Zelle at Buwis (2026 guide)", frLead:"Binabayaran ka ba sa Venmo, Zelle, Cash App o PayPal? Ipinapaliwanag ng 4-pahinang guide na ito ang inaasahan ng IRS sa simpleng salita. May PDF sa English, Spanish at Tagalog.",
+    fr1:"Ano ang nagbago: ang 1099-K rule na $20,000 at 200 bayad", fr2:"Bayad ng customer vs. ibinalik na pera at regalo, magkatabi", fr3:"Pagbabayad sa helper: ang bagong $2,000 rule sa 1099-NEC, at 15-minutong buwanang routine",
+    fName:"Pangalan", fEmail:"Email", fLang:"Wika", fSubmit:"Kunin ang libreng guide",
+    fNote:"Libre sa Gumroad: ilagay ang $0 at ang email mo, at darating agad ang 3 PDF. Mag-e-email din kami kapag may bagong guide. Puwede kang mag-unsubscribe kahit kailan.",
     toolsH:"Mga tool na ginagamit ng mga guide", toolsLead:"Ang software na itinuturo ng mga guide. Marami ang may libreng plan para makapagsimula.",
     disc:"Ang ilang link sa itaas at sa loob ng mga guide ay affiliate links. Kung mag-sign up ka gamit ang mga ito, maaari kaming kumita ng komisyon nang walang dagdag na bayad sa iyo. Isinasama lang namin ang mga tool na talagang ginagamit sa mga guide.",
     faqH:"Mga tanong",
@@ -485,7 +475,7 @@ const T = {
       bundle:{n:"Small Business Starter Bundle", f:"3 produkto, $80 na halaga: makatipid ng $21", items:["3-Channel Setup Kit","Client Paperwork Kit","Customer Text Scripts","Makakuha ng customer, magmukhang propesyonal, mabayaran"], buy:"Bilhin sa {p}"},
       book:{n:"Puno ang Kalendaryo", f:"Libro: ebook sa Google Play Books", items:["Ang buong sistema mula umpisa hanggang dulo","Libreng bonus vault na may templates","Tagalog edition sa Google Play Books"], buy:"Tingnan ang libro"}
     },
-    soon:"Malapit na. Kunin ang libreng checklist para mauna kang makaalam.",
+    soon:"Malapit na. Kunin ang libreng guide para mauna kang makaalam.",
     cats:["Ads at creative","Email at CRM","Bayaran at papeles","Trabaho at pagbebenta"],
     uses:{meta:"Ads sa Facebook at Instagram", tiktok:"TikTok ads at Spark Ads", capcut:"Pag-edit ng vertical video ads", canva:"Image ads at carousels",
       ghl:"CRM, landing pages at automations", klaviyo:"Email para sa online stores", mailerlite:"Simpleng email na may libreng plan", activecampaign:"Email na may advanced na automation",
@@ -599,8 +589,6 @@ const apply = l => {
   for (const el of nodes) el.textContent = lang === "en" ? el.dataset.en : (T[lang][el.dataset.t] ?? el.dataset.en);
   for (const b of document.querySelectorAll(".langs button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
   fig.setAttribute("aria-label", str("routeAria"));
-  document.getElementById("f-lang").value = lang;
-  document.getElementById("formMsg").textContent = "";
   renderGuides();
   renderTools();
   draw();
@@ -634,24 +622,6 @@ apply(start);
 const ro = new ResizeObserver(draw);
 ro.observe(fig);
 
-const form = document.getElementById("freeForm");
-const msg = document.getElementById("formMsg");
-const say = (cls, k) => { msg.className = "msg " + cls; msg.textContent = str(k).replace("{e}", CONFIG.email); };
-form.addEventListener("submit", async e => {
-  e.preventDefault();
-  if (!form.checkValidity()) return say("err", "msgInvalid");
-  if (!CONFIG.signupEndpoint) return say("err", "msgSoon");
-  try {
-    const res = await fetch(CONFIG.signupEndpoint, {method:"POST", headers:{Accept:"application/json"}, body:new FormData(form)});
-    if (!res.ok) throw new Error(res.status);
-    const keep = document.getElementById("f-lang").value;
-    form.reset();
-    document.getElementById("f-lang").value = keep;
-    say("ok", "msgOk");
-  } catch (err) {
-    say("err", "msgFail");
-  }
-});
 }
 </script>
 </body>

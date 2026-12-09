@@ -17,7 +17,7 @@ Languages: English, Spanish (español), Tagalog. Add ?lang=es or ?lang=tl to the
 - [Simple Money Tracker](https://bluetier.gumroad.com/l/money-tracker): $12 USD. Google Sheets template for income, expenses and mileage with monthly profit, a tax set-aside percentage and the four quarterly estimated tax periods, plus a how-to guide (PDF). English, Spanish, Tagalog.
 - [The Small Business Starter Bundle](https://bluetier.gumroad.com/l/starter-bundle): $59 USD (an $80 value). The 3-Channel Setup Kit, the Client Paperwork Kit and Customer Text Scripts together.
 - The Booked Calendar (book): coming soon.
-- Free 7-day launch checklist: free with email signup on the website (signup opening soon).
+- Venmo, Zelle & Taxes (free 2026 guide): $0 at https://bluetier.gumroad.com/l/venmo-zelle-taxes. A 4-page guide in English, Spanish and Tagalog: the 1099-K rules for payment apps ($20,000 and 200 payments), what counts as income, paying helpers (1099-NEC, $2,000 threshold) and a monthly routine.
 
 ## Product pages
 
