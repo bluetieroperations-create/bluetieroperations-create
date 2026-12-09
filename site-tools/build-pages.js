@@ -3,6 +3,7 @@
 const fs = require("fs");
 const path = require("path");
 const P = require("./products.js");
+const A = require("./about.js");
 const ROOT = path.join(__dirname, "..", "landing-page");
 const SITE = "https://xn--chismosacaf-lbb.com";
 const DISPLAY = "chismosacafé.com";
@@ -107,7 +108,7 @@ ${ld(crumbs)}
 </div></section>
 </main>
 <footer class="band"><div class="wrap foot">
-  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p>${esc(u.disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a></p></div>
+  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p>${esc(u.disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a></p></div>
   <div><p><b>${esc(u.all)}</b></p><ul>${allLinks}</ul></div>
 </div></footer>
 </body>
@@ -161,6 +162,10 @@ details p{color:var(--soft);font-size:16px}
 .card span{color:var(--soft);font-size:15px}
 .card .go{color:var(--claret);font-weight:600;margin-top:auto;padding-top:8px}
 footer{border-top:2px solid var(--ink)}
+.letter{max-width:40em}.letter p{font-size:19px;line-height:1.7;margin:0 0 20px}.letter h2{margin:36px 0 12px}
+.letter .big{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em;color:var(--claret);margin:28px 0}
+.letter .sign{margin-top:32px}.letter .sign b{display:block;font-size:22px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.ctas .btn{width:auto}.btn.ghost{background:transparent;color:var(--claret);border:2px solid var(--claret)}
 .foot{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
 footer p,footer li{font-size:15px;color:var(--soft)}
 footer ul{list-style:none;margin:0;padding:0}footer li{margin-bottom:6px}
@@ -174,21 +179,90 @@ for (const p of P) for (const l of LANGS) {
 }
 fs.writeFileSync(path.join(ROOT, "guide.css"), CSS);
 
+// About page: a letter to the community, one per language
+const aurl = l => `${SITE}/${A[l].slug}/`;
+function aboutPage(l) {
+  const d = A[l], u = UI[l];
+  const alts = LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${aurl(x)}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${aurl("en")}">`;
+  const switcher = LANGS.map(x => x === l ? `<span aria-current="page">${x.toUpperCase()}</span>` : `<a href="/${A[x].slug}/" hreflang="${x}" lang="${x}">${x.toUpperCase()}</a>`).join("");
+  const mail = `<a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a>`;
+  const body = d.body.map(b => typeof b === "string" ? `<p>${esc(b).replace("{email}", mail)}</p>` : b.h ? `<h2>${esc(b.h)}</h2>` : `<p class="big">${esc(b.big)}</p>`).join("\n    ");
+  const pg = { "@context": "https://schema.org", "@type": "AboutPage", name: d.title, description: d.desc, url: aurl(l), inLanguage: l, about: { "@id": `${SITE}/#org` } };
+  const allLinks = P.map(r => `<li><a href="/${r[l].slug}/">${esc(r[l].name)}</a></li>`).join("");
+  return `<!DOCTYPE html>
+<html lang="${l}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(d.title)} | Chismosa Media</title>
+<meta name="description" content="${esc(d.desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#990f3d">
+<link rel="canonical" href="${aurl(l)}">
+${alts}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chismosa Media">
+<meta property="og:title" content="${esc(d.h1)}">
+<meta property="og:description" content="${esc(d.desc)}">
+<meta property="og:url" content="${aurl(l)}">
+<meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:locale" content="${LOCALE[l]}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guide.css">
+${ld(pg)}
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="${HOME[l]}">Chismosa Media</a>
+  <a class="l" href="${HOME[l]}#guides">${esc(u.all)}</a>
+  <div class="langs" role="group" aria-label="${esc(u.lang)}">${switcher}</div>
+</div></nav>
+<main>
+<article class="band"><div class="wrap letter">
+    <p class="crumb"><a href="${HOME[l]}">${esc(u.home)}</a> / ${esc(d.nav)}</p>
+    <h1>${esc(d.h1)}</h1>
+    <p class="lead">${esc(d.lead)}</p>
+    ${body}
+    <p class="sign">${esc(d.sign[0])}<b>${esc(d.sign[1])}</b></p>
+    <div class="ctas"><a class="btn" href="${HOME[l]}#guides">${esc(d.cta)}</a><a class="btn ghost" href="/go/free">${esc(d.free)}</a></div>
+</div></article>
+</main>
+<footer class="band"><div class="wrap foot">
+  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p>${esc(u.disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · ${mail} · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a></p></div>
+  <div><p><b>${esc(u.all)}</b></p><ul>${allLinks}</ul></div>
+</div></footer>
+</body>
+</html>
+`;
+}
+for (const l of LANGS) {
+  const dir = path.join(ROOT, A[l].slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), aboutPage(l));
+}
+
 // sitemap: home (3 languages) + every product page, each with its alternates
 const alt = (m) => LANGS.map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${m[x]}"/>`).join("\n") + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${m.en}"/>`;
 const entry = (loc, m) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${TODAY}</lastmod>\n${alt(m)}\n  </url>`;
 const homeM = { en: SITE + "/", es: SITE + "/?lang=es", tl: SITE + "/?lang=tl" };
 const urls = LANGS.map(l => entry(homeM[l], homeM));
+{ const m = Object.fromEntries(LANGS.map(l => [l, aurl(l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 for (const p of P) { const m = Object.fromEntries(LANGS.map(l => [l, url(p, l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
 
-console.log(`built ${P.length * LANGS.length} pages + guide.css + sitemap.xml`);
+console.log(`built ${P.length * LANGS.length} product pages + 3 about pages + guide.css + sitemap.xml`);
 
 // wire the home page: card links (PAGES map) and a static, crawlable list of every page
 const HP = path.join(ROOT, "index.html");
 let home = fs.readFileSync(HP, "utf8");
 const pages = Object.fromEntries(P.map(p => [p.key, Object.fromEntries(LANGS.map(l => [l, `/${p[l].slug}/`]))]));
 home = home.replace(/\/\* PAGES:start[^]*?PAGES:end \*\//, `/* PAGES:start (written by site-tools/build-pages.js) */\nconst PAGES = ${JSON.stringify(pages)};\n/* PAGES:end */`);
+home = home.replace(/\/\* ABOUT:start[^]*?ABOUT:end \*\//, `/* ABOUT:start (written by site-tools/build-pages.js) */\nconst ABOUT = ${JSON.stringify(Object.fromEntries(LANGS.map(l => [l, `/${A[l].slug}/`])))};\n/* ABOUT:end */`);
 const NAMES = { en: "English", es: "Español", tl: "Tagalog" };
 const list = LANGS.map(l => `<p lang="${l}"><b>${NAMES[l]}:</b> ${P.map(p => `<a href="/${p[l].slug}/">${esc(p[l].name)}</a>`).join(" ")}</p>`).join("");
 home = home.replace(/<!-- ALLPAGES:start -->[^]*?<!-- ALLPAGES:end -->/, `<!-- ALLPAGES:start -->${list}<!-- ALLPAGES:end -->`);
@@ -200,4 +274,5 @@ let llms = fs.readFileSync(LP, "utf8").replace(/\n## Product pages[^]*?(?=\n## |
 const sec = `\n## Product pages\n\nEach product has its own page with what's inside, a free sample and an FAQ, in three languages.\n\n` +
   P.map(p => `- ${p.en.name}: ${LANGS.map(l => `[${NAMES[l]}](${url(p, l)})`).join(", ")}`).join("\n") + "\n";
 llms = llms.replace("\n## What the guides teach", sec + "\n## What the guides teach");
+llms = llms.replace(/\nAbout us: .*/, "").replace(/(\nInstagram: .*)/, `$1\nAbout us: ${LANGS.map(l => `[${NAMES[l]}](${aurl(l)})`).join(", ")}`);
 fs.writeFileSync(LP, llms);

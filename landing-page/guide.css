@@ -44,6 +44,10 @@ details p{color:var(--soft);font-size:16px}
 .card span{color:var(--soft);font-size:15px}
 .card .go{color:var(--claret);font-weight:600;margin-top:auto;padding-top:8px}
 footer{border-top:2px solid var(--ink)}
+.letter{max-width:40em}.letter p{font-size:19px;line-height:1.7;margin:0 0 20px}.letter h2{margin:36px 0 12px}
+.letter .big{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.02em;color:var(--claret);margin:28px 0}
+.letter .sign{margin-top:32px}.letter .sign b{display:block;font-size:22px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.ctas .btn{width:auto}.btn.ghost{background:transparent;color:var(--claret);border:2px solid var(--claret)}
 .foot{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
 footer p,footer li{font-size:15px;color:var(--soft)}
 footer ul{list-style:none;margin:0;padding:0}footer li{margin-bottom:6px}

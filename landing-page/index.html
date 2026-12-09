@@ -179,6 +179,7 @@ footer .wrap.allpages{display:block;margin-top:24px;padding-top:16px;border-top:
     <a class="l" href="#learn" data-t="navLearn">What you'll learn</a>
     <a class="l" href="#tools" data-t="navTools">Tools</a>
     <a class="l" href="#faq" data-t="navFaq">FAQ</a>
+    <a class="l" href="/about/" data-about data-t="navAbout">About us</a>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
       <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
@@ -295,6 +296,7 @@ footer .wrap.allpages{display:block;margin-top:24px;padding-top:16px;border-top:
       <li><a href="#learn" data-t="navLearn">What you'll learn</a></li>
       <li><a href="#tools" data-t="navTools">Tools</a></li>
       <li><a href="#faq" data-t="navFaq">FAQ</a></li>
+      <li><a href="/about/" data-about data-t="navAbout">About us</a></li>
     </ul>
     <ul>
       <li><a href="https://www.instagram.com/chismosa.media/" rel="me noopener" target="_blank">Instagram @chismosa.media</a></li>
@@ -367,7 +369,7 @@ const EN = {
 const T = {
   es: {
     note:"Configuración pendiente: agrega tu correo, el enlace del formulario y los enlaces de productos en el bloque CONFIG al final de este archivo.",
-    navGuides:"Guías", navLearn:"Qué aprenderás", navTools:"Herramientas", navFaq:"Preguntas", navCta:"Guía gratis",
+    navGuides:"Guías", navLearn:"Qué aprenderás", navTools:"Herramientas", navFaq:"Preguntas", navAbout:"Nosotros", navCta:"Guía gratis",
     h1:"Guías de marketing que te dicen exactamente qué hacer",
     lead:"Guías en PDF paso a paso para dueños de pequeños negocios. Configura TikTok Ads, Meta Ads y email que convierten desconocidos en clientes que pagan, en inglés, español o tagalo.",
     cta1:"Ver las guías", cta2:"Obtener la guía gratis",
@@ -428,7 +430,7 @@ const T = {
   },
   tl: {
     note:"Hindi pa tapos ang setup: ilagay ang email mo, ang link ng signup form at ang mga link ng produkto sa CONFIG block sa dulo ng file na ito.",
-    navGuides:"Mga guide", navLearn:"Matututunan mo", navTools:"Mga tool", navFaq:"Mga tanong", navCta:"Libreng guide",
+    navGuides:"Mga guide", navLearn:"Matututunan mo", navTools:"Mga tool", navFaq:"Mga tanong", navAbout:"Tungkol sa amin", navCta:"Libreng guide",
     h1:"Mga marketing guide na nagsasabi kung ano mismo ang gagawin mo",
     lead:"Step-by-step na PDF guides para sa mga may-ari ng maliit na negosyo. I-set up ang TikTok Ads, Meta Ads at email na ginagawang paying customers ang mga estranghero, sa English, Spanish o Tagalog.",
     cta1:"Tingnan ang mga guide", cta2:"Kunin ang libreng guide",
@@ -556,6 +558,9 @@ const draw = () => {
   </svg>`;
 };
 
+/* ABOUT:start (written by site-tools/build-pages.js) */
+const ABOUT = {"en":"/about/","es":"/es/sobre-nosotros/","tl":"/tl/tungkol-sa-amin/"};
+/* ABOUT:end */
 /* PAGES:start (written by site-tools/build-pages.js) */
 const PAGES = {"reviews":{"en":"/google-reviews-kit/","es":"/es/kit-resenas-google/","tl":"/tl/google-reviews-kit/"},"money":{"en":"/money-tracker/","es":"/es/control-de-dinero-impuestos/","tl":"/tl/money-tracker/"},"texts":{"en":"/customer-text-scripts/","es":"/es/mensajes-para-clientes/","tl":"/tl/customer-text-scripts/"},"paper":{"en":"/client-paperwork-kit/","es":"/es/plantillas-contrato-cotizacion-factura/","tl":"/tl/client-paperwork-kit/"},"kit":{"en":"/tiktok-meta-email-setup-kit/","es":"/es/kit-anuncios-tiktok-meta-email/","tl":"/tl/tiktok-meta-email-setup-kit/"},"swipe":{"en":"/ad-hook-swipe-file/","es":"/es/archivo-de-ganchos-para-anuncios/","tl":"/tl/ad-hook-swipe-file/"},"bundle":{"en":"/starter-bundle/","es":"/es/paquete-para-negocios/","tl":"/tl/starter-bundle/"}};
 /* PAGES:end */
@@ -588,6 +593,7 @@ const apply = l => {
   document.documentElement.lang = lang;
   for (const el of nodes) el.textContent = lang === "en" ? el.dataset.en : (T[lang][el.dataset.t] ?? el.dataset.en);
   for (const b of document.querySelectorAll(".langs button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  for (const a of document.querySelectorAll("a[data-about]")) a.href = ABOUT[lang];
   fig.setAttribute("aria-label", str("routeAria"));
   renderGuides();
   renderTools();
