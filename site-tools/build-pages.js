@@ -229,7 +229,7 @@ ${ld(pg)}
     <p class="lead">${esc(d.lead)}</p>
     ${body}
     <p class="sign">${esc(d.sign[0])}<b>${esc(d.sign[1])}</b></p>
-    <div class="ctas"><a class="btn" href="${HOME[l]}#guides">${esc(d.cta)}</a><a class="btn ghost" href="/go/free">${esc(d.free)}</a></div>
+    <div class="ctas"><a class="btn" href="${HOME[l]}#guides">${esc(d.cta)}</a><a class="btn ghost" href="/free-tax-guide">${esc(d.free)}</a></div>
 </div></article>
 </main>
 <footer class="band"><div class="wrap foot">
