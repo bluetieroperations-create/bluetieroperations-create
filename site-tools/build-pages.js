@@ -366,10 +366,17 @@ ${ld(faq)}
     <label>${esc(t.business)}<input id="sBiz"></label>
     <label data-show="link">${esc(t.line)}<input id="sLine" placeholder="${esc(t.linePh)}"></label>
     <label class="qm-check" data-show="wifi" hidden><input id="sShow" type="checkbox" checked> ${esc(t.showPass)}</label>
+    <label data-show="wifi" hidden>${esc(t.link2)}<input id="sLink2" type="url" inputmode="url" placeholder="${esc(t.link2Ph)}"></label>
+    <label data-show="wifi" hidden>${esc(t.kind)}<select id="sKind"><option value="book">${esc(t.kBook)}</option><option value="site">${esc(t.kSite)}</option><option value="review">${esc(t.kReview)}</option><option value="menu">${esc(t.kMenu)}</option></select></label>
     <label class="qm-check"><input id="sCredit" type="checkbox" checked> ${esc(t.credit)}</label>
   </fieldset>
   <div class="qm-btns"><button type="button" class="btn" id="sPng">${esc(t.signPng)}</button><button type="button" class="btn ghost" id="sPrint">${esc(t.print)}</button></div></form>
   <div class="qm-sign"><canvas id="sCanvas" width="1275" height="1650" role="img" aria-label="${esc(t.signAlt)}"></canvas></div>
+</div></section>
+<section class="band" id="booking"><div class="wrap two">
+  <div><h2>${esc(d.bookH)}</h2><p class="lead">${esc(d.bookP)}</p></div>
+  <div><ol class="qm-how">${d.bookList.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+  <p>${esc(d.bookTexts)} <a href="/${byKey.texts[l].slug}/"><b>${esc(d.textsCta)}</b></a>, ${esc(d.textsWhy)}</p></div>
 </div></section>
 <section class="band panel"><div class="wrap two">
   <div><h2>${esc(d.howH)}</h2><ol class="qm-how">${d.how.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>

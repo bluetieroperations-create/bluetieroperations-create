@@ -4,7 +4,13 @@
   const T = window.QM_TEXT, $ = id => document.getElementById(id);
   qrcode.stringToBytes = qrcode.stringToBytesFuncs["UTF-8"];
   const INK = "#1a1817", CLARET = "#990f3d", TEAL = "#0d7680", SOFT = "#5a4f4b";
-  const SUB = { wifi: "Scan to connect · Escanea para conectarte · I-scan para kumonekta", link: "Scan me · Escanéame · I-scan mo ako" };
+  // second code on the Wi-Fi sign: trilingual label for what it opens
+  const KIND = { book: ["Book your next visit", "Agenda tu próxima cita · I-book ang susunod mong appointment"],
+    site: ["Visit our website", "Visita nuestra página · Bisitahin ang website namin"],
+    review: ["Leave us a review", "Déjanos una reseña · Mag-iwan ng review"],
+    menu: ["See our menu", "Mira nuestro menú · Tingnan ang menu namin"] };
+  const WIFI2 = ["Join our Wi-Fi", "Conéctate al Wi-Fi · Kumonekta sa Wi-Fi"];
+  const SUB = { wifi: "Scan to connect · Escanea para conectarte · I-scan para kumonekta", link: "Scan me · Escanéame · I-scan mo ako", two: "Point your camera · Apunta la cámara · Itapat ang camera" };
   let logo = null, logoURL = "", qr = null, lastData = "", checkTimer;
 
   const mode = () => document.querySelector("input[name=mode]:checked").value;
@@ -86,7 +92,11 @@
     let y = 170;
     if (biz) { centre(biz.toUpperCase(), y, 800, 44, SOFT); y += 150; } else y += 60;
     centre(title, y, 800, 128, CLARET); y += 70;
-    centre(SUB[wifi ? "wifi" : "link"], y, 600, 36, INK);
+    let link2 = wifi ? $("sLink2").value.trim() : "";
+    if (link2 && !/^[a-z][a-z0-9+.-]*:/i.test(link2)) link2 = "https://" + link2;
+    const q2 = link2 ? make(link2) : null;
+    centre(q2 ? SUB.two : SUB[wifi ? "wifi" : "link"], y, 600, 36, INK);
+    if (q2) { twoCodes(ctx, W, H, y, q2, font, fit); if ($("sCredit").checked) centre("Free sign maker: chismosacafé.com", H - 92, 400, 24, "#8a7d78"); return; }
     const size = 840, qx = (W - size) / 2, qy = y + 40;
     if (qr) drawCode(ctx, qr, qx, qy, size, $("qColor").value);
     else { ctx.fillStyle = "#eee"; ctx.fillRect(qx, qy, size, size); }
@@ -96,6 +106,25 @@
       if ($("qSec").value !== "nopass" && $("qPass").value) centre(`${T.passLabel}: ${$("qPass").value}`, y, 600, 42, INK);
     } else if (!wifi) centre($("sLine").value.trim(), y + 10, 800, 52, INK);
     if ($("sCredit").checked) centre("Free sign maker: chismosacafé.com", H - 92, 400, 24, "#8a7d78");
+  }
+
+  // Wi-Fi code on the left, booking (or website, review, menu) code on the right
+  function twoCodes(ctx, W, H, y, q2, font, fit) {
+    const at = (text, x, yy, w, s, color, max) => { if (!text) return; fit(text, w, s, max); ctx.fillStyle = color; ctx.fillText(text, x, yy); };
+    const size = 520, gap = 60, lx = (W - 2 * size - gap) / 2, rx = lx + size + gap, cx = [lx + size / 2, rx + size / 2];
+    const qy = y + 290, k = KIND[$("sKind").value] || KIND.book, color = $("qColor").value;
+    [[WIFI2, TEAL], [k, CLARET]].forEach(([lab, col], i) => {
+      at(lab[0], cx[i], qy - 92, 800, 44, col, size + 20);
+      at(lab[1], cx[i], qy - 40, 600, 24, INK, size + 30);
+    });
+    if (qr) drawCode(ctx, qr, lx, qy, size, color); else { ctx.fillStyle = "#eee"; ctx.fillRect(lx, qy, size, size); }
+    drawCode(ctx, q2, rx, qy, size, color);
+    let ty = qy + size + 64;
+    if ($("sShow").checked && $("qSsid").value) {
+      at(`${T.ssidLabel}: ${$("qSsid").value}`, cx[0], ty, 800, 34, INK, size + 40);
+      if ($("qSec").value !== "nopass" && $("qPass").value) at(`${T.passLabel}: ${$("qPass").value}`, cx[0], ty + 50, 600, 32, INK, size + 40);
+    }
+    ctx.strokeStyle = "#e8bfb4"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(W / 2, qy - 120); ctx.lineTo(W / 2, qy + size + 120); ctx.stroke();
   }
 
   function download(href, name) { const a = document.createElement("a"); a.href = href; a.download = name; document.body.append(a); a.click(); a.remove(); }
@@ -118,7 +147,7 @@
     render();
   }));
   ["qUrl", "qSsid", "qPass", "qSec", "qHidden", "qSize", "qColor"].forEach(id => $(id).addEventListener("input", render));
-  ["sTitle", "sBiz", "sLine", "sShow", "sCredit"].forEach(id => $(id).addEventListener("input", renderSign));
+  ["sTitle", "sBiz", "sLine", "sShow", "sCredit", "sLink2", "sKind"].forEach(id => $(id).addEventListener("input", renderSign));
   $("qLogo").addEventListener("change", e => {
     const f = e.target.files[0]; if (!f) return;
     const rd = new FileReader();
