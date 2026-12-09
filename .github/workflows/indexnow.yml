@@ -1,0 +1,17 @@
+name: IndexNow ping
+on:
+  push:
+    branches: [ccr-a80a3523-wjnseo]
+    paths: ["landing-page/**"]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # give Cloudflare Pages time to finish the deploy before telling search engines
+      - run: sleep 180
+      - run: node site-tools/indexnow.js
