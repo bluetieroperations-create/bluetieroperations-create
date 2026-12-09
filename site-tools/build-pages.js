@@ -107,7 +107,7 @@ ${ld(crumbs)}
 </div></section>
 </main>
 <footer class="band"><div class="wrap foot">
-  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p>${esc(u.disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a></p></div>
+  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p>${esc(u.disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a></p></div>
   <div><p><b>${esc(u.all)}</b></p><ul>${allLinks}</ul></div>
 </div></footer>
 </body>

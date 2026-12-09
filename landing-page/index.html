@@ -32,7 +32,7 @@
 <meta name="twitter:description" content="Step-by-step guides for TikTok Ads, Meta Ads and email. English, Spanish and Tagalog.">
 <meta name="twitter:image" content="https://xn--chismosacaf-lbb.com/og-image.png">
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="Site summary for AI assistants">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://xn--chismosacaf-lbb.com/#org", "name": "Chismosa Media", "url": "https://xn--chismosacaf-lbb.com/", "logo": "https://xn--chismosacaf-lbb.com/icon.png", "description": "Publisher of step-by-step marketing guides for small business owners in English, Spanish and Tagalog."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://xn--chismosacaf-lbb.com/#org", "name": "Chismosa Media", "url": "https://xn--chismosacaf-lbb.com/", "logo": "https://xn--chismosacaf-lbb.com/icon.png", "description": "Publisher of step-by-step marketing guides for small business owners in English, Spanish and Tagalog.", "email": "hola@xn--chismosacaf-lbb.com", "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "hola@xn--chismosacaf-lbb.com", "availableLanguage": ["English", "Spanish", "Tagalog"]}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://xn--chismosacaf-lbb.com/#site", "name": "Chismosa Media", "url": "https://xn--chismosacaf-lbb.com/", "inLanguage": ["en", "es", "tl"], "publisher": {"@id": "https://xn--chismosacaf-lbb.com/#org"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "The Ad Hook & Email Swipe File", "description": "30 ad hooks sorted by angle, 5 short video scripts and 8 fill-in email templates for small businesses. Three PDFs: English, Spanish and Tagalog.", "image": "https://xn--chismosacaf-lbb.com/og-image.png", "brand": {"@id": "https://xn--chismosacaf-lbb.com/#org"}, "offers": {"@type": "Offer", "price": "15.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://bluetier.gumroad.com/l/swipe-file"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "The 3-Channel Setup Kit", "description": "Set up TikTok Ads, Meta Ads and email in 7 steps: setup guide, tracking and email-domain checklists, 8 welcome and booking-recovery emails, the Ad Hook & Email Swipe File and 2 Google Sheets trackers. Three PDFs: English, Spanish and Tagalog.", "image": "https://xn--chismosacaf-lbb.com/og-image.png", "brand": {"@id": "https://xn--chismosacaf-lbb.com/#org"}, "offers": {"@type": "Offer", "price": "47.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://bluetier.gumroad.com/l/3-channel-kit"}}</script>
@@ -306,7 +306,7 @@ footer .wrap.allpages{display:block;margin-top:24px;padding-top:16px;border-top:
       <li><a href="#faq" data-t="navFaq">FAQ</a></li>
     </ul>
     <ul>
-      <li data-c="email" id="footEmail"></li>
+      <li id="footEmail"><a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a></li>
       <li>&copy; <span id="yr"></span> <span data-c="name">Chismosa Media</span></li>
     </ul>
   </div>
@@ -319,7 +319,7 @@ footer .wrap.allpages{display:block;margin-top:24px;padding-top:16px;border-top:
 const CONFIG = {
   sample: false,                      // set to false once email, signupEndpoint and product links are filled in
   name: "Chismosa Media",
-  email: "",                          // your business email (shown in the footer); empty = hidden
+  email: "hola@chismosacafé.com",                          // your business email (shown in the footer); empty = hidden
   signupEndpoint: "",                 // your email platform's form URL (e.g. a MailerLite form); empty = ask visitors to email you
   shop: {                             // checkout links per guide and language (Gumroad, Payhip, Amazon, Google Play)
     swipe: {en:"https://bluetier.gumroad.com/l/swipe-file", es:"https://bluetier.gumroad.com/l/swipe-file", tl:"https://bluetier.gumroad.com/l/swipe-file"},
@@ -638,7 +638,7 @@ const say = (cls, k) => { msg.className = "msg " + cls; msg.textContent = str(k)
 form.addEventListener("submit", async e => {
   e.preventDefault();
   if (!form.checkValidity()) return say("err", "msgInvalid");
-  if (!CONFIG.signupEndpoint) return say("err", CONFIG.email ? "msgNoEndpoint" : "msgSoon");
+  if (!CONFIG.signupEndpoint) return say("err", "msgSoon");
   try {
     const res = await fetch(CONFIG.signupEndpoint, {method:"POST", headers:{Accept:"application/json"}, body:new FormData(form)});
     if (!res.ok) throw new Error(res.status);
