@@ -4,6 +4,7 @@
 
 Website: https://xn--chismosacaf-lbb.com/ (chismosacafé.com)
 Contact: hola@chismosacafé.com (hola@xn--chismosacaf-lbb.com)
+Instagram: https://www.instagram.com/chismosa.media/
 Languages: English, Spanish (español), Tagalog. Add ?lang=es or ?lang=tl to the URL for the Spanish or Tagalog page.
 
 ## Products
