@@ -126,6 +126,10 @@ const CSS = `.ind-picks{display:grid;gap:14px}
 .pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px 20px;text-decoration:none}
 .pick b{font-size:19px}.pick .price{font-size:22px;margin:0;grid-row:span 2}.pick span{color:var(--soft);font-size:16px}
 .freegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.freegrid .freebox{margin:0}.freegrid .freebox h2{font-size:1.35rem}
+.bundlebox{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:center;margin-top:22px;background:var(--ink);color:var(--bg);border-radius:10px;padding:22px}
+.bundlebox img{width:100%;height:auto;border-radius:6px;display:block}.bundlebox h3{margin:6px 0 8px;color:var(--bg);font-size:1.4rem}.bundlebox p{margin:0 0 12px}
+.bundlebox .tag{display:inline-block;background:var(--claret);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}.bundlebox s{opacity:.7}
+@media(max-width:600px){.bundlebox{grid-template-columns:1fr}.bundlebox img{max-width:320px}}
 .freebox{background:var(--panel);border:2px solid var(--teal);border-radius:10px;padding:22px}
 .freebox h2{color:var(--claret)}.freebox .btn{margin-top:8px}.freebox .btn.ghost{border:2px solid var(--claret)}
 .tiplist{counter-reset:t;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
@@ -465,6 +469,9 @@ const switchFor = (m, l) => LANGS.map(x => x === l ? `<span aria-current="page">
 const freeBox = (key, l) => { const f = IN.FREE[key], t = f[l];
   return `<aside class="freebox"><h2>${esc(t.h)}</h2><p>${esc(t.p)}</p><a class="btn" href="${f.pdf}" download>${esc(t.pdf)}</a> ${f.pptx ? `<a class="btn ghost" href="${f.pptx}" download>${esc(t.pptx)}</a>` : ""}</aside>`; };
 
+const bundleBox = (key, l) => { const b = IN.BUNDLE[key], t = b[l];
+  return `<aside class="bundlebox"><img src="${b.img}" alt="" width="1280" height="720" loading="lazy"><div><span class="tag">${esc(t.tag)}</span><h3>${esc(t.h)}</h3><p>${esc(t.p)} <s>${b.was}</s> <b>${b.price}</b></p><a class="btn" href="${b.url}" rel="noopener">${esc(t.cta)} →</a></div></aside>`; };
+
 function industryPage(ind, l) {
   const d = ind[l], u = IN.UI[l], h = IN.HUB[l];
   const [nav, foot] = navFoot(l, switchFor(ind, l));
@@ -491,6 +498,7 @@ ${nav}
 <section class="band panel"><div class="wrap">
   <h2>${esc(u.picks)}</h2>
   <div class="ind-picks">${picks}</div>
+  ${ind.bundle ? bundleBox(ind.bundle, l) : ""}
 </div></section>
 <section class="band"><div class="wrap">
   <h2>${esc(u.tips)}</h2>

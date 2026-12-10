@@ -56,7 +56,7 @@ const UI = {
 
 const IND = [
 {
-  key: "salons", free: "beauty",
+  key: "salons", free: "beauty", bundle: "beauty",
   picks: [
     ["welcome", { en: "One QR code at the front desk for your Wi-Fi, booking link and reviews. Clients in the chair rebook before they leave.", es: "Un código QR en la recepción para tu Wi-Fi, tus citas y tus reseñas. Las clientas reservan la próxima cita antes de irse.", tl: "Isang QR code sa front desk para sa Wi-Fi, booking link at review. Nagbu-book ulit ang kliyente bago umalis." }],
     ["texts", { en: "Confirmations, day-before reminders and “time for your next visit” texts that cut no-shows and fill gaps.", es: "Confirmaciones, recordatorios un día antes y mensajes de “ya te toca” que bajan las faltas y llenan huecos.", tl: "Confirmation, reminder isang araw bago, at “oras na ulit” na text na nagpapababa ng no-show at pumupuno ng bakante." }],
@@ -90,7 +90,7 @@ const IND = [
           ["Paano makakakuha ng mas maraming Google review ang salon ko?", "Hingan nang personal ang bawat kliyente pagkatapos ng serbisyo, at i-text ang review link sa parehong araw. Sa QR card sa front desk, 30 segundo lang ito."]] },
 },
 {
-  key: "nails", free: "beauty",
+  key: "nails", free: "beauty", bundle: "beauty",
   picks: [
     ["texts", { en: "Fill reminders at 2–3 weeks, confirmations and “we have an opening today” texts.", es: "Recordatorios de relleno a las 2–3 semanas, confirmaciones y mensajes de “hoy tengo un espacio”.", tl: "Fill reminder sa 2–3 linggo, confirmation at “may bakante ako ngayon” na text." }],
     ["welcome", { en: "A QR at each table: Wi-Fi while they dry, your booking link, Instagram and tips.", es: "Un QR en cada mesa: Wi-Fi mientras se secan las uñas, tus citas, tu Instagram y propinas.", tl: "QR sa bawat mesa: Wi-Fi habang natutuyo ang kuko, booking link, Instagram at tip." }],
@@ -124,7 +124,7 @@ const IND = [
           ["Ano ang dapat ilagay ng nail tech sa Google?", "Kumpletong Google Business Profile: oras, serbisyo at presyo, totoong litrato ng gawa mo, at tuloy-tuloy na review na sinasagot mo."]] },
 },
 {
-  key: "hair", free: "beauty",
+  key: "hair", free: "beauty", bundle: "beauty",
   picks: [
     ["money", { en: "Booth renters and suite owners are self-employed: track rent, products and tips, and set aside for taxes every week.", es: "Si rentas silla o suite, trabajas por tu cuenta: lleva renta, productos y propinas, y aparta para impuestos cada semana.", tl: "Self-employed ang booth renter at suite owner: i-track ang rent, produkto at tips, at magtabi para sa tax linggo-linggo." }],
     ["texts", { en: "Rebooking texts timed to the service: root touch-ups, trims, toners and birthday offers.", es: "Mensajes para volver a agendar según el servicio: retoque de raíz, puntas, matiz y ofertas de cumpleaños.", tl: "Rebooking text ayon sa serbisyo: root touch-up, trim, toner at birthday offer." }],
@@ -158,7 +158,7 @@ const IND = [
           ["Dapat ba akong humingi ng deposit para sa color?", "Maraming stylist ang humihingi ng deposit para sa color, extensions at bagong kliyente, dahil ito ang pinakamatagal na appointment. Ilagay ang patakaran sa booking page at confirmation text."]] },
 },
 {
-  key: "mua", free: "beauty",
+  key: "mua", free: "beauty", bundle: "beauty",
   picks: [
     ["paper", { en: "Bridal quotes, a service agreement with deposit and trial terms, and invoices that look professional.", es: "Cotizaciones de novia, un contrato con depósito y prueba, y facturas que se ven profesionales.", tl: "Bridal quote, service agreement na may deposit at trial, at invoice na mukhang propesyonal." }],
     ["texts", { en: "Inquiry replies, booking confirmations, the week-before check-in and a thank-you that asks for a review.", es: "Respuestas a consultas, confirmaciones, el mensaje de la semana antes y un gracias que pide reseña.", tl: "Sagot sa inquiry, booking confirmation, check-in isang linggo bago, at thank-you na humihingi ng review." }],
@@ -328,4 +328,14 @@ const IND = [
 },
 ];
 
-module.exports = { IND, HUB, FREE, UI };
+const BUNDLE = {
+  beauty: {
+    url: "https://bluetier.gumroad.com/l/beauty-pro-bundle", price: "$35", was: "$48",
+    img: "/img/beauty-pro-bundle.png",
+    en: { tag: "Save $13", h: "Beauty Pro Starter Bundle: 4 kits for $35", p: "Welcome Page Kit, Customer Text Scripts, the Google Reviews Kit and the Simple Money Tracker together. Every kit in English, Spanish and Tagalog. Pay once, keep forever.", cta: "Get the bundle" },
+    es: { tag: "Ahorra $13", h: "Paquete para profesionales de belleza: 4 kits por $35", p: "Kit de Página de Bienvenida, Mensajes para Clientes, Kit de Reseñas de Google y el Control de Dinero, juntos. Cada kit en español, inglés y tagalo. Pagas una vez y es tuyo para siempre.", cta: "Quiero el paquete" },
+    tl: { tag: "Tipid $13", h: "Beauty Pro Starter Bundle: 4 kit sa halagang $35", p: "Welcome Page Kit, Customer Text Scripts, Google Reviews Kit at Simple Money Tracker nang sabay. Bawat kit sa Tagalog, English at Spanish. Isang bayad, sa iyo na habambuhay.", cta: "Kunin ang bundle" },
+  },
+};
+
+module.exports = { IND, HUB, FREE, UI, BUNDLE };
