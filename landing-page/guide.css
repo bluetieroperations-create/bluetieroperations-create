@@ -3,6 +3,9 @@
 .aff b{font-size:18px}.aff .rate{font-size:26px;font-weight:800;color:#C2187A;margin:6px 0 0}.aff .rl{font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
 .aff dl{margin:10px 0 12px;font-size:15px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}.aff dt{color:var(--soft)}.aff dd{margin:0}
 .aff a.btn{margin-top:auto;text-align:center;background:#E0218A}.affshops .aff{border-top-color:var(--claret)}.affshops .aff a.btn{background:var(--claret)}
+.tier{margin-top:46px;padding-top:6px}.tier:first-child{margin-top:0}.tierhead{border-radius:14px;padding:18px 22px;margin:0 0 4px;background:var(--ink);color:var(--bg)}.tierhead p{margin:4px 0 0;color:var(--bg);max-width:60em}.tierhead .ftag{display:inline-block;background:#E0218A;color:#fff;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 14px;margin:0}
+.tier-luxury .tierhead{background:#1a1817;border:2px solid #C9962B}.tier-luxury .tierhead .ftag{background:#C9962B;color:#1a1817}.tier-luxury .aff{border-top-color:#C9962B}.tier-luxury .aff a.btn{background:#1a1817}.tier-luxury .aff .rate{color:#8a6a1d}
+.tier-indie .tierhead{background:#3b1f5c}.tier-indie .tierhead .ftag{background:#B8F25C;color:#1a1817}.tier-indie .aff{border-top-color:#7A3FC0}.tier-indie .aff a.btn{background:#5B2A99}.tier-indie .aff .rate{color:#5B2A99}
 .affnote{background:#FFF2F8;border-left:5px solid #E0218A;border-radius:0 10px 10px 0;padding:12px 16px;font-size:15px}
 .netlist{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}.netlist a{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:700;text-decoration:none}
 .ind-picks{display:grid;gap:14px}

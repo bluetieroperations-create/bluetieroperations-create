@@ -130,6 +130,9 @@ const CSS = `.affcat{margin:34px 0 0}.affcat h2{margin-bottom:6px}.affgrid{displ
 .aff b{font-size:18px}.aff .rate{font-size:26px;font-weight:800;color:#C2187A;margin:6px 0 0}.aff .rl{font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
 .aff dl{margin:10px 0 12px;font-size:15px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}.aff dt{color:var(--soft)}.aff dd{margin:0}
 .aff a.btn{margin-top:auto;text-align:center;background:#E0218A}.affshops .aff{border-top-color:var(--claret)}.affshops .aff a.btn{background:var(--claret)}
+.tier{margin-top:46px;padding-top:6px}.tier:first-child{margin-top:0}.tierhead{border-radius:14px;padding:18px 22px;margin:0 0 4px;background:var(--ink);color:var(--bg)}.tierhead p{margin:4px 0 0;color:var(--bg);max-width:60em}.tierhead .ftag{display:inline-block;background:#E0218A;color:#fff;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 14px;margin:0}
+.tier-luxury .tierhead{background:#1a1817;border:2px solid #C9962B}.tier-luxury .tierhead .ftag{background:#C9962B;color:#1a1817}.tier-luxury .aff{border-top-color:#C9962B}.tier-luxury .aff a.btn{background:#1a1817}.tier-luxury .aff .rate{color:#8a6a1d}
+.tier-indie .tierhead{background:#3b1f5c}.tier-indie .tierhead .ftag{background:#B8F25C;color:#1a1817}.tier-indie .aff{border-top-color:#7A3FC0}.tier-indie .aff a.btn{background:#5B2A99}.tier-indie .aff .rate{color:#5B2A99}
 .affnote{background:#FFF2F8;border-left:5px solid #E0218A;border-radius:0 10px 10px 0;padding:12px 16px;font-size:15px}
 .netlist{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}.netlist a{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:700;text-decoration:none}
 .ind-picks{display:grid;gap:14px}
@@ -582,10 +585,18 @@ function creatorPage(n, l) {
   const card = ([nm, via, rate, ck, u]) => `<div class="aff"><b>${esc(nm)}</b><span class="rate">${rate ? esc(rate) : esc(t.varies)}</span><span class="rl">${esc(t.pay)}</span>
       <dl><dt>${esc(t.via)}</dt><dd>${esc(via)}</dd><dt>${esc(t.cookie)}</dt><dd>${ck ? esc(t.days(ck)) : esc(t.varies)}</dd></dl>
       <a class="btn" href="${u}" rel="noopener" target="_blank" aria-label="${esc(t.apply)}: ${esc(nm)}">${esc(t.apply)} →</a></div>`;
-  const cats = n.order.map(k => n.CATS.find(c => c.key === k)).map(c => `<section class="affcat${c.key === "shops" ? " affshops" : ""}" id="${c.key}">
+  const catHtml = c => `<section class="affcat${c.key === "shops" ? " affshops" : ""}" id="${c.key}">
     <h2>${esc(d.cats[c.key])}</h2>${c.key === "shops" ? `<p>${esc(d.shopsNote)}</p>` : ""}
-    <div class="affgrid">${c.items.map(card).join("")}</div></section>`).join("\n");
-  const jump = n.order.map(k => `<li><a href="#${k}">${esc(d.cats[k].replace(/ \(.*\)$/, ""))}</a></li>`).join("");
+    <div class="affgrid">${c.items.map(card).join("")}</div></section>`;
+  const byCat = k => n.CATS.find(c => c.key === k);
+  // Optional tiers (e.g. luxury / everyday / emerging): each tier is a group of categories with its own heading.
+  const cats = n.tiers
+    ? n.tiers.map(T => `<div class="tier tier-${T.key}" id="${T.key}">${d.tiers[T.key] ? `<div class="tierhead"><span class="ftag">${esc(d.tiers[T.key][0])}</span><p>${esc(d.tiers[T.key][1])}</p></div>` : ""}
+    ${T.cats.map(byCat).map(catHtml).join("\n")}</div>`).join("\n")
+    : n.order.map(byCat).map(catHtml).join("\n");
+  const jump = n.tiers
+    ? n.tiers.map(T => `<li><a href="#${T.key}">${esc(d.tiers[T.key] ? d.tiers[T.key][0] : d.cats[T.cats[0]].replace(/ \(.*\)$/, ""))}</a></li>`).join("")
+    : n.order.map(k => `<li><a href="#${k}">${esc(d.cats[k].replace(/ \(.*\)$/, ""))}</a></li>`).join("");
   const boxes = [];
   if (d.proH) boxes.push(`<div class="probox"><h3>${esc(d.proH)}</h3><p>${esc(d.proP)}</p><a class="btn" href="/${IN.IND.find(i => i.key === "mua")[l].slug}/">${esc(d.proCta)}</a></div>`);
   if (d.kitH && n.kit) { const k = byKey[n.kit]; boxes.push(`<div class="probox"><h3>${esc(d.kitH)}</h3><p>${esc(d.kitP)}</p><a class="btn" href="/${k[l].slug}/">${esc(d.kitCta)} · ${esc(k.price)}</a></div>`); }
