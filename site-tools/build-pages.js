@@ -5,6 +5,7 @@ const path = require("path");
 const P = require("./products.js");
 const A = require("./about.js");
 const TL = require("./tool.js");
+const IN = require("./industries.js");
 const ROOT = path.join(__dirname, "..", "landing-page");
 const SITE = "https://xn--chismosacaf-lbb.com";
 const DISPLAY = "chismosacafé.com";
@@ -121,7 +122,17 @@ ${d.feature ? `<section class="band psst"><div class="wrap psstwrap">
 `;
 }
 
-const CSS = `:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f6ece8);--soft:light-dark(#5a4f4b,#c9b9b2);--teal:light-dark(#0d7680,#3fb6bf);--claret:light-dark(#990f3d,#e0507f);--panel:light-dark(#fff5f2,#271d19);--line:light-dark(#e8bfb4,#4a3a33)}
+const CSS = `.ind-picks{display:grid;gap:14px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px 20px;text-decoration:none}
+.pick b{font-size:19px}.pick .price{font-size:22px;margin:0;grid-row:span 2}.pick span{color:var(--soft);font-size:16px}
+.freebox{background:var(--panel);border:2px solid var(--teal);border-radius:10px;padding:22px}
+.freebox h2{color:var(--claret)}.freebox .btn{margin-top:8px}.freebox .btn.ghost{border:2px solid var(--claret)}
+.tiplist{counter-reset:t;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
+.tiplist li{counter-increment:t;border-top:4px solid var(--teal);padding-top:12px}.tiplist li::before{content:counter(t);display:block;font-weight:800;font-size:28px;color:var(--claret)}
+.indnav{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}.indnav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600}
+.indnav a[aria-current]{background:var(--ink);color:var(--bg)}
+.indcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:16px}
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f6ece8);--soft:light-dark(#5a4f4b,#c9b9b2);--teal:light-dark(#0d7680,#3fb6bf);--claret:light-dark(#990f3d,#e0507f);--panel:light-dark(#fff5f2,#271d19);--line:light-dark(#e8bfb4,#4a3a33)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Libre Franklin",system-ui,sans-serif}
 a{color:inherit}
@@ -404,6 +415,130 @@ for (const l of LANGS) {
   fs.writeFileSync(path.join(dir, "index.html"), toolPage(l));
 }
 
+// Industry pages ("Shop by industry"): a hub plus one page per industry and language
+const iurl = (d) => `${SITE}/${d.slug}/`;
+function head(l, d, alts, extra) {
+  return `<!DOCTYPE html>
+<html lang="${l}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(d.title)} | Chismosa Media</title>
+<meta name="description" content="${esc(d.desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#990f3d">
+<link rel="canonical" href="${iurl(d)}">
+${alts}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chismosa Media">
+<meta property="og:title" content="${esc(d.h1)}">
+<meta property="og:description" content="${esc(d.desc)}">
+<meta property="og:url" content="${iurl(d)}">
+<meta property="og:image" content="${SITE}/og-image.png">
+<meta property="og:locale" content="${LOCALE[l]}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guide.css">
+${extra}
+</head>
+<body>`;
+}
+const navFoot = (l, switcher) => [`<nav aria-label="Main"><div class="wrap">
+  <a class="logo" href="${HOME[l]}">Chismosa Media</a>
+  <a class="l" href="/${IN.HUB[l].slug}/">${esc(IN.HUB[l].nav)}</a>
+  <a class="l" href="${HOME[l]}#guides">${esc(UI[l].all)}</a>
+  <div class="langs" role="group" aria-label="${esc(UI[l].lang)}">${switcher}</div>
+</div></nav>`, `<footer class="band"><div class="wrap foot">
+  <div><p><b>Chismosa Media</b></p><p>${esc(UI[l].tag)}</p><p>${esc(UI[l].disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a></p></div>
+  <div><p><b>${esc(IN.HUB[l].nav)}</b></p><ul>${IN.IND.map(i => `<li><a href="/${i[l].slug}/">${esc(i[l].nav)}</a></li>`).join("")}</ul></div>
+</div></footer>
+</body>
+</html>
+`];
+const altsFor = (m) => LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${iurl(m[x])}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${iurl(m.en)}">`;
+const switchFor = (m, l) => LANGS.map(x => x === l ? `<span aria-current="page">${x.toUpperCase()}</span>` : `<a href="/${m[x].slug}/" hreflang="${x}" lang="${x}">${x.toUpperCase()}</a>`).join("");
+const freeBox = (key, l) => { const f = IN.FREE[key], t = f[l];
+  return `<aside class="freebox"><h2>${esc(t.h)}</h2><p>${esc(t.p)}</p><a class="btn" href="${f.pdf}" download>${esc(t.pdf)}</a> <a class="btn ghost" href="${f.pptx}" download>${esc(t.pptx)}</a></aside>`; };
+
+function industryPage(ind, l) {
+  const d = ind[l], u = IN.UI[l], h = IN.HUB[l];
+  const [nav, foot] = navFoot(l, switchFor(ind, l));
+  const faq = { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: l, mainEntity: d.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+  const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: UI[l].home, item: SITE + HOME[l] },
+    { "@type": "ListItem", position: 2, name: h.nav, item: iurl(h) },
+    { "@type": "ListItem", position: 3, name: d.nav, item: iurl(d) }] };
+  const items = { "@context": "https://schema.org", "@type": "ItemList", name: d.h1, itemListElement: ind.picks.map(([k], i) => ({ "@type": "ListItem", position: i + 1, url: url(byKey[k], l), name: byKey[k][l].name })) };
+  const picks = ind.picks.map(([k, why]) => { const p = byKey[k];
+    return `<a class="pick" href="/${p[l].slug}/"><b>${esc(p[l].name)}</b><span class="price">${esc(p.price)}</span><span>${esc(why[l])}</span></a>`; }).join("");
+  const others = IN.IND.map(i => `<li><a href="/${i[l].slug}/"${i === ind ? ' aria-current="page"' : ""}>${esc(i[l].nav)}</a></li>`).join("");
+  return `${head(l, d, altsFor(ind), ld(faq) + "\n" + ld(crumbs) + "\n" + ld(items))}
+${nav}
+<main>
+<header class="band"><div class="wrap hero">
+  <div>
+    <p class="crumb"><a href="${HOME[l]}">${esc(UI[l].home)}</a> / <a href="/${h.slug}/">${esc(h.nav)}</a> / ${esc(d.nav)}</p>
+    <h1>${esc(d.h1)}</h1>
+    <p class="lead">${esc(d.lead)}</p>
+  </div>
+  ${freeBox(ind.free, l)}
+</div></header>
+<section class="band panel"><div class="wrap">
+  <h2>${esc(u.picks)}</h2>
+  <div class="ind-picks">${picks}</div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>${esc(u.tips)}</h2>
+  <ol class="tiplist">${d.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+</div></section>
+<section class="band panel"><div class="wrap">
+  <h2>${esc(u.faq)}</h2>
+  <div class="faq">${d.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>${esc(u.others)}</h2>
+  <ul class="indnav">${others}</ul>
+  <p class="small">${esc(h.soon)}</p>
+</div></section>
+</main>
+${foot}`;
+}
+
+function hubPage(l) {
+  const h = IN.HUB[l], u = IN.UI[l];
+  const [nav, foot] = navFoot(l, switchFor(IN.HUB, l));
+  const coll = { "@context": "https://schema.org", "@type": "CollectionPage", name: h.h1, description: h.desc, url: iurl(h), inLanguage: l,
+    hasPart: IN.IND.map(i => ({ "@type": "WebPage", name: i[l].h1, url: iurl(i[l]) })) };
+  const cards = IN.IND.map(i => `<a class="card" href="/${i[l].slug}/"><b>${esc(i[l].nav)}</b><span>${esc(i[l].lead.split(". ")[0].replace(/\.$/, ""))}.</span><span class="go">${esc(u.picks)} →</span></a>`).join("")
+    + `<a class="card" href="${HOME[l]}#guides"><b>${esc(h.allH)}</b><span>${esc(h.allP)}</span><span class="go">${esc(h.allCta)} →</span></a>`;
+  return `${head(l, h, altsFor(IN.HUB), ld(coll))}
+${nav}
+<main>
+<header class="band"><div class="wrap">
+  <p class="crumb"><a href="${HOME[l]}">${esc(UI[l].home)}</a> / ${esc(h.nav)}</p>
+  <h1>${esc(h.h1)}</h1>
+  <p class="lead">${esc(h.lead)}</p>
+</div></header>
+<section class="band panel"><div class="wrap">
+  <div class="indcards">${cards}</div>
+  <p class="small">${esc(h.soon)}</p>
+</div></section>
+<section class="band"><div class="wrap">${freeBox("beauty", l)}</div></section>
+</main>
+${foot}`;
+}
+for (const l of LANGS) {
+  for (const [d, html] of [[IN.HUB[l], hubPage(l)], ...IN.IND.map(i => [i[l], industryPage(i, l)])]) {
+    const dir = path.join(ROOT, d.slug);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), html);
+  }
+}
+
 // sitemap: home (3 languages) + every product page, each with its alternates
 const alt = (m) => LANGS.map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${m[x]}"/>`).join("\n") + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${m.en}"/>`;
 const entry = (loc, m) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${TODAY}</lastmod>\n${alt(m)}\n  </url>`;
@@ -412,9 +547,10 @@ const urls = LANGS.map(l => entry(homeM[l], homeM));
 { const m = Object.fromEntries(LANGS.map(l => [l, aurl(l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 { const m = Object.fromEntries(LANGS.map(l => [l, turl(l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 for (const p of P) { const m = Object.fromEntries(LANGS.map(l => [l, url(p, l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
+for (const x of [IN.HUB, ...IN.IND]) { const m = Object.fromEntries(LANGS.map(l => [l, iurl(x[l])])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
 
-console.log(`built ${P.length * LANGS.length} product pages + 3 about pages + 3 QR maker pages + guide.css + sitemap.xml`);
+console.log(`built ${(IN.IND.length + 1) * LANGS.length} industry pages + ${P.length * LANGS.length} product pages + 3 about pages + 3 QR maker pages + guide.css + sitemap.xml`);
 
 // wire the home page: card links (PAGES map) and a static, crawlable list of every page
 const HP = path.join(ROOT, "index.html");
@@ -435,4 +571,7 @@ const sec = `\n## Product pages\n\nEach product has its own page with what's ins
 llms = llms.replace("\n## What the guides teach", sec + "\n## What the guides teach");
 llms = llms.replace(/\nFree QR code maker: .*/, "").replace(/(\nInstagram: .*)/, `$1\nFree QR code maker: ${LANGS.map(l => `[${NAMES[l]}](${turl(l)})`).join(", ")}`);
 llms = llms.replace(/\nAbout us: .*/, "").replace(/(\nInstagram: .*)/, `$1\nAbout us: ${LANGS.map(l => `[${NAMES[l]}](${aurl(l)})`).join(", ")}`);
+{ const isec = `\n## Shop by industry\n\nPages that pick the right guides for one kind of business, with a free download made for that trade.\n\n` +
+  [IN.HUB, ...IN.IND].map(x => `- ${x.en.nav}: ${LANGS.map(l => `[${NAMES[l]}](${iurl(x[l])})`).join(", ")}`).join("\n") + "\n";
+  llms = llms.replace(/\n## Shop by industry[^]*?(?=\n## |$)/, "").replace("\n## What the guides teach", isec + "\n## What the guides teach"); }
 fs.writeFileSync(LP, llms);
