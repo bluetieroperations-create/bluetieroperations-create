@@ -5,6 +5,7 @@ const path = require("path");
 const P = require("./products.js");
 const A = require("./about.js");
 const TL = require("./tool.js");
+const CR = require("./creator.js");
 const IN = require("./industries.js");
 const ROOT = path.join(__dirname, "..", "landing-page");
 const SITE = "https://xn--chismosacaf-lbb.com";
@@ -124,7 +125,14 @@ ${d.feature ? `<section class="band psst"><div class="wrap psstwrap">
 `;
 }
 
-const CSS = `.ind-picks{display:grid;gap:14px}
+const CSS = `.affcat{margin:34px 0 0}.affcat h2{margin-bottom:6px}.affgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.aff{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-top:4px solid #E0218A;border-radius:10px;padding:16px 18px}
+.aff b{font-size:18px}.aff .rate{font-size:26px;font-weight:800;color:#C2187A;margin:6px 0 0}.aff .rl{font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.aff dl{margin:10px 0 12px;font-size:15px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}.aff dt{color:var(--soft)}.aff dd{margin:0}
+.aff a.btn{margin-top:auto;text-align:center;background:#E0218A}.affshops .aff{border-top-color:var(--claret)}.affshops .aff a.btn{background:var(--claret)}
+.affnote{background:#FFF2F8;border-left:5px solid #E0218A;border-radius:0 10px 10px 0;padding:12px 16px;font-size:15px}
+.netlist{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}.netlist a{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:700;text-decoration:none}
+.ind-picks{display:grid;gap:14px}
 .pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px 20px;text-decoration:none}
 .pick b{font-size:19px}.pick .price{font-size:22px;margin:0;grid-row:span 2}.pick span{color:var(--soft);font-size:16px}
 .freegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.freegrid .freebox{margin:0}.freegrid .freebox h2{font-size:1.35rem}
@@ -464,7 +472,7 @@ const navFoot = (l, switcher) => [`<nav aria-label="Main"><div class="wrap">
   <a class="l" href="${HOME[l]}#guides">${esc(UI[l].all)}</a>
   <div class="langs" role="group" aria-label="${esc(UI[l].lang)}">${switcher}</div>
 </div></nav>`, `<footer class="band"><div class="wrap foot">
-  <div><p><b>Chismosa Media</b></p><p>${esc(UI[l].tag)}</p><p>${esc(UI[l].disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a></p></div>
+  <div><p><b>Chismosa Media</b></p><p>${esc(UI[l].tag)}</p><p>${esc(UI[l].disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a> · <a href="/${CR[l].slug}/">${esc(CR[l].nav)}</a></p></div>
   <div><p><b>${esc(IN.HUB[l].nav)}</b></p><ul>${IN.IND.map(i => `<li><a href="/${i[l].slug}/">${esc(i[l].nav)}</a></li>`).join("")}</ul></div>
 </div></footer>
 </body>
@@ -477,7 +485,7 @@ const freeBox = (key, l) => { const f = IN.FREE[key], t = f[l];
   return `<aside class="freebox"><span class="ftag">${tag}</span><h2>${esc(t.h)}</h2>${f.img ? `<a href="${f.pdf}" download tabindex="-1" aria-hidden="true"><img class="fimg" src="${f.img}" alt="${esc(t.h)}" width="420" height="420"></a>` : ""}<p>${esc(t.p)}</p><a class="btn" href="${f.pdf}" download>${esc(t.pdf)}</a> ${f.pptx ? `<a class="btn ghost" href="${f.pptx}" download>${esc(t.pptx)}</a>` : ""}</aside>`; };
 
 const proBox = l => { const P = IN.PRO, t = P[l], li = a => a.map(([n, u]) => `<li><a href="${u}" rel="sponsored noopener">${esc(n)} →</a></li>`).join("");
-  return `<aside class="probox"><h3>${esc(t.h)}</h3><div class="procols"><div><b>${esc(t.stores)}</b><ul>${li(P.stores)}</ul></div><div><b>${esc(t.programs)}</b><ul>${li(P.programs)}</ul></div></div><p class="small">${esc(t.note)}</p></aside>`; };
+  return `<aside class="probox"><h3>${esc(t.h)}</h3><div class="procols"><div><b>${esc(t.stores)}</b><ul>${li(P.stores)}</ul></div><div><b>${esc(t.programs)}</b><ul>${li(P.programs)}</ul></div></div><p><a href="/${CR[l].slug}/">${esc(CR[l].h1)} →</a></p><p class="small">${esc(t.note)}</p></aside>`; };
 const bundleBox = (key, l) => { const b = IN.BUNDLE[key], t = b[l];
   return `<aside class="bundlebox"><img src="${b.img}" alt="${esc(t.h)}" width="1280" height="720" loading="lazy"><div><span class="tag">${esc(t.tag)}</span><h3>${esc(t.h)}</h3><p>${esc(t.p)} <s>${b.was}</s> <b>${b.price}</b></p><a class="btn" href="${b.url}" rel="noopener">${esc(t.cta)} →</a></div></aside>`; };
 
@@ -561,6 +569,62 @@ for (const l of LANGS) {
   }
 }
 
+// Creator affiliate programs directory (data: creator.js)
+function creatorPage(l) {
+  const d = CR[l];
+  const m = Object.fromEntries(LANGS.map(x => [x, CR[x]]));
+  const [nav, foot] = navFoot(l, switchFor(m, l));
+  const mua = IN.IND.find(i => i.key === "mua")[l], kit = byKey.mua;
+  const faq = { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: l, mainEntity: d.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
+  const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: UI[l].home, item: SITE + HOME[l] },
+    { "@type": "ListItem", position: 2, name: d.nav, item: iurl(d) }] };
+  const list = { "@context": "https://schema.org", "@type": "ItemList", name: d.h1, itemListElement: CR.CATS.flatMap(c => c.items).map(([n, , , , u], i) => ({ "@type": "ListItem", position: i + 1, name: n, url: u })) };
+  const card = ([n, via, rate, ck, u]) => `<div class="aff"><b>${esc(n)}</b><span class="rate">${esc(rate)}</span><span class="rl">${esc(d.pay)}</span>
+      <dl><dt>${esc(d.via)}</dt><dd>${esc(via)}</dd><dt>${esc(d.cookie)}</dt><dd>${ck ? esc(d.days(ck)) : esc(d.varies)}</dd></dl>
+      <a class="btn" href="${u}" rel="noopener" target="_blank" aria-label="${esc(d.apply)}: ${esc(n)}">${esc(d.apply)} →</a></div>`;
+  const order = ["shops", "beauty", "clothes", "shoes", "jewelry"];
+  const cats = order.map(k => CR.CATS.find(c => c.key === k)).map(c => `<section class="affcat${c.key === "shops" ? " affshops" : ""}" id="${c.key}">
+    <h2>${esc(d.cats[c.key])}</h2>${c.key === "shops" ? `<p>${esc(d.shopsNote)}</p>` : ""}
+    <div class="affgrid">${c.items.map(card).join("")}</div></section>`).join("\n");
+  const jump = order.map(k => `<li><a href="#${k}">${esc(d.cats[k].replace(/ \(.*\)$/, ""))}</a></li>`).join("");
+  return `${head(l, d, altsFor(m), ld(faq) + "\n" + ld(crumbs) + "\n" + ld(list))}
+${nav}
+<main>
+<header class="band"><div class="wrap">
+  <p class="crumb"><a href="${HOME[l]}">${esc(UI[l].home)}</a> / ${esc(d.nav)}</p>
+  <h1>${esc(d.h1)}</h1>
+  <p class="lead">${esc(d.lead)}</p>
+  <ul class="netlist">${jump}</ul>
+</div></header>
+<section class="band panel"><div class="wrap">
+  ${cats}
+  <p class="affnote">${esc(d.note)}</p>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>${esc(d.stepsH)}</h2>
+  <ol class="tiplist">${d.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+  <h2 style="margin-top:36px">${esc(d.netH)}</h2>
+  <p>${esc(d.netP)}</p>
+  <ul class="netlist">${Object.entries(CR.NET).map(([n, u]) => `<li><a href="${u}" rel="noopener" target="_blank">${esc(n)} →</a></li>`).join("")}</ul>
+</div></section>
+<section class="band panel"><div class="wrap two">
+  <div class="probox"><h3>${esc(d.proH)}</h3><p>${esc(d.proP)}</p><a class="btn" href="/${mua.slug}/">${esc(d.proCta)}</a></div>
+  <div class="probox"><h3>${esc(d.kitH)}</h3><p>${esc(d.kitP)}</p><a class="btn" href="/${kit[l].slug}/">${esc(d.kitCta)} · ${esc(kit.price)}</a></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>${esc(IN.UI[l].faq)}</h2>
+  <div class="faq">${d.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+</div></section>
+</main>
+${foot}`;
+}
+for (const l of LANGS) {
+  const dir = path.join(ROOT, CR[l].slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), creatorPage(l));
+}
+
 // sitemap: home (3 languages) + every product page, each with its alternates
 const alt = (m) => LANGS.map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${m[x]}"/>`).join("\n") + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${m.en}"/>`;
 const entry = (loc, m) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${TODAY}</lastmod>\n${alt(m)}\n  </url>`;
@@ -568,11 +632,12 @@ const homeM = { en: SITE + "/", es: SITE + "/?lang=es", tl: SITE + "/?lang=tl" }
 const urls = LANGS.map(l => entry(homeM[l], homeM));
 { const m = Object.fromEntries(LANGS.map(l => [l, aurl(l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 { const m = Object.fromEntries(LANGS.map(l => [l, turl(l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
+{ const m = Object.fromEntries(LANGS.map(l => [l, iurl(CR[l])])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 for (const p of P) { const m = Object.fromEntries(LANGS.map(l => [l, url(p, l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 for (const x of [IN.HUB, ...IN.IND]) { const m = Object.fromEntries(LANGS.map(l => [l, iurl(x[l])])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
 
-console.log(`built ${(IN.IND.length + 1) * LANGS.length} industry pages + ${P.length * LANGS.length} product pages + 3 about pages + 3 QR maker pages + guide.css + sitemap.xml`);
+console.log(`built ${(IN.IND.length + 1) * LANGS.length} industry pages + ${P.length * LANGS.length} product pages + 3 about pages + 3 QR maker pages + 3 creator affiliate pages + guide.css + sitemap.xml`);
 
 // wire the home page: card links (PAGES map) and a static, crawlable list of every page
 const HP = path.join(ROOT, "index.html");

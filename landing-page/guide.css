@@ -1,3 +1,10 @@
+.affcat{margin:34px 0 0}.affcat h2{margin-bottom:6px}.affgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.aff{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-top:4px solid #E0218A;border-radius:10px;padding:16px 18px}
+.aff b{font-size:18px}.aff .rate{font-size:26px;font-weight:800;color:#C2187A;margin:6px 0 0}.aff .rl{font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.aff dl{margin:10px 0 12px;font-size:15px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px}.aff dt{color:var(--soft)}.aff dd{margin:0}
+.aff a.btn{margin-top:auto;text-align:center;background:#E0218A}.affshops .aff{border-top-color:var(--claret)}.affshops .aff a.btn{background:var(--claret)}
+.affnote{background:#FFF2F8;border-left:5px solid #E0218A;border-radius:0 10px 10px 0;padding:12px 16px;font-size:15px}
+.netlist{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}.netlist a{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:700;text-decoration:none}
 .ind-picks{display:grid;gap:14px}
 .pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px 20px;text-decoration:none}
 .pick b{font-size:19px}.pick .price{font-size:22px;margin:0;grid-row:span 2}.pick span{color:var(--soft);font-size:16px}

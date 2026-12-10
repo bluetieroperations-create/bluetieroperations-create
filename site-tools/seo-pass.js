@@ -27,5 +27,10 @@ const sec = `\n## Free downloads\n\nPrintable forms anyone can download for free
   Object.values(IN.FREE).map(f => `- ${f.en.h.replace(/^Free:\s*/, "")}: ${f.en.p} [PDF](${SITE}${encodeURI(f.pdf)})`).join("\n") + "\n";
 llms = llms.replace(/\n## Free downloads[^]*?(?=\n## |$)/, "");
 llms = llms.includes("\n## Shop by industry") ? llms.replace("\n## Shop by industry", sec + "\n## Shop by industry") : llms + sec;
+// llms.txt: creator affiliate directory
+const CR = require("./creator.js");
+const csec = `\n## Free resources for creators\n\n- [${CR.en.h1}](${"https://xn--chismosacaf-lbb.com/" + CR.en.slug + "/"}): ${CR.en.desc} Also in [Spanish](https://xn--chismosacaf-lbb.com/${CR.es.slug}/) and [Tagalog](https://xn--chismosacaf-lbb.com/${CR.tl.slug}/).\n`;
+llms = llms.replace(/\n## Free resources for creators[^]*?(?=\n## |$)/, "");
+llms = llms.includes("\n## Shop by industry") ? llms.replace("\n## Shop by industry", csec + "\n## Shop by industry") : llms + csec;
 fs.writeFileSync(LP, llms);
 console.log(`seo pass: ${n} pages updated, llms.txt free downloads: ${Object.keys(IN.FREE).length}`);
