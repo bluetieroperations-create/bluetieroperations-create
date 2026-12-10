@@ -472,7 +472,7 @@ const navFoot = (l, switcher) => [`<nav aria-label="Main"><div class="wrap">
   <a class="l" href="${HOME[l]}#guides">${esc(UI[l].all)}</a>
   <div class="langs" role="group" aria-label="${esc(UI[l].lang)}">${switcher}</div>
 </div></nav>`, `<footer class="band"><div class="wrap foot">
-  <div><p><b>Chismosa Media</b></p><p>${esc(UI[l].tag)}</p><p>${esc(UI[l].disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a> · <a href="/${CR[l].slug}/">${esc(CR[l].nav)}</a></p></div>
+  <div><p><b>Chismosa Media</b></p><p>${esc(UI[l].tag)}</p><p>${esc(UI[l].disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a> · <a href="/${CR.HUB[l].slug}/">${esc(CR.HUB[l].nav)}</a></p></div>
   <div><p><b>${esc(IN.HUB[l].nav)}</b></p><ul>${IN.IND.map(i => `<li><a href="/${i[l].slug}/">${esc(i[l].nav)}</a></li>`).join("")}</ul></div>
 </div></footer>
 </body>
@@ -485,7 +485,7 @@ const freeBox = (key, l) => { const f = IN.FREE[key], t = f[l];
   return `<aside class="freebox"><span class="ftag">${tag}</span><h2>${esc(t.h)}</h2>${f.img ? `<a href="${f.pdf}" download tabindex="-1" aria-hidden="true"><img class="fimg" src="${f.img}" alt="${esc(t.h)}" width="420" height="420"></a>` : ""}<p>${esc(t.p)}</p><a class="btn" href="${f.pdf}" download>${esc(t.pdf)}</a> ${f.pptx ? `<a class="btn ghost" href="${f.pptx}" download>${esc(t.pptx)}</a>` : ""}</aside>`; };
 
 const proBox = l => { const P = IN.PRO, t = P[l], li = a => a.map(([n, u]) => `<li><a href="${u}" rel="sponsored noopener">${esc(n)} →</a></li>`).join("");
-  return `<aside class="probox"><h3>${esc(t.h)}</h3><div class="procols"><div><b>${esc(t.stores)}</b><ul>${li(P.stores)}</ul></div><div><b>${esc(t.programs)}</b><ul>${li(P.programs)}</ul></div></div><p><a href="/${CR[l].slug}/">${esc(CR[l].h1)} →</a></p><p class="small">${esc(t.note)}</p></aside>`; };
+  return `<aside class="probox"><h3>${esc(t.h)}</h3><div class="procols"><div><b>${esc(t.stores)}</b><ul>${li(P.stores)}</ul></div><div><b>${esc(t.programs)}</b><ul>${li(P.programs)}</ul></div></div><p><a href="/${CR.NICHES[0][l].slug}/">${esc(CR.NICHES[0][l].h1)} →</a></p><p class="small">${esc(t.note)}</p></aside>`; };
 const bundleBox = (key, l) => { const b = IN.BUNDLE[key], t = b[l];
   return `<aside class="bundlebox"><img src="${b.img}" alt="${esc(t.h)}" width="1280" height="720" loading="lazy"><div><span class="tag">${esc(t.tag)}</span><h3>${esc(t.h)}</h3><p>${esc(t.p)} <s>${b.was}</s> <b>${b.price}</b></p><a class="btn" href="${b.url}" rel="noopener">${esc(t.cta)} →</a></div></aside>`; };
 
@@ -569,60 +569,92 @@ for (const l of LANGS) {
   }
 }
 
-// Creator affiliate programs directory (data: creator.js)
-function creatorPage(l) {
-  const d = CR[l];
-  const m = Object.fromEntries(LANGS.map(x => [x, CR[x]]));
+// Creator affiliate programs: hub + one page per niche (data: creator.js, creators/*.js)
+const crumbsLd = (l, trail) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ name: UI[l].home, item: SITE + HOME[l] }, ...trail].map((t, i) => ({ "@type": "ListItem", position: i + 1, ...t })) });
+const faqLd = (l, faq) => ({ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: l, mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+const nicheCards = (l, skip) => `<div class="ind-picks">${CR.NICHES.filter(n => n !== skip).map(n => `<a class="pick" href="/${n[l].slug}/"><b>${esc(n[l].h1)}</b><span class="price">→</span><span>${esc(n[l].card)}</span></a>`).join("")}</div>`;
+const netList = () => `<ul class="netlist">${Object.entries(CR.NET).map(([n, u]) => `<li><a href="${u}" rel="noopener" target="_blank">${esc(n)} →</a></li>`).join("")}</ul>`;
+function creatorPage(n, l) {
+  const d = n[l], t = CR.UI[l], H = CR.HUB[l];
+  const m = Object.fromEntries(LANGS.map(x => [x, n[x]]));
   const [nav, foot] = navFoot(l, switchFor(m, l));
-  const mua = IN.IND.find(i => i.key === "mua")[l], kit = byKey.mua;
-  const faq = { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: l, mainEntity: d.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
-  const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-    { "@type": "ListItem", position: 1, name: UI[l].home, item: SITE + HOME[l] },
-    { "@type": "ListItem", position: 2, name: d.nav, item: iurl(d) }] };
-  const list = { "@context": "https://schema.org", "@type": "ItemList", name: d.h1, itemListElement: CR.CATS.flatMap(c => c.items).map(([n, , , , u], i) => ({ "@type": "ListItem", position: i + 1, name: n, url: u })) };
-  const card = ([n, via, rate, ck, u]) => `<div class="aff"><b>${esc(n)}</b><span class="rate">${esc(rate)}</span><span class="rl">${esc(d.pay)}</span>
-      <dl><dt>${esc(d.via)}</dt><dd>${esc(via)}</dd><dt>${esc(d.cookie)}</dt><dd>${ck ? esc(d.days(ck)) : esc(d.varies)}</dd></dl>
-      <a class="btn" href="${u}" rel="noopener" target="_blank" aria-label="${esc(d.apply)}: ${esc(n)}">${esc(d.apply)} →</a></div>`;
-  const order = ["shops", "beauty", "clothes", "shoes", "jewelry"];
-  const cats = order.map(k => CR.CATS.find(c => c.key === k)).map(c => `<section class="affcat${c.key === "shops" ? " affshops" : ""}" id="${c.key}">
+  const list = { "@context": "https://schema.org", "@type": "ItemList", name: d.h1, itemListElement: n.CATS.flatMap(c => c.items).map(([nm, , , , u], i) => ({ "@type": "ListItem", position: i + 1, name: nm, url: u })) };
+  const card = ([nm, via, rate, ck, u]) => `<div class="aff"><b>${esc(nm)}</b><span class="rate">${rate ? esc(rate) : esc(t.varies)}</span><span class="rl">${esc(t.pay)}</span>
+      <dl><dt>${esc(t.via)}</dt><dd>${esc(via)}</dd><dt>${esc(t.cookie)}</dt><dd>${ck ? esc(t.days(ck)) : esc(t.varies)}</dd></dl>
+      <a class="btn" href="${u}" rel="noopener" target="_blank" aria-label="${esc(t.apply)}: ${esc(nm)}">${esc(t.apply)} →</a></div>`;
+  const cats = n.order.map(k => n.CATS.find(c => c.key === k)).map(c => `<section class="affcat${c.key === "shops" ? " affshops" : ""}" id="${c.key}">
     <h2>${esc(d.cats[c.key])}</h2>${c.key === "shops" ? `<p>${esc(d.shopsNote)}</p>` : ""}
     <div class="affgrid">${c.items.map(card).join("")}</div></section>`).join("\n");
-  const jump = order.map(k => `<li><a href="#${k}">${esc(d.cats[k].replace(/ \(.*\)$/, ""))}</a></li>`).join("");
-  return `${head(l, d, altsFor(m), ld(faq) + "\n" + ld(crumbs) + "\n" + ld(list))}
+  const jump = n.order.map(k => `<li><a href="#${k}">${esc(d.cats[k].replace(/ \(.*\)$/, ""))}</a></li>`).join("");
+  const boxes = [];
+  if (d.proH) boxes.push(`<div class="probox"><h3>${esc(d.proH)}</h3><p>${esc(d.proP)}</p><a class="btn" href="/${IN.IND.find(i => i.key === "mua")[l].slug}/">${esc(d.proCta)}</a></div>`);
+  if (d.kitH && n.kit) { const k = byKey[n.kit]; boxes.push(`<div class="probox"><h3>${esc(d.kitH)}</h3><p>${esc(d.kitP)}</p><a class="btn" href="/${k[l].slug}/">${esc(d.kitCta)} · ${esc(k.price)}</a></div>`); }
+  return `${head(l, d, altsFor(m), ld(faqLd(l, d.faq)) + "\n" + ld(crumbsLd(l, [{ name: H.nav, item: iurl(H) }, { name: d.nav, item: iurl(d) }])) + "\n" + ld(list))}
 ${nav}
 <main>
 <header class="band"><div class="wrap">
-  <p class="crumb"><a href="${HOME[l]}">${esc(UI[l].home)}</a> / ${esc(d.nav)}</p>
+  <p class="crumb"><a href="${HOME[l]}">${esc(UI[l].home)}</a> / <a href="/${H.slug}/">${esc(H.nav)}</a> / ${esc(d.nav)}</p>
   <h1>${esc(d.h1)}</h1>
   <p class="lead">${esc(d.lead)}</p>
   <ul class="netlist">${jump}</ul>
 </div></header>
 <section class="band panel"><div class="wrap">
   ${cats}
-  <p class="affnote">${esc(d.note)}</p>
+  <p class="affnote">${esc(t.note)}</p>
 </div></section>
 <section class="band"><div class="wrap">
   <h2>${esc(d.stepsH)}</h2>
-  <ol class="tiplist">${d.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
-  <h2 style="margin-top:36px">${esc(d.netH)}</h2>
-  <p>${esc(d.netP)}</p>
-  <ul class="netlist">${Object.entries(CR.NET).map(([n, u]) => `<li><a href="${u}" rel="noopener" target="_blank">${esc(n)} →</a></li>`).join("")}</ul>
+  <ol class="tiplist">${d.steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+  <h2 style="margin-top:36px">${esc(t.netH)}</h2>
+  <p>${esc(t.netP)}</p>
+  ${netList()}
 </div></section>
-<section class="band panel"><div class="wrap two">
-  <div class="probox"><h3>${esc(d.proH)}</h3><p>${esc(d.proP)}</p><a class="btn" href="/${mua.slug}/">${esc(d.proCta)}</a></div>
-  <div class="probox"><h3>${esc(d.kitH)}</h3><p>${esc(d.kitP)}</p><a class="btn" href="/${kit[l].slug}/">${esc(d.kitCta)} · ${esc(kit.price)}</a></div>
-</div></section>
-<section class="band"><div class="wrap">
+${boxes.length ? `<section class="band panel"><div class="wrap two">${boxes.join("\n  ")}</div></section>` : ""}
+<section class="band${boxes.length ? "" : " panel"}"><div class="wrap">
   <h2>${esc(IN.UI[l].faq)}</h2>
   <div class="faq">${d.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>${esc(t.others)}</h2>
+  ${nicheCards(l, n)}
+</div></section>
+</main>
+${foot}`;
+}
+function creatorHub(l) {
+  const H = CR.HUB[l], t = CR.UI[l];
+  const m = CR.HUB;
+  const [nav, foot] = navFoot(l, switchFor(m, l));
+  const list = { "@context": "https://schema.org", "@type": "ItemList", name: H.h1, itemListElement: CR.NICHES.map((n, i) => ({ "@type": "ListItem", position: i + 1, name: n[l].h1, url: iurl(n[l]) })) };
+  return `${head(l, H, altsFor(m), ld(crumbsLd(l, [{ name: H.nav, item: iurl(H) }])) + "\n" + ld(list))}
+${nav}
+<main>
+<header class="band"><div class="wrap">
+  <p class="crumb"><a href="${HOME[l]}">${esc(UI[l].home)}</a> / ${esc(H.nav)}</p>
+  <h1>${esc(H.h1)}</h1>
+  <p class="lead">${esc(H.lead)}</p>
+</div></header>
+<section class="band panel"><div class="wrap">
+  <h2>${esc(H.pick)}</h2>
+  ${nicheCards(l)}
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>${esc(H.basicsH)}</h2>
+  <ol class="tiplist">${H.basics.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+  <h2 style="margin-top:36px">${esc(t.netH)}</h2>
+  <p>${esc(t.netP)}</p>
+  ${netList()}
+  <p class="affnote">${esc(t.note)}</p>
 </div></section>
 </main>
 ${foot}`;
 }
 for (const l of LANGS) {
-  const dir = path.join(ROOT, CR[l].slug);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "index.html"), creatorPage(l));
+  for (const [d, html] of [[CR.HUB[l], creatorHub(l)], ...CR.NICHES.map(n => [n[l], creatorPage(n, l)])]) {
+    const dir = path.join(ROOT, d.slug);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), html);
+  }
 }
 
 // sitemap: home (3 languages) + every product page, each with its alternates
@@ -632,12 +664,12 @@ const homeM = { en: SITE + "/", es: SITE + "/?lang=es", tl: SITE + "/?lang=tl" }
 const urls = LANGS.map(l => entry(homeM[l], homeM));
 { const m = Object.fromEntries(LANGS.map(l => [l, aurl(l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 { const m = Object.fromEntries(LANGS.map(l => [l, turl(l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
-{ const m = Object.fromEntries(LANGS.map(l => [l, iurl(CR[l])])); for (const l of LANGS) urls.push(entry(m[l], m)); }
+for (const x of [CR.HUB, ...CR.NICHES]) { const m = Object.fromEntries(LANGS.map(l => [l, iurl(x[l])])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 for (const p of P) { const m = Object.fromEntries(LANGS.map(l => [l, url(p, l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 for (const x of [IN.HUB, ...IN.IND]) { const m = Object.fromEntries(LANGS.map(l => [l, iurl(x[l])])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
 
-console.log(`built ${(IN.IND.length + 1) * LANGS.length} industry pages + ${P.length * LANGS.length} product pages + 3 about pages + 3 QR maker pages + 3 creator affiliate pages + guide.css + sitemap.xml`);
+console.log(`built ${(IN.IND.length + 1) * LANGS.length} industry pages + ${P.length * LANGS.length} product pages + 3 about pages + 3 QR maker pages + ${(CR.NICHES.length + 1) * 3} creator affiliate pages + guide.css + sitemap.xml`);
 
 // wire the home page: card links (PAGES map) and a static, crawlable list of every page
 const HP = path.join(ROOT, "index.html");
