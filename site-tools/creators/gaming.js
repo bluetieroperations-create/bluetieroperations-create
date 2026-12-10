@@ -15,7 +15,7 @@ const CATS = [
     ["TikTok Shop", "TikTok", "10–15%", null, "https://affiliate-us.tiktok.com/"],
   ]},
   { key: "gear", items: [
-    ["Logitech G", "Impact", "4–5%", 30, "https://www.logitech.com/en-us/affiliates"],
+    ["Logitech G", "Impact", "4–10%", 30, "https://www.logitech.com/en-us/affiliates"],
     ["Razer", "Razer", "3–10%", 30, "https://www.razer.com/affiliate", ["amb"]],
     ["SteelSeries", "SteelSeries", "5–10%", 30, "https://steelseries.com/affiliate-program"],
     ["Corsair", "Corsair Creator", "1–3%", 30, "https://www.corsair.com/us/en/s/creator-program"],
