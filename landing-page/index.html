@@ -392,6 +392,7 @@ footer .wrap.allpages{display:block;margin-top:24px;padding-top:16px;border-top:
       <li><a href="#tools" data-t="navTools">Tools</a></li>
       <li><a href="#faq" data-t="navFaq">FAQ</a></li>
       <li><a href="/about/" data-about data-t="navAbout">About us</a></li>
+      <li><a href="/privacy/" data-priv data-t="navPriv">Privacy</a></li>
     </ul>
     <ul>
       <li><a href="https://www.instagram.com/chismosa.media/" rel="me noopener" target="_blank">Instagram @chismosa.media</a></li>
@@ -475,7 +476,7 @@ const T = {
   es: {
     note:"Configuración pendiente: agrega tu correo, el enlace del formulario y los enlaces de productos en el bloque CONFIG al final de este archivo.",
     navInd:"Por tipo de negocio", indH:"Busca por tipo de negocio", indLead:"Guías escogidas para tu oficio, más una descarga gratis hecha para ti.", indSalons:"Salones", indNails:"Técnicas de uñas", indHair:"Estilistas", indMua:"Maquillistas", indClean:"Limpieza", indHome:"Servicios para el hogar", indFood:"Negocios de comida", indKids:"Guarderías y niñeras", indCare:"Cuidadores de mayores", fzTag:"100% GRATIS · FREE · LIBRE", fzH:"Descargas gratis para tu negocio", fzLead:"Sin trampa y sin tarjeta. Imprímelas, úsalas y compártelas. Todas en español, inglés y tagalo.", fzPrint:"Imprimibles gratis para tu oficio", fzBadge:"GRATIS", fzDl:"Descargar PDF ↓", fcPolicy:"Letreros de política de citas", fwPolicy:"Salones, uñas, cabello, maquillaje", fcRel:"Permiso para fotos de clientas", fwRel:"Maquillistas que publican su trabajo", fcCare:"Registro diario + hoja de emergencia", fwCare:"Cuidadores de adultos mayores", fcClean:"Lista de limpieza", fwClean:"Limpieza de casas", fcEst:"Formato de presupuesto", fwEst:"Handyman, jardinería, pintura", fcAll:"Letrero de alérgenos + pedidos", fwAll:"Reposteras, food trucks, banquetes", fcDaily:"Reporte diario", fwDaily:"Guarderías en casa y niñeras", fcWifi:"Letrero QR de Wi-Fi", fwWifi:"Cafés, salones, salas de espera", indFreeGo:"Ver las descargas gratis ↓", indBundleB:"Profesionales de belleza, ahorren $13:", indBundle:"el Paquete para profesionales de belleza, 4 kits por $35 (Página de Bienvenida, Mensajes, Reseñas de Google, Control de Dinero)", indFreeAll:"Cada tipo de negocio tiene una descarga gratis.", indAll:"Todos los negocios", indFreeB:"Gratis para profesionales de belleza:", indFree:"letreros de política de citas para faltas, retrasos y depósitos",
-    navGuides:"Guías", navLearn:"Qué aprenderás", navTools:"Herramientas", navFaq:"Preguntas", navAbout:"Nosotros", navCta:"Descargas gratis",
+    navGuides:"Guías", navLearn:"Qué aprenderás", navTools:"Herramientas", navFaq:"Preguntas", navAbout:"Nosotros", navPriv:"Privacidad", navCta:"Descargas gratis",
     h1:"Guías de marketing que te dicen exactamente qué hacer",
     lead:"Guías en PDF paso a paso para dueños de pequeños negocios. Configura TikTok Ads, Meta Ads y email que convierten desconocidos en clientes que pagan, en inglés, español o tagalo.",
     cta1:"Ver las guías", cta2:"Obtener la guía gratis",
@@ -543,7 +544,7 @@ const T = {
   tl: {
     note:"Hindi pa tapos ang setup: ilagay ang email mo, ang link ng signup form at ang mga link ng produkto sa CONFIG block sa dulo ng file na ito.",
     navInd:"Ayon sa negosyo", indH:"Pumili ayon sa negosyo", indLead:"Mga guide na pinili para sa trabaho mo, at libreng download na ginawa para dito.", indSalons:"Salon", indNails:"Nail tech", indHair:"Hairstylist", indMua:"Makeup artist", indClean:"Cleaning", indHome:"Home services", indFood:"Food business", indKids:"Childcare", indCare:"Caregiver ng nakatatanda", fzTag:"100% LIBRE · FREE · GRATIS", fzH:"Libreng download para sa negosyo mo", fzLead:"Walang kapalit, walang credit card. I-print, gamitin at i-share. Lahat sa Tagalog, English at Spanish.", fzPrint:"Libreng printable para sa trabaho mo", fzBadge:"LIBRE", fzDl:"I-download ang PDF ↓", fcPolicy:"Appointment Policy Sign", fwPolicy:"Salon, nails, buhok, makeup", fcRel:"Client Photo Release", fwRel:"Makeup artist na nagpo-post ng gawa", fcCare:"Daily Care Log + Emergency Sheet", fwCare:"Caregiver ng mga lolo at lola", fcClean:"Cleaning Checklist", fwClean:"House cleaner", fcEst:"Job Estimate Form", fwEst:"Handyman, landscaper, painter", fcAll:"Allergen Sign + Order Form", fwAll:"Home baker, food truck, caterer", fcDaily:"Daily Report Sheet", fwDaily:"Home daycare at yaya", fcWifi:"Wi-Fi QR Sign", fwWifi:"Café, salon, waiting room", indFreeGo:"Tingnan ang libreng download ↓", indBundleB:"Beauty pro, tipid $13:", indBundle:"ang Beauty Pro Starter Bundle, 4 kit sa $35 (Welcome Page, Text Scripts, Google Reviews, Money Tracker)", indFreeAll:"May libreng download ang bawat negosyo.", indAll:"Lahat ng negosyo", indFreeB:"Libre para sa beauty pro:", indFree:"appointment policy sign para sa no-show, late at deposit",
-    navGuides:"Mga guide", navLearn:"Matututunan mo", navTools:"Mga tool", navFaq:"Mga tanong", navAbout:"Tungkol sa amin", navCta:"Libreng download",
+    navGuides:"Mga guide", navLearn:"Matututunan mo", navTools:"Mga tool", navFaq:"Mga tanong", navAbout:"Tungkol sa amin", navPriv:"Privacy", navCta:"Libreng download",
     h1:"Mga marketing guide na nagsasabi kung ano mismo ang gagawin mo",
     lead:"Step-by-step na PDF guides para sa mga may-ari ng maliit na negosyo. I-set up ang TikTok Ads, Meta Ads at email na ginagawang paying customers ang mga estranghero, sa English, Spanish o Tagalog.",
     cta1:"Tingnan ang mga guide", cta2:"Kunin ang libreng guide",
@@ -680,6 +681,9 @@ const draw = () => {
 /* ABOUT:start (written by site-tools/build-pages.js) */
 const ABOUT = {"en":"/about/","es":"/es/sobre-nosotros/","tl":"/tl/tungkol-sa-amin/"};
 /* ABOUT:end */
+/* PRIV:start (written by site-tools/build-pages.js) */
+const PRIV = {"en":"/privacy/","es":"/es/privacidad/","tl":"/tl/privacy/"};
+/* PRIV:end */
 /* PAGES:start (written by site-tools/build-pages.js) */
 const PAGES = {"reviews":{"en":"/google-reviews-kit/","es":"/es/kit-resenas-google/","tl":"/tl/google-reviews-kit/"},"money":{"en":"/money-tracker/","es":"/es/control-de-dinero-impuestos/","tl":"/tl/money-tracker/"},"texts":{"en":"/customer-text-scripts/","es":"/es/mensajes-para-clientes/","tl":"/tl/customer-text-scripts/"},"paper":{"en":"/client-paperwork-kit/","es":"/es/plantillas-contrato-cotizacion-factura/","tl":"/tl/client-paperwork-kit/"},"kit":{"en":"/tiktok-meta-email-setup-kit/","es":"/es/kit-anuncios-tiktok-meta-email/","tl":"/tl/tiktok-meta-email-setup-kit/"},"swipe":{"en":"/ad-hook-swipe-file/","es":"/es/archivo-de-ganchos-para-anuncios/","tl":"/tl/ad-hook-swipe-file/"},"qr":{"en":"/qr-code-with-logo/","es":"/es/codigo-qr-con-logo/","tl":"/tl/qr-code-with-logo/"},"bundle":{"en":"/starter-bundle/","es":"/es/paquete-para-negocios/","tl":"/tl/starter-bundle/"},"mua":{"en":"/booked-and-posted-mua-creator-kit/","es":"/es/booked-and-posted-kit-para-maquillistas/","tl":"/tl/booked-and-posted-mua-kit/"},"noshow":{"en":"/no-show-deposit-policy-kit/","es":"/es/kit-politica-de-citas-y-depositos/","tl":"/tl/no-show-deposit-policy-kit/"},"welcome":{"en":"/welcome-page-kit/","es":"/es/pagina-de-bienvenida-qr/","tl":"/tl/welcome-page-kit/"}};
 /* PAGES:end */
@@ -716,6 +720,7 @@ const apply = l => {
   for (const el of nodes) el.textContent = lang === "en" ? el.dataset.en : (T[lang][el.dataset.t] ?? el.dataset.en);
   for (const b of document.querySelectorAll(".langs button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
   for (const a of document.querySelectorAll("a[data-about]")) a.href = ABOUT[lang];
+  for (const a of document.querySelectorAll("a[data-priv]")) a.href = PRIV[lang] || "/privacy/";
   for (const a of document.querySelectorAll("a[data-ind]")) a.href = IND_PAGES[lang][a.dataset.ind];
   for (const a of document.querySelectorAll("a[data-qrtool]")) a.href = {en:"/qr-code-generator/", es:"/es/generador-de-codigo-qr/", tl:"/tl/qr-code-generator/"}[lang];
   fig.setAttribute("aria-label", str("routeAria"));

@@ -8,6 +8,8 @@ const TL = require("./tool.js");
 const CR = require("./creator.js");
 const PI = require("./pitch.js");
 const MY = require("./my-links.js");
+const PV = require("./privacy.js");
+const privLink = l => `<a href="/${PV[l].slug}/">${esc(PV[l].nav)}</a>`;
 // Creator directory outbound links go through /go/join-<slug> so your own referral links can be swapped in (my-links.js).
 const JOIN = new Map();
 const joinUrl = (name, url) => { const k = "join-" + name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -123,7 +125,7 @@ ${d.feature ? `<section class="band psst"><div class="wrap psstwrap">
 </div></section>
 </main>
 <footer class="band"><div class="wrap foot">
-  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p>${esc(u.disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a></p></div>
+  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p>${esc(u.disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a> · ${privLink(l)}</p></div>
   <div><p><b>${esc(u.all)}</b></p><ul>${allLinks}</ul></div>
 </div></footer>
 </body>
@@ -318,7 +320,7 @@ ${ld(pg)}
 </div></article>
 </main>
 <footer class="band"><div class="wrap foot">
-  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p>${esc(u.disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · ${mail} · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a></p></div>
+  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p>${esc(u.disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · ${mail} · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a> · ${privLink(l)}</p></div>
   <div><p><b>${esc(u.all)}</b></p><ul>${allLinks}</ul></div>
 </div></footer>
 </body>
@@ -435,7 +437,7 @@ ${ld(faq)}
 </div></section>
 </main>
 <footer class="band"><div class="wrap foot">
-  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a></p></div>
+  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a> · ${privLink(l)}</p></div>
   <div><p><b>${esc(u.all)}</b></p><ul>${allLinks}</ul></div>
 </div></footer>
 <script>window.QM_TEXT = ${JSON.stringify(t).replace(/</g, "\\u003c")};</script>
@@ -489,7 +491,7 @@ const navFoot = (l, switcher) => [`<nav aria-label="Main"><div class="wrap">
   <a class="l" href="${HOME[l]}#guides">${esc(UI[l].all)}</a>
   <div class="langs" role="group" aria-label="${esc(UI[l].lang)}">${switcher}</div>
 </div></nav>`, `<footer class="band"><div class="wrap foot">
-  <div><p><b>Chismosa Media</b></p><p>${esc(UI[l].tag)}</p><p>${esc(UI[l].disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a> · <a href="/${CR.HUB[l].slug}/">${esc(CR.HUB[l].nav)}</a></p></div>
+  <div><p><b>Chismosa Media</b></p><p>${esc(UI[l].tag)}</p><p>${esc(UI[l].disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a> · <a href="/${CR.HUB[l].slug}/">${esc(CR.HUB[l].nav)}</a> · ${privLink(l)}</p></div>
   <div><p><b>${esc(IN.HUB[l].nav)}</b></p><ul>${IN.IND.map(i => `<li><a href="/${i[l].slug}/">${esc(i[l].nav)}</a></li>`).join("")}</ul></div>
 </div></footer>
 </body>
@@ -746,6 +748,33 @@ for (const l of LANGS) {
   fs.writeFileSync(path.join(dir, "index.html"), pitchPage(l));
 }
 
+// Privacy policy (data: privacy.js), one page per language
+function privacyPage(l) {
+  const d = PV[l], m = PV;
+  const [nav, foot] = navFoot(l, switchFor(m, l));
+  const mail = `<a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a>`;
+  const tx = s => esc(s).split("{email}").join(mail);
+  const body = d.body.map(b => typeof b === "string" ? `<p>${tx(b)}</p>` : b.h ? `<h2>${esc(b.h)}</h2>` : `<ul>${b.ul.map(i => `<li>${tx(i)}</li>`).join("")}</ul>`).join("\n    ");
+  const pg = { "@context": "https://schema.org", "@type": "WebPage", name: d.title, description: d.desc, url: iurl(d), inLanguage: l, dateModified: PV.updated, publisher: { "@id": `${SITE}/#org` } };
+  return `${head(l, d, altsFor(m), ld(pg))}
+${nav}
+<main>
+<article class="band"><div class="wrap letter">
+    <p class="crumb"><a href="${HOME[l]}">${esc(UI[l].home)}</a> / ${esc(d.nav)}</p>
+    <h1>${esc(d.h1)}</h1>
+    <p class="small">${esc(d.updatedLabel)}: <time datetime="${PV.updated}">${esc(d.updatedDate)}</time></p>
+    <p class="lead">${esc(d.lead)}</p>
+    ${body}
+</div></article>
+</main>
+${foot}`;
+}
+for (const l of LANGS) {
+  const dir = path.join(ROOT, PV[l].slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), privacyPage(l));
+}
+
 // Write the creator join links into _redirects (managed block). Your link wins over the official page.
 { const RP = path.join(ROOT, "_redirects"), A = "# --- creator join links (generated by build-pages.js; edit site-tools/my-links.js) ---", Z = "# --- end creator join links ---";
   for (const k of Object.keys(MY)) if (!JOIN.has(k)) console.warn("my-links.js: unknown key " + k);
@@ -761,12 +790,12 @@ const homeM = { en: SITE + "/", es: SITE + "/?lang=es", tl: SITE + "/?lang=tl" }
 const urls = LANGS.map(l => entry(homeM[l], homeM));
 { const m = Object.fromEntries(LANGS.map(l => [l, aurl(l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 { const m = Object.fromEntries(LANGS.map(l => [l, turl(l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
-for (const x of [CR.HUB, ...CR.NICHES, PI]) { const m = Object.fromEntries(LANGS.map(l => [l, iurl(x[l])])); for (const l of LANGS) urls.push(entry(m[l], m)); }
+for (const x of [CR.HUB, ...CR.NICHES, PI, PV]) { const m = Object.fromEntries(LANGS.map(l => [l, iurl(x[l])])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 for (const p of P) { const m = Object.fromEntries(LANGS.map(l => [l, url(p, l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 for (const x of [IN.HUB, ...IN.IND]) { const m = Object.fromEntries(LANGS.map(l => [l, iurl(x[l])])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
 
-console.log(`built ${(IN.IND.length + 1) * LANGS.length} industry pages + ${P.length * LANGS.length} product pages + 3 about pages + 3 QR maker pages + ${(CR.NICHES.length + 1) * 3} creator affiliate pages + 3 pitch builder pages + guide.css + sitemap.xml`);
+console.log(`built ${(IN.IND.length + 1) * LANGS.length} industry pages + ${P.length * LANGS.length} product pages + 3 about pages + 3 QR maker pages + ${(CR.NICHES.length + 1) * 3} creator affiliate pages + 3 pitch builder pages + 3 privacy pages + guide.css + sitemap.xml`);
 
 // wire the home page: card links (PAGES map) and a static, crawlable list of every page
 const HP = path.join(ROOT, "index.html");
@@ -774,6 +803,7 @@ let home = fs.readFileSync(HP, "utf8");
 const pages = Object.fromEntries(P.map(p => [p.key, Object.fromEntries(LANGS.map(l => [l, `/${p[l].slug}/`]))]));
 home = home.replace(/\/\* PAGES:start[^]*?PAGES:end \*\//, `/* PAGES:start (written by site-tools/build-pages.js) */\nconst PAGES = ${JSON.stringify(pages)};\n/* PAGES:end */`);
 home = home.replace(/\/\* ABOUT:start[^]*?ABOUT:end \*\//, `/* ABOUT:start (written by site-tools/build-pages.js) */\nconst ABOUT = ${JSON.stringify(Object.fromEntries(LANGS.map(l => [l, `/${A[l].slug}/`])))};\n/* ABOUT:end */`);
+home = home.replace(/\/\* PRIV:start[^]*?PRIV:end \*\//, `/* PRIV:start (written by site-tools/build-pages.js) */\nconst PRIV = ${JSON.stringify(Object.fromEntries(LANGS.map(l => [l, `/${PV[l].slug}/`])))};\n/* PRIV:end */`);
 const NAMES = { en: "English", es: "Español", tl: "Tagalog" };
 const list = LANGS.map(l => `<p lang="${l}"><b>${NAMES[l]}:</b> ${P.map(p => `<a href="/${p[l].slug}/">${esc(p[l].name)}</a>`).join(" ")}</p>`).join("");
 home = home.replace(/<!-- ALLPAGES:start -->[^]*?<!-- ALLPAGES:end -->/, `<!-- ALLPAGES:start -->${list}<!-- ALLPAGES:end -->`);
