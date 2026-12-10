@@ -35,7 +35,7 @@ function page(p, l) {
     image: SITE + (p.image || "/og-image.png"), brand: { "@type": "Brand", name: "Chismosa Media" },
     offers: { "@type": "Offer", price: p.priceNum, priceCurrency: "USD", availability: "https://schema.org/InStock", url: p.gumroad,
       shippingDetails: { "@type": "OfferShippingDetails", doesNotShip: true, shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" } },
-      hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "US", returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: 30, returnFees: "https://schema.org/FreeReturn", refundType: "https://schema.org/FullRefund" } } };
+      hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "US", returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: 7, returnFees: "https://schema.org/FreeReturn", refundType: "https://schema.org/FullRefund" } } };
   const faq = { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: l, mainEntity: d.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: u.home, item: SITE + HOME[l] },
