@@ -58,6 +58,7 @@ const IND = [
 {
   key: "salons", free: "beauty", bundle: "beauty",
   picks: [
+    ["noshow", { en: "A fair no-show policy, deposits that work with any booking app, and 20 texts for every awkward moment.", es: "Una política justa para faltas, depósitos con cualquier app de citas y 20 mensajes para cada momento incómodo.", tl: "Patas na no-show policy, deposit gamit ang anumang booking app, at 20 text para sa bawat alanganing sandali." }],
     ["welcome", { en: "One QR code at the front desk for your Wi-Fi, booking link and reviews. Clients in the chair rebook before they leave.", es: "Un código QR en la recepción para tu Wi-Fi, tus citas y tus reseñas. Las clientas reservan la próxima cita antes de irse.", tl: "Isang QR code sa front desk para sa Wi-Fi, booking link at review. Nagbu-book ulit ang kliyente bago umalis." }],
     ["texts", { en: "Confirmations, day-before reminders and “time for your next visit” texts that cut no-shows and fill gaps.", es: "Confirmaciones, recordatorios un día antes y mensajes de “ya te toca” que bajan las faltas y llenan huecos.", tl: "Confirmation, reminder isang araw bago, at “oras na ulit” na text na nagpapababa ng no-show at pumupuno ng bakante." }],
     ["reviews", { en: "Show up when people search “salon near me”: profile setup, your review QR card and what to say.", es: "Aparece cuando buscan “salón cerca de mí”: tu perfil, tu tarjeta QR de reseñas y qué decir.", tl: "Lumabas kapag nag-search ng “salon near me”: profile setup, review QR card at ano ang sasabihin." }],
@@ -92,6 +93,7 @@ const IND = [
 {
   key: "nails", free: "beauty", bundle: "beauty",
   picks: [
+    ["noshow", { en: "Protect your chair: pick your late and deposit numbers, copy a ready policy, and send the right text when someone misses.", es: "Cuida tu mesa: escoge tus números de retraso y depósito, copia una política lista y manda el mensaje correcto si alguien falta.", tl: "Protektahan ang upuan mo: piliin ang late at deposit na numero, kopyahin ang handang patakaran, at ipadala ang tamang text kapag may hindi sumipot." }],
     ["texts", { en: "Fill reminders at 2–3 weeks, confirmations and “we have an opening today” texts.", es: "Recordatorios de relleno a las 2–3 semanas, confirmaciones y mensajes de “hoy tengo un espacio”.", tl: "Fill reminder sa 2–3 linggo, confirmation at “may bakante ako ngayon” na text." }],
     ["welcome", { en: "A QR at each table: Wi-Fi while they dry, your booking link, Instagram and tips.", es: "Un QR en cada mesa: Wi-Fi mientras se secan las uñas, tus citas, tu Instagram y propinas.", tl: "QR sa bawat mesa: Wi-Fi habang natutuyo ang kuko, booking link, Instagram at tip." }],
     ["reviews", { en: "Get found for “nail salon near me” and turn happy clients into 5-star reviews.", es: "Aparece en “uñas cerca de mí” y convierte a tus clientas felices en reseñas de 5 estrellas.", tl: "Lumabas sa “nail salon near me” at gawing 5-star review ang masasayang kliyente." }],
@@ -126,6 +128,7 @@ const IND = [
 {
   key: "hair", free: "beauty", bundle: "beauty",
   picks: [
+    ["noshow", { en: "Long color and extension appointments need deposits. Three ready policies and the texts to ask without awkwardness.", es: "Los servicios largos de color y extensiones necesitan depósito. Tres políticas listas y los mensajes para pedirlo sin pena.", tl: "Kailangan ng deposit ang mahahabang color at extension. Tatlong handang patakaran at mga text para humingi nang hindi nahihiya." }],
     ["money", { en: "Booth renters and suite owners are self-employed: track rent, products and tips, and set aside for taxes every week.", es: "Si rentas silla o suite, trabajas por tu cuenta: lleva renta, productos y propinas, y aparta para impuestos cada semana.", tl: "Self-employed ang booth renter at suite owner: i-track ang rent, produkto at tips, at magtabi para sa tax linggo-linggo." }],
     ["texts", { en: "Rebooking texts timed to the service: root touch-ups, trims, toners and birthday offers.", es: "Mensajes para volver a agendar según el servicio: retoque de raíz, puntas, matiz y ofertas de cumpleaños.", tl: "Rebooking text ayon sa serbisyo: root touch-up, trim, toner at birthday offer." }],
     ["reviews", { en: "Build your own reviews and profile, so clients follow you, not the salon.", es: "Construye tus propias reseñas y tu perfil, para que las clientas te sigan a ti y no al salón.", tl: "Bumuo ng sarili mong review at profile, para ikaw ang sundan ng kliyente, hindi ang salon." }],
@@ -160,6 +163,7 @@ const IND = [
 {
   key: "mua", free: "beauty", bundle: "beauty",
   picks: [
+    ["noshow", { en: "The Strict policy is built for bridal and events: bigger deposits, change deadlines and what happens if plans change.", es: "La política Estricta está hecha para novias y eventos: depósitos más altos, fechas límite para cambios y qué pasa si cambian los planes.", tl: "Ginawa ang Strict policy para sa bridal at event: mas malaking deposit, deadline sa pagbabago at ano ang mangyayari kapag nagbago ang plano." }],
     ["paper", { en: "Bridal quotes, a service agreement with deposit and trial terms, and invoices that look professional.", es: "Cotizaciones de novia, un contrato con depósito y prueba, y facturas que se ven profesionales.", tl: "Bridal quote, service agreement na may deposit at trial, at invoice na mukhang propesyonal." }],
     ["texts", { en: "Inquiry replies, booking confirmations, the week-before check-in and a thank-you that asks for a review.", es: "Respuestas a consultas, confirmaciones, el mensaje de la semana antes y un gracias que pide reseña.", tl: "Sagot sa inquiry, booking confirmation, check-in isang linggo bago, at thank-you na humihingi ng review." }],
     ["reviews", { en: "Brides choose by reviews. Get them from every client and reply like a pro.", es: "Las novias escogen por reseñas. Consíguelas de cada clienta y contéstalas como profesional.", tl: "Pumipili ang bride ayon sa review. Kumuha mula sa bawat kliyente at sumagot nang propesyonal." }],
