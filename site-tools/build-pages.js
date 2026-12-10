@@ -11,7 +11,7 @@ const MY = require("./my-links.js");
 // Creator directory outbound links go through /go/join-<slug> so your own referral links can be swapped in (my-links.js).
 const JOIN = new Map();
 const joinUrl = (name, url) => { const k = "join-" + name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  if (!JOIN.has(k)) JOIN.set(k, url); return "/go/" + k; };
+  if (!JOIN.has(k)) JOIN.set(k, url); return MY[k] || "/go/" + k; }; // your link goes straight in the button: CJ/Rakuten/Amazon dislike redirects that hide tracking links
 const IN = require("./industries.js");
 const ROOT = path.join(__dirname, "..", "landing-page");
 const SITE = "https://xn--chismosacaf-lbb.com";
