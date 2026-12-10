@@ -125,6 +125,7 @@ ${d.feature ? `<section class="band psst"><div class="wrap psstwrap">
 const CSS = `.ind-picks{display:grid;gap:14px}
 .pick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px 20px;text-decoration:none}
 .pick b{font-size:19px}.pick .price{font-size:22px;margin:0;grid-row:span 2}.pick span{color:var(--soft);font-size:16px}
+.freegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}.freegrid .freebox{margin:0}.freegrid .freebox h2{font-size:1.35rem}
 .freebox{background:var(--panel);border:2px solid var(--teal);border-radius:10px;padding:22px}
 .freebox h2{color:var(--claret)}.freebox .btn{margin-top:8px}.freebox .btn.ghost{border:2px solid var(--claret)}
 .tiplist{counter-reset:t;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
@@ -462,7 +463,7 @@ const navFoot = (l, switcher) => [`<nav aria-label="Main"><div class="wrap">
 const altsFor = (m) => LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${iurl(m[x])}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${iurl(m.en)}">`;
 const switchFor = (m, l) => LANGS.map(x => x === l ? `<span aria-current="page">${x.toUpperCase()}</span>` : `<a href="/${m[x].slug}/" hreflang="${x}" lang="${x}">${x.toUpperCase()}</a>`).join("");
 const freeBox = (key, l) => { const f = IN.FREE[key], t = f[l];
-  return `<aside class="freebox"><h2>${esc(t.h)}</h2><p>${esc(t.p)}</p><a class="btn" href="${f.pdf}" download>${esc(t.pdf)}</a> <a class="btn ghost" href="${f.pptx}" download>${esc(t.pptx)}</a></aside>`; };
+  return `<aside class="freebox"><h2>${esc(t.h)}</h2><p>${esc(t.p)}</p><a class="btn" href="${f.pdf}" download>${esc(t.pdf)}</a> ${f.pptx ? `<a class="btn ghost" href="${f.pptx}" download>${esc(t.pptx)}</a>` : ""}</aside>`; };
 
 function industryPage(ind, l) {
   const d = ind[l], u = IN.UI[l], h = IN.HUB[l];
@@ -527,7 +528,10 @@ ${nav}
   <div class="indcards">${cards}</div>
   <p class="small">${esc(h.soon)}</p>
 </div></section>
-<section class="band"><div class="wrap">${freeBox("beauty", l)}</div></section>
+<section class="band"><div class="wrap">
+  <h2>${esc({ en: "Free downloads", es: "Descargas gratis", tl: "Libreng download" }[l])}</h2>
+  <div class="freegrid">${Object.keys(IN.FREE).map(k => freeBox(k, l)).join("\n")}</div>
+</div></section>
 </main>
 ${foot}`;
 }
