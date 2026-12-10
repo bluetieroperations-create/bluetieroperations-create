@@ -2,30 +2,35 @@
 // Each industry: product picks with a reason, a free download, quick tips and an FAQ, in 3 languages.
 const FREE = {
   beauty: {
+    img: "/img/free/policy.webp",
     pdf: "/free/Free-Appointment-Policy-Signs.pdf", pptx: "/free/Free-Appointment-Policy-Signs.pptx",
     en: { h: "Free: Appointment Policy Signs", p: "No-show, late and deposit policy signs for your station or front desk, plus 3 copy-paste texts that make the policy clear before anyone books. Print and fill in with a marker, or edit in Canva or Google Slides. English, Spanish and Tagalog.", pdf: "Download the PDF (print)", pptx: "Editable file (Canva / Google Slides)" },
     es: { h: "Gratis: letreros de política de citas", p: "Letreros de política para faltas, retrasos y depósitos para tu estación o recepción, más 3 mensajes listos que dejan clara la política antes de que reserven. Imprime y llena con plumón, o edita en Canva o Google Slides. En español, inglés y tagalo.", pdf: "Descargar el PDF (imprimir)", pptx: "Archivo editable (Canva / Google Slides)" },
     tl: { h: "Libre: Appointment Policy Signs", p: "Mga sign para sa no-show, late at deposit policy sa station o front desk mo, at 3 handang text para malinaw ang patakaran bago pa mag-book. I-print at punan gamit ang marker, o i-edit sa Canva o Google Slides. Sa Tagalog, English at Spanish.", pdf: "I-download ang PDF (pang-print)", pptx: "Editable na file (Canva / Google Slides)" },
   },
   cleaning: {
+    img: "/img/free/cleaning.webp",
     pdf: "/free/Free-Cleaning-Checklist.pdf",
     en: { h: "Free: Room-by-Room Cleaning Checklist", p: "A printable checklist for kitchens, bathrooms, bedrooms and living areas, with add-ons and a notes line. Show clients what's included, and keep every clean consistent. English, Spanish and Tagalog.", pdf: "Download the checklist (PDF)" },
     es: { h: "Gratis: lista de limpieza por cuarto", p: "Una lista para imprimir de cocina, baños, recámaras y sala, con extras y espacio para notas. Muéstrale al cliente lo que incluye y haz cada limpieza igual de bien. En español, inglés y tagalo.", pdf: "Descargar la lista (PDF)" },
     tl: { h: "Libre: Cleaning Checklist Bawat Kuwarto", p: "Printable na checklist para sa kusina, banyo, kuwarto at sala, may add-ons at linya para sa tala. Ipakita sa kliyente ang kasama, at gawing pare-pareho ang bawat linis. Sa Tagalog, English at Spanish.", pdf: "I-download ang checklist (PDF)" },
   },
   home: {
+    img: "/img/free/estimate.webp",
     pdf: "/free/Free-Job-Estimate-Form.pdf",
     en: { h: "Free: Job Estimate Form", p: "A printable estimate with line items, materials and labor, deposit, start date, how long it will take, and a customer approval line. Look professional on the first visit. English, Spanish and Tagalog.", pdf: "Download the estimate form (PDF)" },
     es: { h: "Gratis: formato de presupuesto", p: "Un presupuesto para imprimir con conceptos, materiales y mano de obra, anticipo, fecha de inicio, tiempo para terminar y firma de aprobación del cliente. Luce profesional desde la primera visita. En español, inglés y tagalo.", pdf: "Descargar el presupuesto (PDF)" },
     tl: { h: "Libre: Job Estimate Form", p: "Printable na estimate na may line items, materyales at labor, deposit, petsa ng simula, tagal ng trabaho, at linya para sa pag-apruba ng customer. Magmukhang propesyonal sa unang bisita. Sa Tagalog, English at Spanish.", pdf: "I-download ang estimate form (PDF)" },
   },
   food: {
+    img: "/img/free/allergen.webp",
     pdf: "/free/Free-Allergen-Sign-and-Order-Form.pdf",
     en: { h: "Free: Allergen Sign + Custom Order Form", p: "A three-language allergen sign with the 9 major food allergens to check off, plus a custom order form for cakes, trays and catering with deposit, pickup and allergy lines. English, Spanish and Tagalog.", pdf: "Download the sign and form (PDF)" },
     es: { h: "Gratis: letrero de alérgenos + formulario de pedido", p: "Un letrero de alérgenos en tres idiomas con los 9 alérgenos principales para marcar, más un formulario de pedidos para pasteles, charolas y banquetes con anticipo, fecha de entrega y alergias. En español, inglés y tagalo.", pdf: "Descargar letrero y formulario (PDF)" },
     tl: { h: "Libre: Allergen Sign + Custom Order Form", p: "Allergen sign sa tatlong wika na may 9 na pangunahing allergen na mache-check, at custom order form para sa cake, tray at catering na may deposit, pickup at allergy. Sa Tagalog, English at Spanish.", pdf: "I-download ang sign at form (PDF)" },
   },
   childcare: {
+    img: "/img/free/daily.webp",
     pdf: "/free/Free-Daily-Report-Sheet.pdf",
     en: { h: "Free: Daily Report Sheet for Parents", p: "A printable “My Day” sheet: drop-off and pick-up, meals, naps, diapers or potty, mood, activities, supplies to bring and notes. Parents love it. English, Spanish and Tagalog.", pdf: "Download the daily sheet (PDF)" },
     es: { h: "Gratis: reporte diario para papás", p: "Una hoja “Mi día” para imprimir: llegada y salida, comidas, siestas, pañales o baño, ánimo, actividades, qué traer y notas. A los papás les encanta. En español, inglés y tagalo.", pdf: "Descargar el reporte diario (PDF)" },

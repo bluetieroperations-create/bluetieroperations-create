@@ -130,8 +130,10 @@ const CSS = `.ind-picks{display:grid;gap:14px}
 .bundlebox img{width:100%;height:auto;border-radius:6px;display:block}.bundlebox h3{margin:6px 0 8px;color:var(--bg);font-size:1.4rem}.bundlebox p{margin:0 0 12px}
 .bundlebox .tag{display:inline-block;background:var(--claret);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}.bundlebox s{opacity:.7}
 @media(max-width:600px){.bundlebox{grid-template-columns:1fr}.bundlebox img{max-width:320px}}
-.freebox{background:var(--panel);border:2px solid var(--teal);border-radius:10px;padding:22px}
-.freebox h2{color:var(--claret)}.freebox .btn{margin-top:8px}.freebox .btn.ghost{border:2px solid var(--claret)}
+.freebox{background:#990f3d;color:#fff;border-radius:14px;padding:22px;box-shadow:0 12px 30px rgba(153,15,61,.3)}.freebox p{color:#fff}
+.freebox .ftag{display:inline-block;background:#fff;color:#990f3d;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:3px 12px;font-size:13px;margin:0 0 10px}
+.freebox .fimg{display:block;width:100%;height:190px;object-fit:cover;object-position:top;border-radius:8px;background:#fff;margin:4px 0 12px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.freebox h2{color:#fff;margin-top:0}.freebox .btn{margin-top:8px;background:#fff;color:#990f3d}.freebox a.btn.ghost{background:transparent;color:#fff;border:2px solid #fff;box-shadow:inset 0 0 0 2px #fff}
 .tiplist{counter-reset:t;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:16px}
 .tiplist li{counter-increment:t;border-top:4px solid var(--teal);padding-top:12px}.tiplist li::before{content:counter(t);display:block;font-weight:800;font-size:28px;color:var(--claret)}
 .indnav{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}.indnav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:999px;text-decoration:none;font-weight:600}
@@ -467,7 +469,8 @@ const navFoot = (l, switcher) => [`<nav aria-label="Main"><div class="wrap">
 const altsFor = (m) => LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${iurl(m[x])}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${iurl(m.en)}">`;
 const switchFor = (m, l) => LANGS.map(x => x === l ? `<span aria-current="page">${x.toUpperCase()}</span>` : `<a href="/${m[x].slug}/" hreflang="${x}" lang="${x}">${x.toUpperCase()}</a>`).join("");
 const freeBox = (key, l) => { const f = IN.FREE[key], t = f[l];
-  return `<aside class="freebox"><h2>${esc(t.h)}</h2><p>${esc(t.p)}</p><a class="btn" href="${f.pdf}" download>${esc(t.pdf)}</a> ${f.pptx ? `<a class="btn ghost" href="${f.pptx}" download>${esc(t.pptx)}</a>` : ""}</aside>`; };
+  const tag = { en: "100% FREE", es: "100% GRATIS", tl: "100% LIBRE" }[l];
+  return `<aside class="freebox"><span class="ftag">${tag}</span><h2>${esc(t.h)}</h2>${f.img ? `<a href="${f.pdf}" download tabindex="-1" aria-hidden="true"><img class="fimg" src="${f.img}" alt="" width="420" height="420"></a>` : ""}<p>${esc(t.p)}</p><a class="btn" href="${f.pdf}" download>${esc(t.pdf)}</a> ${f.pptx ? `<a class="btn ghost" href="${f.pptx}" download>${esc(t.pptx)}</a>` : ""}</aside>`; };
 
 const bundleBox = (key, l) => { const b = IN.BUNDLE[key], t = b[l];
   return `<aside class="bundlebox"><img src="${b.img}" alt="" width="1280" height="720" loading="lazy"><div><span class="tag">${esc(t.tag)}</span><h3>${esc(t.h)}</h3><p>${esc(t.p)} <s>${b.was}</s> <b>${b.price}</b></p><a class="btn" href="${b.url}" rel="noopener">${esc(t.cta)} →</a></div></aside>`; };
