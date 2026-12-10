@@ -8,7 +8,7 @@ const NICHES = ["beauty", "fitness", "gaming"]
 
 const UI = {
 en: { pay: "Reported pay", via: "Apply through", cookie: "Cookie", days: n => n === 1 ? "1 day" : `${n} days`, varies: "varies", apply: "Apply",
-  note: "Rates are what brand pages and affiliate directories reported in December 2026. They change often and sources disagree, so check the current terms in the network dashboard before you count on a number. \"Cookie\" is how long after the click a purchase still counts as yours. We are not paid by these programs for listing them.",
+  note: "Rates are what brand pages and affiliate directories reported in December 2026. They change often and sources disagree, so check the current terms in the network dashboard before you count on a number. \"Cookie\" is how long after the click a purchase still counts as yours. Some Apply links are our own referral or affiliate links, which may earn us a fee. That never costs you anything or changes your terms.",
   netH: "The networks, in one place",
   netP: "Most brands don't take creators directly. You join a network once, then apply to each brand inside it.",
   badges: { aff: "💸 Affiliate", gift: "🎁 PR gifting", amb: "⭐ Ambassador", pro: "🎓 Pro discount", press: "📰 Press only" },
@@ -18,7 +18,7 @@ en: { pay: "Reported pay", via: "Apply through", cookie: "Cookie", days: n => n 
   others: "Affiliate programs for other creators", see: "See the list",
 },
 es: { pay: "Pago reportado", via: "Se aplica en", cookie: "Cookie", days: n => n === 1 ? "1 día" : `${n} días`, varies: "varía", apply: "Aplicar",
-  note: "Las tasas son las que reportaron las páginas de las marcas y los directorios de afiliados en diciembre de 2026. Cambian seguido y las fuentes no siempre coinciden, así que revisa las condiciones actuales en el panel de la red antes de contar con un número. La \"cookie\" es cuánto tiempo después del clic una compra todavía cuenta como tuya. Estos programas no nos pagan por aparecer aquí.",
+  note: "Las tasas son las que reportaron las páginas de las marcas y los directorios de afiliados en diciembre de 2026. Cambian seguido y las fuentes no siempre coinciden, así que revisa las condiciones actuales en el panel de la red antes de contar con un número. La \"cookie\" es cuánto tiempo después del clic una compra todavía cuenta como tuya. Algunos links de Aplicar son nuestros links de referido o de afiliado y nos pueden dar una comisión. Eso nunca te cuesta nada ni cambia tus condiciones.",
   netH: "Las redes, en un solo lugar",
   netP: "La mayoría de las marcas no aceptan creadores directamente. Te unes una vez a la red y luego aplicas a cada marca dentro de ella.",
   badges: { aff: "💸 Afiliados", gift: "🎁 Regalos de PR", amb: "⭐ Embajadores", pro: "🎓 Descuento pro", press: "📰 Solo prensa" },
@@ -28,7 +28,7 @@ es: { pay: "Pago reportado", via: "Se aplica en", cookie: "Cookie", days: n => n
   others: "Programas de afiliados para otros creadores", see: "Ver la lista",
 },
 tl: { pay: "Reported na bayad", via: "Mag-apply sa", cookie: "Cookie", days: n => `${n} araw`, varies: "iba-iba", apply: "Mag-apply",
-  note: "Ang mga rate ay galing sa page ng mga brand at sa mga affiliate directory noong Disyembre 2026. Madalas magbago at hindi laging pareho ang sinasabi ng mga source, kaya tingnan ang kasalukuyang terms sa dashboard ng network bago umasa sa isang numero. Ang \"cookie\" ay kung gaano katagal pagkatapos ng click na sa iyo pa rin bibilang ang bili. Hindi kami binabayaran ng mga program na ito para mailista sila.",
+  note: "Ang mga rate ay galing sa page ng mga brand at sa mga affiliate directory noong Disyembre 2026. Madalas magbago at hindi laging pareho ang sinasabi ng mga source, kaya tingnan ang kasalukuyang terms sa dashboard ng network bago umasa sa isang numero. Ang \"cookie\" ay kung gaano katagal pagkatapos ng click na sa iyo pa rin bibilang ang bili. Ang ilang Apply link ay sarili naming referral o affiliate link, na puwedeng magbigay sa amin ng fee. Hindi ka kailanman magbabayad nang dagdag at hindi nito binabago ang terms mo.",
   netH: "Ang mga network, nasa isang lugar",
   netP: "Karamihan ng brand ay hindi direktang tumatanggap ng creator. Sasali ka minsan sa network, tapos mag-a-apply ka sa bawat brand sa loob nito.",
   badges: { aff: "💸 Affiliate", gift: "🎁 PR gifting", amb: "⭐ Ambassador", pro: "🎓 Pro discount", press: "📰 Press lang" },
