@@ -473,12 +473,12 @@ const altsFor = (m) => LANGS.map(x => `<link rel="alternate" hreflang="${x}" hre
 const switchFor = (m, l) => LANGS.map(x => x === l ? `<span aria-current="page">${x.toUpperCase()}</span>` : `<a href="/${m[x].slug}/" hreflang="${x}" lang="${x}">${x.toUpperCase()}</a>`).join("");
 const freeBox = (key, l) => { const f = IN.FREE[key], t = f[l];
   const tag = { en: "100% FREE", es: "100% GRATIS", tl: "100% LIBRE" }[l];
-  return `<aside class="freebox"><span class="ftag">${tag}</span><h2>${esc(t.h)}</h2>${f.img ? `<a href="${f.pdf}" download tabindex="-1" aria-hidden="true"><img class="fimg" src="${f.img}" alt="" width="420" height="420"></a>` : ""}<p>${esc(t.p)}</p><a class="btn" href="${f.pdf}" download>${esc(t.pdf)}</a> ${f.pptx ? `<a class="btn ghost" href="${f.pptx}" download>${esc(t.pptx)}</a>` : ""}</aside>`; };
+  return `<aside class="freebox"><span class="ftag">${tag}</span><h2>${esc(t.h)}</h2>${f.img ? `<a href="${f.pdf}" download tabindex="-1" aria-hidden="true"><img class="fimg" src="${f.img}" alt="${esc(t.h)}" width="420" height="420"></a>` : ""}<p>${esc(t.p)}</p><a class="btn" href="${f.pdf}" download>${esc(t.pdf)}</a> ${f.pptx ? `<a class="btn ghost" href="${f.pptx}" download>${esc(t.pptx)}</a>` : ""}</aside>`; };
 
 const proBox = l => { const P = IN.PRO, t = P[l], li = a => a.map(([n, u]) => `<li><a href="${u}" rel="sponsored noopener">${esc(n)} →</a></li>`).join("");
   return `<aside class="probox"><h3>${esc(t.h)}</h3><div class="procols"><div><b>${esc(t.stores)}</b><ul>${li(P.stores)}</ul></div><div><b>${esc(t.programs)}</b><ul>${li(P.programs)}</ul></div></div><p class="small">${esc(t.note)}</p></aside>`; };
 const bundleBox = (key, l) => { const b = IN.BUNDLE[key], t = b[l];
-  return `<aside class="bundlebox"><img src="${b.img}" alt="" width="1280" height="720" loading="lazy"><div><span class="tag">${esc(t.tag)}</span><h3>${esc(t.h)}</h3><p>${esc(t.p)} <s>${b.was}</s> <b>${b.price}</b></p><a class="btn" href="${b.url}" rel="noopener">${esc(t.cta)} →</a></div></aside>`; };
+  return `<aside class="bundlebox"><img src="${b.img}" alt="${esc(t.h)}" width="1280" height="720" loading="lazy"><div><span class="tag">${esc(t.tag)}</span><h3>${esc(t.h)}</h3><p>${esc(t.p)} <s>${b.was}</s> <b>${b.price}</b></p><a class="btn" href="${b.url}" rel="noopener">${esc(t.cta)} →</a></div></aside>`; };
 
 function industryPage(ind, l) {
   const d = ind[l], u = IN.UI[l], h = IN.HUB[l];
@@ -596,3 +596,4 @@ llms = llms.replace(/\nAbout us: .*/, "").replace(/(\nInstagram: .*)/, `$1\nAbou
   [IN.HUB, ...IN.IND].map(x => `- ${x.en.nav}: ${LANGS.map(l => `[${NAMES[l]}](${iurl(x[l])})`).join(", ")}`).join("\n") + "\n";
   llms = llms.replace(/\n## Shop by industry[^]*?(?=\n## |$)/, "").replace("\n## What the guides teach", isec + "\n## What the guides teach"); }
 fs.writeFileSync(LP, llms);
+require("./seo-pass.js");
