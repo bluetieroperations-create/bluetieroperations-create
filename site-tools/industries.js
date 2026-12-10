@@ -36,6 +36,13 @@ const FREE = {
     es: { h: "Gratis: reporte diario para papás", p: "Una hoja “Mi día” para imprimir: llegada y salida, comidas, siestas, pañales o baño, ánimo, actividades, qué traer y notas. A los papás les encanta. En español, inglés y tagalo.", pdf: "Descargar el reporte diario (PDF)" },
     tl: { h: "Libre: Daily Report Sheet para sa Magulang", p: "Printable na “Ang Araw Ko” sheet: hatid at sundo, pagkain, tulog, diaper o CR, pakiramdam, aktibidad, dadalhin at tala. Gustong-gusto ito ng magulang. Sa Tagalog, English at Spanish.", pdf: "I-download ang daily sheet (PDF)" },
   },
+  mua: {
+    pdf: "/free/Free-Client-Photo-Release.pdf",
+    img: "/img/free/release.webp",
+    en: { h: "Free: Client Photo & Video Release", p: "Post your work with permission. Every client picks: post and tag, anonymous close-ups, or private. Covers waiting until after the wedding, take-down requests, paid ads and minors. English, Spanish and Tagalog.", pdf: "Download the release (PDF)" },
+    es: { h: "Gratis: permiso para fotos y videos", p: "Publica tu trabajo con permiso. Cada clienta escoge: publicar y etiquetar, acercamientos sin mostrar quién es, o privado. Incluye esperar hasta después de la boda, quitar publicaciones, anuncios pagados y menores. En español, inglés y tagalo.", pdf: "Descargar el permiso (PDF)" },
+    tl: { h: "Libre: Photo at Video Release ng Client", p: "I-post ang gawa mo nang may permiso. Pipili ang bawat client: i-post at i-tag, close-up na hindi kilala, o private. Kasama ang paghihintay hanggang matapos ang kasal, pagpapabura ng post, paid ad at minor. Sa Tagalog, English at Spanish.", pdf: "I-download ang release (PDF)" },
+  },
 };
 
 const HUB = {
@@ -166,8 +173,9 @@ const IND = [
           ["Dapat ba akong humingi ng deposit para sa color?", "Maraming stylist ang humihingi ng deposit para sa color, extensions at bagong kliyente, dahil ito ang pinakamatagal na appointment. Ilagay ang patakaran sa booking page at confirmation text."]] },
 },
 {
-  key: "mua", free: "beauty", bundle: "beauty",
+  key: "mua", free: "mua", bundle: "beauty", pro: true,
   picks: [
+    ["mua", { en: "Built for you: photo release, client and brand rate cards, Instagram and TikTok that book, media kit, pro discounts and taxes.", es: "Hecho para ti: permiso de fotos, precios para clientas y marcas, Instagram y TikTok que consiguen reservas, media kit, descuentos pro e impuestos.", tl: "Ginawa para sa iyo: photo release, rate card para sa client at brand, Instagram at TikTok na nagdadala ng booking, media kit, pro discount at tax." }],
     ["noshow", { en: "The Strict policy is built for bridal and events: bigger deposits, change deadlines and what happens if plans change.", es: "La política Estricta está hecha para novias y eventos: depósitos más altos, fechas límite para cambios y qué pasa si cambian los planes.", tl: "Ginawa ang Strict policy para sa bridal at event: mas malaking deposit, deadline sa pagbabago at ano ang mangyayari kapag nagbago ang plano." }],
     ["paper", { en: "Bridal quotes, a service agreement with deposit and trial terms, and invoices that look professional.", es: "Cotizaciones de novia, un contrato con depósito y prueba, y facturas que se ven profesionales.", tl: "Bridal quote, service agreement na may deposit at trial, at invoice na mukhang propesyonal." }],
     ["texts", { en: "Inquiry replies, booking confirmations, the week-before check-in and a thank-you that asks for a review.", es: "Respuestas a consultas, confirmaciones, el mensaje de la semana antes y un gracias que pide reseña.", tl: "Sagot sa inquiry, booking confirmation, check-in isang linggo bago, at thank-you na humihingi ng review." }],
@@ -178,7 +186,7 @@ const IND = [
   en: { slug: "for/makeup-artists", nav: "Makeup artists", title: "Freelance Makeup Artist Business Tools: Bridal Contracts, Deposits, Reviews",
     desc: "Tools for freelance makeup artists in English, Spanish and Tagalog: a free deposit and late policy sign, bridal quotes and agreements, client texts, reviews and a mileage and tax tracker.",
     h1: "For freelance makeup artists",
-    lead: "Bridal parties, events and photo shoots run on clear quotes, deposits and timelines. Ready-made paperwork, texts and guides in English, Spanish and Tagalog, starting with a free policy sign.",
+    lead: "Bridal parties, events, photo shoots and the content you post from them. Ready-made paperwork, rate cards, scripts and guides in English, Spanish and Tagalog, starting with a free client photo release.",
     tips: ["Put every booking in writing: date, start time, number of faces, travel fee, deposit and what happens if the date changes.", "Offer a trial for brides and charge for it. It sets expectations and becomes the first payment.", "Log every mile you drive to clients. Business miles are a deduction at the IRS rate (72.5 cents a mile in 2026)."],
     faq: [["How much deposit should a makeup artist take for a wedding?", "Many artists take 25–50% of the total to hold the date, applied to the final bill, with the rest due before or on the wedding day. Put your terms in a written agreement."],
           ["Do I need a contract for bridal makeup?", "Yes, a simple written agreement protects both of you: date, services, prices, travel, deposit, cancellation and what happens if the timeline runs late. It isn't legal advice; check your state's rules."],
@@ -186,7 +194,7 @@ const IND = [
   es: { slug: "es/para/maquillistas", nav: "Maquillistas", title: "Herramientas para maquillistas independientes: contratos de novia, depósitos y reseñas",
     desc: "Herramientas para maquillistas independientes en español, inglés y tagalo: letrero gratis de depósito y retrasos, cotizaciones y contratos de novia, mensajes, reseñas y control de millas e impuestos.",
     h1: "Para maquillistas independientes",
-    lead: "Novias, eventos y sesiones de fotos necesitan cotizaciones claras, depósitos y horarios. Documentos, mensajes y guías en español, inglés y tagalo, empezando con un letrero de política gratis.",
+    lead: "Novias, eventos, sesiones de fotos y el contenido que publicas de ellos. Documentos, precios, mensajes y guías en español, inglés y tagalo, empezando con un permiso de fotos gratis.",
     tips: ["Pon cada reservación por escrito: fecha, hora de inicio, número de personas, costo de traslado, depósito y qué pasa si cambia la fecha.", "Ofrece prueba de maquillaje a las novias y cóbrala. Aclara expectativas y es el primer pago.", "Anota cada milla que manejas para ver clientas. Las millas de negocio se deducen con la tarifa del IRS (72.5 centavos por milla en 2026)."],
     faq: [["¿Cuánto depósito debe pedir una maquillista para una boda?", "Muchas maquillistas piden 25–50% del total para apartar la fecha, que se descuenta al final, y el resto antes o el día de la boda. Pon tus condiciones en un contrato por escrito."],
           ["¿Necesito contrato para maquillaje de novia?", "Sí, un contrato sencillo por escrito protege a las dos: fecha, servicios, precios, traslado, depósito, cancelación y qué pasa si se atrasa el horario. No es asesoría legal; revisa las reglas de tu estado."],
@@ -194,7 +202,7 @@ const IND = [
   tl: { slug: "tl/para-sa/makeup-artist", nav: "Makeup artist", title: "Mga Tool para sa Freelance Makeup Artist: Bridal Contract, Deposit, Review",
     desc: "Mga tool para sa freelance makeup artist sa Tagalog, English at Spanish: libreng deposit at late policy sign, bridal quote at agreement, client text, review at mileage at tax tracker.",
     h1: "Para sa freelance makeup artist",
-    lead: "Ang bridal party, event at photo shoot ay umaasa sa malinaw na quote, deposit at timeline. Mga handang dokumento, text at guide sa Tagalog, English at Spanish, simula sa libreng policy sign.",
+    lead: "Bridal party, event, photo shoot at ang content na pino-post mo mula rito. Mga handang dokumento, rate card, script at guide sa Tagalog, English at Spanish, simula sa libreng photo release.",
     tips: ["Isulat ang bawat booking: petsa, oras ng simula, ilang mukha, travel fee, deposit at ano ang mangyayari kapag nagbago ang petsa.", "Mag-alok ng trial sa bride at singilin ito. Nililinaw nito ang inaasahan at ito ang unang bayad.", "I-log ang bawat milyang dinadrive mo papunta sa kliyente. Deductible ang business miles sa IRS rate (72.5 cents bawat milya sa 2026)."],
     faq: [["Magkano ang deposit para sa wedding makeup?", "Maraming artist ang humihingi ng 25–50% ng kabuuan para ireserba ang petsa, ibabawas sa huling bayad, at ang natitira bago o sa mismong araw ng kasal. Ilagay ang terms sa nakasulat na agreement."],
           ["Kailangan ko ba ng contract para sa bridal makeup?", "Oo, pinoprotektahan kayong dalawa ng simpleng nakasulat na agreement: petsa, serbisyo, presyo, travel, deposit, cancellation at ano ang mangyayari kapag na-late ang timeline. Hindi ito legal advice; tingnan ang rules ng state mo."],
@@ -337,6 +345,14 @@ const IND = [
 },
 ];
 
+const PRO = {
+  stores: [["Sephora", "/go/sephora"], ["Ulta Beauty", "/go/ulta"]],
+  programs: [["MAC Pro", "/go/macpro"], ["NARS PRO", "/go/narspro"], ["Make Up For Ever PRO", "/go/mufepro"], ["Bobbi Brown Pro", "/go/bobbibrownpro"], ["Laura Mercier Pro", "/go/lauramercierpro"]],
+  en: { h: "Pro picks: where to shop and save", stores: "Shop your kit", programs: "Pro discount programs to apply for", note: "Pro programs ask for proof that you work as an artist (license, certificate, portfolio or invoices). Terms change; check each brand's page. Some store links may earn us a commission at no cost to you." },
+  es: { h: "Para profesionales: dónde comprar y ahorrar", stores: "Compra tu kit", programs: "Programas de descuento pro para solicitar", note: "Los programas pro piden prueba de que trabajas como maquillista (licencia, certificado, portafolio o facturas). Las condiciones cambian; revisa la página de cada marca. Algunos links de tiendas pueden darnos una comisión sin costo para ti." },
+  tl: { h: "Pro picks: saan mamili at makatipid", stores: "Mamili para sa kit mo", programs: "Mga pro discount program na puwedeng applyan", note: "Humihingi ang pro program ng patunay na nagtatrabaho ka bilang artist (lisensya, certificate, portfolio o invoice). Nagbabago ang terms; tingnan ang page ng bawat brand. Puwedeng kumita kami ng commission sa ilang store link nang walang dagdag na bayad sa iyo." },
+};
+
 const BUNDLE = {
   beauty: {
     url: "https://bluetier.gumroad.com/l/beauty-pro-bundle", price: "$35", was: "$48",
@@ -347,4 +363,4 @@ const BUNDLE = {
   },
 };
 
-module.exports = { IND, HUB, FREE, UI, BUNDLE };
+module.exports = { IND, HUB, FREE, UI, BUNDLE, PRO };

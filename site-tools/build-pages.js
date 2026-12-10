@@ -130,6 +130,7 @@ const CSS = `.ind-picks{display:grid;gap:14px}
 .bundlebox img{width:100%;height:auto;border-radius:6px;display:block}.bundlebox h3{margin:6px 0 8px;color:var(--bg);font-size:1.4rem}.bundlebox p{margin:0 0 12px}
 .bundlebox .tag{display:inline-block;background:var(--claret);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}.bundlebox s{opacity:.7}
 @media(max-width:600px){.bundlebox{grid-template-columns:1fr}.bundlebox img{max-width:320px}}
+.probox{margin-top:22px;border:2px solid #E0218A;border-radius:12px;padding:20px 22px;background:#FFF2F8}.probox h3{margin:0 0 10px;color:#C2187A}.procols{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}.probox ul{list-style:none;padding:0;margin:6px 0 10px}.probox li{padding:4px 0}.probox a{color:#C2187A;font-weight:700}@media(max-width:600px){.procols{grid-template-columns:1fr}}
 .freebox{background:#990f3d;color:#fff;border-radius:14px;padding:22px;box-shadow:0 12px 30px rgba(153,15,61,.3)}.freebox p{color:#fff}
 .freebox .ftag{display:inline-block;background:#fff;color:#990f3d;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:3px 12px;font-size:13px;margin:0 0 10px}
 .freebox .fimg{display:block;width:100%;height:190px;object-fit:cover;object-position:top;border-radius:8px;background:#fff;margin:4px 0 12px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
@@ -472,6 +473,8 @@ const freeBox = (key, l) => { const f = IN.FREE[key], t = f[l];
   const tag = { en: "100% FREE", es: "100% GRATIS", tl: "100% LIBRE" }[l];
   return `<aside class="freebox"><span class="ftag">${tag}</span><h2>${esc(t.h)}</h2>${f.img ? `<a href="${f.pdf}" download tabindex="-1" aria-hidden="true"><img class="fimg" src="${f.img}" alt="" width="420" height="420"></a>` : ""}<p>${esc(t.p)}</p><a class="btn" href="${f.pdf}" download>${esc(t.pdf)}</a> ${f.pptx ? `<a class="btn ghost" href="${f.pptx}" download>${esc(t.pptx)}</a>` : ""}</aside>`; };
 
+const proBox = l => { const P = IN.PRO, t = P[l], li = a => a.map(([n, u]) => `<li><a href="${u}" rel="sponsored noopener">${esc(n)} →</a></li>`).join("");
+  return `<aside class="probox"><h3>${esc(t.h)}</h3><div class="procols"><div><b>${esc(t.stores)}</b><ul>${li(P.stores)}</ul></div><div><b>${esc(t.programs)}</b><ul>${li(P.programs)}</ul></div></div><p class="small">${esc(t.note)}</p></aside>`; };
 const bundleBox = (key, l) => { const b = IN.BUNDLE[key], t = b[l];
   return `<aside class="bundlebox"><img src="${b.img}" alt="" width="1280" height="720" loading="lazy"><div><span class="tag">${esc(t.tag)}</span><h3>${esc(t.h)}</h3><p>${esc(t.p)} <s>${b.was}</s> <b>${b.price}</b></p><a class="btn" href="${b.url}" rel="noopener">${esc(t.cta)} →</a></div></aside>`; };
 
@@ -502,6 +505,7 @@ ${nav}
   <h2>${esc(u.picks)}</h2>
   <div class="ind-picks">${picks}</div>
   ${ind.bundle ? bundleBox(ind.bundle, l) : ""}
+  ${ind.pro ? proBox(l) : ""}
 </div></section>
 <section class="band"><div class="wrap">
   <h2>${esc(u.tips)}</h2>
