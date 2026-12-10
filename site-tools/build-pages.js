@@ -133,6 +133,7 @@ const CSS = `.ind-picks{display:grid;gap:14px}
 .bundlebox .tag{display:inline-block;background:var(--claret);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}.bundlebox s{opacity:.7}
 @media(max-width:600px){.bundlebox{grid-template-columns:1fr}.bundlebox img{max-width:320px}}
 .probox{margin-top:22px;border:2px solid #E0218A;border-radius:12px;padding:20px 22px;background:#FFF2F8}.probox h3{margin:0 0 10px;color:#C2187A}.procols{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}.probox ul{list-style:none;padding:0;margin:6px 0 10px}.probox li{padding:4px 0}.probox a{color:#C2187A;font-weight:700}@media(max-width:600px){.procols{grid-template-columns:1fr}}
+.thanks{margin:18px 0 0;padding:14px 18px;border-left:5px solid #C9962B;background:#F3F8F5;border-radius:0 12px 12px 0;color:#24473D;font-size:1.05rem;line-height:1.5}.thanks b{display:block;font-size:1.2rem;margin-bottom:4px}
 .freebox{background:#990f3d;color:#fff;border-radius:14px;padding:22px;box-shadow:0 12px 30px rgba(153,15,61,.3)}.freebox p{color:#fff}
 .freebox .ftag{display:inline-block;background:#fff;color:#990f3d;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:3px 12px;font-size:13px;margin:0 0 10px}
 .freebox .fimg{display:block;width:100%;height:190px;object-fit:cover;object-position:top;border-radius:8px;background:#fff;margin:4px 0 12px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
@@ -499,7 +500,7 @@ ${nav}
   <div>
     <p class="crumb"><a href="${HOME[l]}">${esc(UI[l].home)}</a> / <a href="/${h.slug}/">${esc(h.nav)}</a> / ${esc(d.nav)}</p>
     <h1>${esc(d.h1)}</h1>
-    <p class="lead">${esc(d.lead)}</p>
+    <p class="lead">${esc(d.lead)}</p>${d.thanks ? `<blockquote class="thanks"><b>${esc(d.thanks[0])}</b>${esc(d.thanks[1])}</blockquote>` : ""}
   </div>
   ${freeBox(ind.free, l)}
 </div></header>
