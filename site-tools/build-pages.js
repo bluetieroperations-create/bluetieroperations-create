@@ -6,6 +6,7 @@ const P = require("./products.js");
 const A = require("./about.js");
 const TL = require("./tool.js");
 const CR = require("./creator.js");
+const PI = require("./pitch.js");
 const IN = require("./industries.js");
 const ROOT = path.join(__dirname, "..", "landing-page");
 const SITE = "https://xn--chismosacaf-lbb.com";
@@ -133,6 +134,12 @@ const CSS = `.affcat{margin:34px 0 0}.affcat h2{margin-bottom:6px}.affgrid{displ
 .tier{margin-top:46px;padding-top:6px}.tier:first-child{margin-top:0}.tierhead{border-radius:14px;padding:18px 22px;margin:0 0 4px;background:var(--ink);color:var(--bg)}.tierhead p{margin:4px 0 0;color:var(--bg);max-width:60em}.tierhead .ftag{display:inline-block;background:#E0218A;color:#fff;font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 14px;margin:0}
 .tier-luxury .tierhead{background:#1a1817;border:2px solid #C9962B}.tier-luxury .tierhead .ftag{background:#C9962B;color:#1a1817}.tier-luxury .aff{border-top-color:#C9962B}.tier-luxury .aff a.btn{background:#1a1817}.tier-luxury .aff .rate{color:#8a6a1d}
 .tier-indie .tierhead{background:#3b1f5c}.tier-indie .tierhead .ftag{background:#B8F25C;color:#1a1817}.tier-indie .aff{border-top-color:#7A3FC0}.tier-indie .aff a.btn{background:#5B2A99}.tier-indie .aff .rate{color:#5B2A99}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0}.bdg{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:#fff;border:1px solid var(--line);white-space:nowrap}
+.bdg-aff{background:#E8F6EF;border-color:#9BD3B5}.bdg-gift{background:#FFF0F7;border-color:#F7B5D6}.bdg-amb{background:#FFF7DD;border-color:#E8C866}.bdg-pro{background:#EEF0FF;border-color:#AEB6F2}.bdg-press{background:#F1F1F1}
+.aff.reach{border-top-color:#C9962B}.aff.reach .rnote{font-size:15px;margin:10px 0 12px}.tier-reach .tierhead{background:#24473D}.tier-reach .tierhead .ftag{background:#C9962B;color:#1a1817}.aff.reach a.btn{background:#24473D}
+.legend{margin-top:14px}.legend summary{cursor:pointer;font-weight:700}.legend p{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pb-types{display:grid;gap:8px;margin-bottom:14px}.pb-types label{display:flex!important;align-items:center;gap:10px;min-height:48px;border:2px solid var(--ink);border-radius:8px;padding:0 14px;margin:0;cursor:pointer}.pb-types label:has(input:checked){background:var(--ink);color:var(--bg)}
+.pb textarea{font:inherit;font-size:16px;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:100%;resize:vertical}.pb-out{position:sticky;top:12px}@media(max-width:900px){.pb-out{position:static}}
 .affnote{background:#FFF2F8;border-left:5px solid #E0218A;border-radius:0 10px 10px 0;padding:12px 16px;font-size:15px}
 .netlist{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0}.netlist a{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:6px 16px;font-weight:700;text-decoration:none}
 .ind-picks{display:grid;gap:14px}
@@ -581,12 +588,15 @@ function creatorPage(n, l) {
   const d = n[l], t = CR.UI[l], H = CR.HUB[l];
   const m = Object.fromEntries(LANGS.map(x => [x, n[x]]));
   const [nav, foot] = navFoot(l, switchFor(m, l));
-  const list = { "@context": "https://schema.org", "@type": "ItemList", name: d.h1, itemListElement: n.CATS.flatMap(c => c.items).map(([nm, , , , u], i) => ({ "@type": "ListItem", position: i + 1, name: nm, url: u })) };
-  const card = ([nm, via, rate, ck, u]) => `<div class="aff"><b>${esc(nm)}</b><span class="rate">${rate ? esc(rate) : esc(t.varies)}</span><span class="rl">${esc(t.pay)}</span>
+  const list = { "@context": "https://schema.org", "@type": "ItemList", name: d.h1, itemListElement: n.CATS.flatMap(c => c.items).map((it, i) => ({ "@type": "ListItem", position: i + 1, name: Array.isArray(it) ? it[0] : it.n, url: (x => x.startsWith("/") ? SITE + x : x)(Array.isArray(it) ? it[4] : it.u) })) };
+  const badges = b => `<p class="badges">${b.map(k => `<span class="bdg bdg-${k}">${esc(t.badges[k])}</span>`).join("")}</p>`;
+  const card = it => Array.isArray(it) ? (([nm, via, rate, ck, u, extra]) => `<div class="aff"><b>${esc(nm)}</b>${badges(["aff", ...(extra || [])])}<span class="rate">${rate ? esc(rate) : esc(t.varies)}</span><span class="rl">${esc(t.pay)}</span>
       <dl><dt>${esc(t.via)}</dt><dd>${esc(via)}</dd><dt>${esc(t.cookie)}</dt><dd>${ck ? esc(t.days(ck)) : esc(t.varies)}</dd></dl>
-      <a class="btn" href="${u}" rel="noopener" target="_blank" aria-label="${esc(t.apply)}: ${esc(nm)}">${esc(t.apply)} →</a></div>`;
+      <a class="btn" href="${u}" rel="noopener" target="_blank" aria-label="${esc(t.apply)}: ${esc(nm)}">${esc(t.apply)} →</a></div>`)(it)
+    : `<div class="aff reach"><b>${esc(it.n)}</b>${badges(it.b)}<p class="rnote">${esc(it.note[l])}</p>
+      <a class="btn" href="${it.u}" rel="noopener" target="_blank" aria-label="${esc(t.reachBtn)}: ${esc(it.n)}">${esc(t.reachBtn)} →</a></div>`;
   const catHtml = c => `<section class="affcat${c.key === "shops" ? " affshops" : ""}" id="${c.key}">
-    <h2>${esc(d.cats[c.key])}</h2>${c.key === "shops" ? `<p>${esc(d.shopsNote)}</p>` : ""}
+    <h2>${esc(d.cats[c.key])}</h2>${c.key === "shops" ? `<p>${esc(d.shopsNote)}</p>` : ""}${c.key === "reach" && !n.tiers ? `<p>${esc(t.reachP)}</p>` : ""}
     <div class="affgrid">${c.items.map(card).join("")}</div></section>`;
   const byCat = k => n.CATS.find(c => c.key === k);
   // Optional tiers (e.g. luxury / everyday / emerging): each tier is a group of categories with its own heading.
@@ -597,7 +607,7 @@ function creatorPage(n, l) {
   const jump = n.tiers
     ? n.tiers.map(T => `<li><a href="#${T.key}">${esc(d.tiers[T.key] ? d.tiers[T.key][0] : d.cats[T.cats[0]].replace(/ \(.*\)$/, ""))}</a></li>`).join("")
     : n.order.map(k => `<li><a href="#${k}">${esc(d.cats[k].replace(/ \(.*\)$/, ""))}</a></li>`).join("");
-  const boxes = [];
+  const boxes = [`<div class="probox"><h3>${esc(t.pitchH)}</h3><p>${esc(t.pitchP)}</p><a class="btn" href="/${PI[l].slug}/">${esc(t.pitchCta)}</a></div>`];
   if (d.proH) boxes.push(`<div class="probox"><h3>${esc(d.proH)}</h3><p>${esc(d.proP)}</p><a class="btn" href="/${IN.IND.find(i => i.key === "mua")[l].slug}/">${esc(d.proCta)}</a></div>`);
   if (d.kitH && n.kit) { const k = byKey[n.kit]; boxes.push(`<div class="probox"><h3>${esc(d.kitH)}</h3><p>${esc(d.kitP)}</p><a class="btn" href="/${k[l].slug}/">${esc(d.kitCta)} · ${esc(k.price)}</a></div>`); }
   return `${head(l, d, altsFor(m), ld(faqLd(l, d.faq)) + "\n" + ld(crumbsLd(l, [{ name: H.nav, item: iurl(H) }, { name: d.nav, item: iurl(d) }])) + "\n" + ld(list))}
@@ -608,6 +618,7 @@ ${nav}
   <h1>${esc(d.h1)}</h1>
   <p class="lead">${esc(d.lead)}</p>
   <ul class="netlist">${jump}</ul>
+  <details class="legend"><summary>${esc(t.legend)}</summary><p>${Object.keys(t.badges).map(k => `<span class="bdg bdg-${k}">${esc(t.badges[k])}</span>`).join(" ")}</p></details>
 </div></header>
 <section class="band panel"><div class="wrap">
   ${cats}
@@ -656,6 +667,7 @@ ${nav}
   <p>${esc(t.netP)}</p>
   ${netList()}
   <p class="affnote">${esc(t.note)}</p>
+  <div class="probox"><h3>${esc(t.pitchH)}</h3><p>${esc(t.pitchP)}</p><a class="btn" href="/${PI[l].slug}/">${esc(t.pitchCta)}</a></div>
 </div></section>
 </main>
 ${foot}`;
@@ -668,6 +680,65 @@ for (const l of LANGS) {
   }
 }
 
+// Free brand pitch email builder (text: pitch.js, script: landing-page/js/pitch-builder.js)
+function pitchPage(l) {
+  const d = PI[l], t = d.ui, m = PI;
+  const [nav, foot] = navFoot(l, switchFor(m, l));
+  const app = { "@context": "https://schema.org", "@type": "WebApplication", name: d.h1, description: d.desc, url: iurl(d), inLanguage: l, applicationCategory: "BusinessApplication", operatingSystem: "Any (web browser)", isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }, publisher: { "@id": `${SITE}/#org` } };
+  const inp = (id, label, ph = "", type = "text") => `<label>${esc(label)}<input id="${id}" type="${type}" placeholder="${esc(ph)}" autocomplete="off"></label>`;
+  const types = Object.entries(t.types).map(([k, v], i) => `<label><input type="radio" name="ptype" value="${k}"${i ? "" : " checked"}> ${esc(v)}</label>`).join("");
+  const kit = byKey.mua;
+  return `${head(l, d, altsFor(m), ld(app) + "\n" + ld(faqLd(l, d.faq)) + "\n" + ld(crumbsLd(l, [{ name: CR.HUB[l].nav, item: iurl(CR.HUB[l]) }, { name: d.nav, item: iurl(d) }])))}
+${nav}
+<main>
+<header class="band"><div class="wrap">
+  <p class="crumb"><a href="${HOME[l]}">${esc(UI[l].home)}</a> / <a href="/${CR.HUB[l].slug}/">${esc(CR.HUB[l].nav)}</a> / ${esc(d.nav)}</p>
+  <h1>${esc(d.h1)}</h1>
+  <p class="lead">${esc(d.lead)}</p>
+</div></header>
+<section class="band panel" id="builder"><div class="wrap qm pb" data-words="${esc(t.words)}" data-copied="${esc(t.copied)}">
+  <form class="qm-form" onsubmit="return false">
+    <fieldset><legend>${esc(t.type)}</legend><div class="pb-types">${types}</div>
+      <label>${esc(t.lang)}<select id="pLang">${[["en", "English"], ["es", "Español"], ["tl", "Tagalog"]].map(([k, v]) => `<option value="${k}"${k === l ? " selected" : ""}>${v}</option>`).join("")}</select></label></fieldset>
+    <fieldset><legend>${esc(t.you)}</legend>
+      ${inp("pName", t.name)}${inp("pHandle", t.handle, "@")}
+      <label>${esc(t.platform)}<select id="pPlatform">${["Instagram", "TikTok", "YouTube", "Twitch", "Instagram & TikTok"].map(x => `<option>${x}</option>`).join("")}</select></label>
+      ${inp("pNiche", t.niche)}${inp("pFollowers", t.followers, "12K")}${inp("pEng", t.eng, t.engPh)}${inp("pAudience", t.audience, t.audiencePh)}${inp("pCity", t.city)}</fieldset>
+    <fieldset><legend>${esc(t.brand)}</legend>
+      ${inp("pBrand", t.brandName)}${inp("pProduct", t.product, t.productPh)}${inp("pWin", t.win, t.winPh)}${inp("pLink", t.link, "https://", "url")}</fieldset>
+  </form>
+  <div class="pb-out">
+    <h2 class="qm-h">${esc(t.out)}</h2>
+    <div class="qm-form"><label>${esc(t.subj)}<input id="pSubj"></label>
+    <label>${esc(t.body)}<textarea id="pBody" rows="18"></textarea></label></div>
+    <p class="small" id="pCount"></p>
+    <div class="qm-btns"><button type="button" class="btn" id="pCopy">${esc(t.copy)}</button><button type="button" class="btn ghost" id="pCopyBody">${esc(t.copyBody)}</button><button type="button" class="btn ghost" id="pMail">${esc(t.mail)}</button></div>
+    <p class="qm-msg ok" id="pMsg" role="status"></p>
+    <p class="small">🔒 ${esc(t.private)}</p>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>${esc(d.tipsH)}</h2>
+  <ol class="tiplist">${d.tips.map(x => `<li>${esc(x)}</li>`).join("")}</ol>
+</div></section>
+<section class="band panel"><div class="wrap two">
+  <div class="probox"><h3>${esc(d.dirH)}</h3><p>${esc(d.dirP)}</p><a class="btn" href="/${CR.HUB[l].slug}/">${esc(d.dirCta)}</a></div>
+  <div class="probox"><h3>${esc(d.kitH)}</h3><p>${esc(d.kitP)}</p><a class="btn" href="/${kit[l].slug}/">${esc(d.kitCta)} · ${esc(kit.price)}</a></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>${esc(IN.UI[l].faq)}</h2>
+  <div class="faq">${d.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div>
+</div></section>
+</main>
+<script src="/js/pitch-builder.js"></script>
+${foot}`;
+}
+for (const l of LANGS) {
+  const dir = path.join(ROOT, PI[l].slug);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), pitchPage(l));
+}
+
 // sitemap: home (3 languages) + every product page, each with its alternates
 const alt = (m) => LANGS.map(x => `    <xhtml:link rel="alternate" hreflang="${x}" href="${m[x]}"/>`).join("\n") + `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${m.en}"/>`;
 const entry = (loc, m) => `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${TODAY}</lastmod>\n${alt(m)}\n  </url>`;
@@ -675,12 +746,12 @@ const homeM = { en: SITE + "/", es: SITE + "/?lang=es", tl: SITE + "/?lang=tl" }
 const urls = LANGS.map(l => entry(homeM[l], homeM));
 { const m = Object.fromEntries(LANGS.map(l => [l, aurl(l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 { const m = Object.fromEntries(LANGS.map(l => [l, turl(l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
-for (const x of [CR.HUB, ...CR.NICHES]) { const m = Object.fromEntries(LANGS.map(l => [l, iurl(x[l])])); for (const l of LANGS) urls.push(entry(m[l], m)); }
+for (const x of [CR.HUB, ...CR.NICHES, PI]) { const m = Object.fromEntries(LANGS.map(l => [l, iurl(x[l])])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 for (const p of P) { const m = Object.fromEntries(LANGS.map(l => [l, url(p, l)])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 for (const x of [IN.HUB, ...IN.IND]) { const m = Object.fromEntries(LANGS.map(l => [l, iurl(x[l])])); for (const l of LANGS) urls.push(entry(m[l], m)); }
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join("\n")}\n</urlset>\n`);
 
-console.log(`built ${(IN.IND.length + 1) * LANGS.length} industry pages + ${P.length * LANGS.length} product pages + 3 about pages + 3 QR maker pages + ${(CR.NICHES.length + 1) * 3} creator affiliate pages + guide.css + sitemap.xml`);
+console.log(`built ${(IN.IND.length + 1) * LANGS.length} industry pages + ${P.length * LANGS.length} product pages + 3 about pages + 3 QR maker pages + ${(CR.NICHES.length + 1) * 3} creator affiliate pages + 3 pitch builder pages + guide.css + sitemap.xml`);
 
 // wire the home page: card links (PAGES map) and a static, crawlable list of every page
 const HP = path.join(ROOT, "index.html");

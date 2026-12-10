@@ -3,13 +3,20 @@
 const { NET } = require("../creator-net.js");
 // [name, apply through, reported pay, cookie in days (null = varies / not published), link]
 const CATS = [
+  // Ways in without (or beyond) an affiliate program: brand-published pages only, never personal emails.
+  { key: "reach", items: [
+    { n: "Razer Streamer Program", b: ["amb", "aff"], u: "https://www.razer.com/razer-streamer", note: { en: "Tiers by follower count, starting under 5K. Includes up to 5% affiliate. 18+.", es: "Niveles según seguidores, desde menos de 5K. Incluye hasta 5% de afiliado. Mayores de 18.", tl: "May tier ayon sa followers, simula sa wala pang 5K. Kasama ang hanggang 5% affiliate. 18+." } },
+    { n: "HyperX Creators", b: ["amb"], u: "https://hyperxcreators.sideqik.com/", note: { en: "Creator program for North America, 18+, brand-safe channels.", es: "Programa para creadores en Norteamérica, mayores de 18, con canales aptos para marcas.", tl: "Creator program para sa North America, 18+, brand-safe na channel." } },
+    { n: "Elgato Partnerships", b: ["gift"], u: "https://www.elgato.com/s/partnerships", note: { en: "Judged on content quality, audience and fit. The portal sometimes closes for a while.", es: "Evalúan calidad del contenido, público y afinidad. El portal a veces cierra un tiempo.", tl: "Tinitingnan ang kalidad ng content, audience at fit. Minsan pansamantalang sarado ang portal." } },
+    { n: "GamerSupps", b: ["amb"], u: "https://gamersupps.gg/pages/partnership", note: { en: "Partnership form, no follower minimum. Some start in their Infantry program first.", es: "Formulario de colaboración, sin mínimo de seguidores. Algunos empiezan primero en su programa Infantry.", tl: "Partnership form, walang follower minimum. May nagsisimula muna sa Infantry program nila." } },
+  ]},
   { key: "shops", items: [
     ["Amazon Influencer", "Amazon", "1–2.5%", 1, "https://affiliate-program.amazon.com/influencers"],
     ["TikTok Shop", "TikTok", "10–15%", null, "https://affiliate-us.tiktok.com/"],
   ]},
   { key: "gear", items: [
     ["Logitech G", "Impact", "4–5%", 30, "https://www.logitech.com/en-us/affiliates"],
-    ["Razer", "Razer", "3–10%", 30, "https://www.razer.com/affiliate"],
+    ["Razer", "Razer", "3–10%", 30, "https://www.razer.com/affiliate", ["amb"]],
     ["SteelSeries", "SteelSeries", "5–10%", 30, "https://steelseries.com/affiliate-program"],
     ["Corsair", "Corsair Creator", "1–3%", 30, "https://www.corsair.com/us/en/s/creator-program"],
     ["Turtle Beach", "CJ", "4–5%", 30, NET.CJ],
@@ -37,14 +44,14 @@ const CATS = [
   ]},
 ];
 
-module.exports = { key: "gaming", order: ["shops", "gear", "pc", "setup", "games", "drinks"], CATS,
+module.exports = { key: "gaming", order: ["shops", "gear", "pc", "setup", "games", "drinks", "reach"], CATS,
 en: { slug: "creator-affiliate-programs/gaming", nav: "Gaming creators",
   card: "Headsets, mice, PC parts, chairs, games and energy drinks: Logitech G, Razer, NZXT, Secretlab, GOG and more.",
   title: "Affiliate Programs for Gamers and Streamers: Gear, PC Parts, Games",
   desc: "Free list of affiliate programs for gaming creators and streamers: Logitech G, Razer, SteelSeries, NZXT, Secretlab, GOG, Green Man Gaming, G FUEL, Amazon and more. What each pays and where to apply.",
   h1: "Affiliate programs for gamers and streamers",
   lead: "Chat asks \"what headset is that?\" every stream. Put the answer in a link and get paid for it. Here are the programs worth applying to, sorted the way your viewers shop: gear, PC parts, setup, games and drinks.",
-  cats: { shops: "Storefronts (many brands, one sign-up)", gear: "Headsets, mice & keyboards", pc: "PC builds, parts & electronics", setup: "Chairs, desks & lighting", games: "Games & keys (authorized stores only)", drinks: "Energy drinks" },
+  cats: { reach: "Creator & sponsorship programs", shops: "Storefronts (many brands, one sign-up)", gear: "Headsets, mice & keyboards", pc: "PC builds, parts & electronics", setup: "Chairs, desks & lighting", games: "Games & keys (authorized stores only)", drinks: "Energy drinks" },
   shopsNote: "Start here. Amazon covers almost every piece of your setup with one approval. Rates on electronics are low, so add brand programs as your clicks grow.",
   stepsH: "How to set it up in one afternoon",
   steps: [
@@ -67,7 +74,7 @@ es: { slug: "es/programas-de-afiliados-para-creadores/gaming", nav: "Creadores d
   desc: "Lista gratis de programas de afiliados para creadores de gaming y streamers: Logitech G, Razer, SteelSeries, NZXT, Secretlab, GOG, Green Man Gaming, G FUEL, Amazon y más. Cuánto pagan y dónde aplicar.",
   h1: "Programas de afiliados para gamers y streamers",
   lead: "En cada stream el chat pregunta \"¿qué audífonos son esos?\". Pon la respuesta en un link y que te paguen por eso. Aquí están los programas que valen la pena, ordenados como compra tu público: equipo, piezas de PC, setup, juegos y bebidas.",
-  cats: { shops: "Tiendas (muchas marcas, un solo registro)", gear: "Audífonos, mouse y teclados", pc: "PC, piezas y electrónica", setup: "Sillas, escritorios y luces", games: "Juegos y claves (solo tiendas autorizadas)", drinks: "Bebidas energéticas" },
+  cats: { reach: "Programas para creadores y patrocinios", shops: "Tiendas (muchas marcas, un solo registro)", gear: "Audífonos, mouse y teclados", pc: "PC, piezas y electrónica", setup: "Sillas, escritorios y luces", games: "Juegos y claves (solo tiendas autorizadas)", drinks: "Bebidas energéticas" },
   shopsNote: "Empieza aquí. Amazon cubre casi todo tu setup con una sola aprobación. Las tasas en electrónica son bajas, así que agrega programas de marca conforme crezcan tus clics.",
   stepsH: "Cómo armarlo en una tarde",
   steps: [
@@ -90,7 +97,7 @@ tl: { slug: "tl/affiliate-program-para-sa-creator/gaming", nav: "Gaming creator"
   desc: "Libreng listahan ng affiliate program para sa gaming creator at streamer: Logitech G, Razer, SteelSeries, NZXT, Secretlab, GOG, Green Man Gaming, G FUEL, Amazon at iba pa. Magkano ang bayad at saan mag-apply.",
   h1: "Affiliate program para sa gamer at streamer",
   lead: "Bawat stream, tinatanong ng chat kung anong headset iyan. Ilagay ang sagot sa link at mabayaran para diyan. Narito ang mga program na sulit applyan, nakaayos ayon sa kung paano mamili ang viewers mo: gear, PC parts, setup, games at drinks.",
-  cats: { shops: "Storefront (maraming brand, isang sign-up)", gear: "Headset, mouse at keyboard", pc: "PC build, parts at electronics", setup: "Upuan, mesa at ilaw", games: "Games at keys (authorized store lang)", drinks: "Energy drink" },
+  cats: { reach: "Creator at sponsorship program", shops: "Storefront (maraming brand, isang sign-up)", gear: "Headset, mouse at keyboard", pc: "PC build, parts at electronics", setup: "Upuan, mesa at ilaw", games: "Games at keys (authorized store lang)", drinks: "Energy drink" },
   shopsNote: "Dito magsimula. Halos buong setup mo ay sakop ng Amazon sa isang approval. Mababa ang rate sa electronics, kaya magdagdag ng brand program habang lumalaki ang clicks mo.",
   stepsH: "Paano i-set up sa isang hapon",
   steps: [

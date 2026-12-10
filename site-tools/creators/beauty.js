@@ -2,9 +2,24 @@
 const { NET } = require("../creator-net.js");
 // [name, apply through, reported pay, cookie in days (null = varies / not published), link]
 const CATS = [
+  // Ways in without (or beyond) an affiliate program: brand-published pages only, never personal emails.
+  { key: "reach", items: [
+    { n: "Rare Beauty", b: ["gift", "pro"], u: "https://www.rarebeauty.com/pages/contact", note: { en: "PR and Makeup Artist Program requests go through their partnerships page. The artist program asks for an application and documents.", es: "Las solicitudes de PR y del programa para maquillistas van por su página de colaboraciones. El programa pide una solicitud y documentos.", tl: "Dumadaan sa partnerships page nila ang PR at Makeup Artist Program request. Humihingi ng application at dokumento ang artist program." } },
+    { n: "Danessa Myricks Beauty", b: ["amb", "pro"], u: "https://www.danessamyricksbeauty.com/angels", note: { en: "Angels ambassadors tag @DMB wearing the products and post regularly. DMB Pro gives approved artists 20% off.", es: "Las Angels etiquetan a @DMB usando los productos y publican seguido. DMB Pro da 20% de descuento a profesionales aprobados.", tl: "Nagta-tag ang Angels ng @DMB habang suot ang produkto at regular na nagpo-post. 20% off ang DMB Pro para sa approved na artist." } },
+    { n: "Glossier", b: ["gift"], u: "https://www.glossier.com/pages/contact-us", note: { en: "Business and partnerships: brand@glossier.com. Press: press@glossier.com.", es: "Negocios y colaboraciones: brand@glossier.com. Prensa: press@glossier.com.", tl: "Business at partnerships: brand@glossier.com. Press: press@glossier.com." } },
+    { n: "Uoma Beauty", b: ["gift"], u: "https://www.uomabeauty.com/pages/press", note: { en: "Press and marketing: press@uomabeauty.com.", es: "Prensa y marketing: press@uomabeauty.com.", tl: "Press at marketing: press@uomabeauty.com." } },
+    { n: "Tower 28", b: ["press"], u: "https://www.tower28beauty.com/pages/contact-us", note: { en: "Press: press@tower28beauty.com. They say they don't answer gifting or PR-list requests, so pitch a story or a paid idea instead.", es: "Prensa: press@tower28beauty.com. Dicen que no responden solicitudes de regalos o de lista de PR, así que mejor propón una historia o una idea pagada.", tl: "Press: press@tower28beauty.com. Sabi nila hindi sila sumasagot sa gifting o PR-list request, kaya mag-pitch ng story o paid idea." } },
+    { n: "Charlotte Tilbury Pro", b: ["pro", "aff"], u: "https://www.charlottetilbury.com/us/content/pro-program", note: { en: "30% off for accredited makeup artists and students. Create an account, then wait for manual approval.", es: "30% de descuento para maquillistas acreditados y estudiantes. Crea una cuenta y espera la aprobación manual.", tl: "30% off para accredited makeup artist at estudyante. Gumawa ng account, tapos hintayin ang manual approval." } },
+    { n: "Hourglass Pro", b: ["pro"], u: "https://www.hourglasscosmetics.com/pages/hourglass-pro-program", note: { en: "30% off for working bridal, editorial, film and TV makeup artists.", es: "30% de descuento para maquillistas que trabajan en novias, editorial, cine y TV.", tl: "30% off para nagtatrabahong bridal, editorial, film at TV makeup artist." } },
+    { n: "MAC Pro", b: ["pro"], u: "/go/macpro", note: { en: "Paid yearly membership, 18+. Bring proof of professional work.", es: "Membresía anual pagada, mayores de 18. Lleva prueba de trabajo profesional.", tl: "Bayad na taunang membership, 18+. Magdala ng patunay ng propesyonal na trabaho." } },
+    { n: "NARS PRO", b: ["pro"], u: "/go/narspro", note: { en: "US residents. Pick a tier and upload your documents. The discount is tied to your photo ID.", es: "Residentes de EE. UU. Elige un nivel y sube tus documentos. El descuento va ligado a tu identificación.", tl: "Para US resident. Pumili ng tier at mag-upload ng dokumento. Naka-link sa photo ID mo ang discount." } },
+    { n: "Make Up For Ever Pro", b: ["pro"], u: "/go/mufepro", note: { en: "Backstage Pro: apply online. Options for working artists, industry and students.", es: "Backstage Pro: aplica en línea. Hay opciones para maquillistas, industria y estudiantes.", tl: "Backstage Pro: mag-apply online. May option para sa working artist, industry at estudyante." } },
+    { n: "Bobbi Brown Pro", b: ["pro"], u: "/go/bobbibrownpro", note: { en: "Online application with photo ID and artist credentials. Students need proof of enrollment.", es: "Solicitud en línea con identificación y credenciales de maquillista. Los estudiantes necesitan prueba de inscripción.", tl: "Online application na may photo ID at credentials bilang artist. Kailangan ng estudyante ng patunay ng enrollment." } },
+    { n: "Laura Mercier Pro", b: ["pro"], u: "/go/lauramercierpro", note: { en: "40% off for pros, 25% for emerging artists and students.", es: "40% de descuento para profesionales, 25% para maquillistas que empiezan y estudiantes.", tl: "40% off para pro, 25% para emerging artist at estudyante." } },
+  ]},
   // Luxury tier
   { key: "lux_beauty", items: [
-    ["Charlotte Tilbury", "Partnerize", "~10%", 30, "https://www.charlottetilbury.com/us/charlotte-tilbury-affiliate-program"],
+    ["Charlotte Tilbury", "Partnerize", "~10%", 30, "https://www.charlottetilbury.com/us/charlotte-tilbury-affiliate-program", ["pro"]],
     ["Pat McGrath Labs", "Awin", "5–10%", 30, "https://ui.awin.com/merchant-profile/130943"],
     ["Natasha Denona", "Natasha Denona", "~10%", null, "https://natashadenona.com/pages/affiliate-program-terms-and-conditions"],
     ["Westman Atelier", "CJ", "4–5%", 45, NET.CJ],
@@ -94,6 +109,7 @@ module.exports = { key: "beauty", kit: "mua", order: ["shops", "beauty", "clothe
     { key: "luxury", cats: ["lux_beauty", "lux_fashion", "lux_shoes", "lux_jewelry"] },
     { key: "everyday", cats: ["beauty", "clothes", "shoes", "jewelry"] },
     { key: "indie", cats: ["indie_makeup", "indie_fashion", "indie_find"] },
+    { key: "reach", cats: ["reach"] },
   ],
 en: { slug: "creator-affiliate-programs/beauty", card: "Luxury, everyday and indie tiers: Charlotte Tilbury, Mytheresa, Sephora, Ulta, ILIA, Kosas, Monica Vinader and more.", nav: "Beauty creators",
   title: "Affiliate Programs for Beauty Creators: Makeup, Clothes, Shoes, Jewelry",
@@ -104,9 +120,10 @@ en: { slug: "creator-affiliate-programs/beauty", card: "Luxury, everyday and ind
     start: ["Start here", "Storefront apps: one approval, hundreds of brands across every tier below."],
     luxury: ["Luxury tier", "Build the full high-end look: luxury makeup, designer fashion, heels and bags (new and pre-owned) and fine jewelry. Fewer sales, bigger orders, so even a modest rate adds up."],
     everyday: ["Everyday favorites", "The brands your followers already buy every month. This is where most of your clicks and repeat sales come from."],
+    reach: ["Ways in beyond affiliate", "No affiliate program? Many brands still work with creators through PR gifting, ambassador programs or pro artist discounts. These are the official pages they publish."],
     indie: ["Emerging & indie", "Newer, artsy and independent brands for followers who love finding things first. Smaller brands often pay higher rates and answer creators faster."],
   },
-  cats: {
+  cats: { reach: "PR, ambassador & pro programs",
     lux_beauty: "Luxury makeup & skincare", lux_fashion: "Designer fashion", lux_shoes: "Heels & bags (new and pre-owned)", lux_jewelry: "Fine jewelry", indie_makeup: "Indie & artistry makeup", indie_fashion: "Independent designers & accessories", indie_find: "Find more small brands (creator apps)",
     beauty: "Makeup & beauty", clothes: "Clothing", shoes: "Shoes", jewelry: "Jewelry & accessories", shops: "Creator storefronts (many brands, one sign-up)" },
   shopsNote: "Start here if you're new. One approval gets you links for hundreds of brands, and the brand programs below are easier to get into once you have a storefront with clicks.",
@@ -142,9 +159,10 @@ es: { slug: "es/programas-de-afiliados-para-creadores/belleza", card: "Niveles l
     start: ["Empieza aquí", "Apps de tienda: una aprobación, cientos de marcas de todos los niveles de abajo."],
     luxury: ["Nivel lujo", "Arma el look de alta gama completo: maquillaje de lujo, moda de diseñador, tacones y bolsas (nuevos y de segunda mano) y joyería fina. Menos ventas pero pedidos más grandes, así que hasta una tasa modesta suma."],
     everyday: ["Favoritos de todos los días", "Las marcas que tu público ya compra cada mes. De aquí sale la mayoría de tus clics y compras repetidas."],
+    reach: ["Otras formas de entrar", "¿No tienen programa de afiliados? Muchas marcas igual trabajan con creadores con regalos de PR, programas de embajadores o descuentos pro. Estas son las páginas oficiales que publican."],
     indie: ["Emergentes e independientes", "Marcas nuevas, artísticas e independientes para el público que ama descubrir cosas primero. Las marcas pequeñas muchas veces pagan más y responden más rápido."],
   },
-  cats: {
+  cats: { reach: "Programas de PR, embajadores y pro",
     lux_beauty: "Maquillaje y skincare de lujo", lux_fashion: "Moda de diseñador", lux_shoes: "Tacones y bolsas (nuevos y de segunda mano)", lux_jewelry: "Joyería fina", indie_makeup: "Maquillaje indie y artístico", indie_fashion: "Diseñadores independientes y accesorios", indie_find: "Encuentra más marcas pequeñas (apps para creadores)",
     beauty: "Maquillaje y belleza", clothes: "Ropa", shoes: "Zapatos", jewelry: "Joyas y accesorios", shops: "Tiendas para creadoras (muchas marcas, un solo registro)" },
   shopsNote: "Si vas empezando, empieza aquí. Una aprobación te da links de cientos de marcas, y es más fácil entrar a los programas de marca de abajo cuando ya tienes una tienda con clics.",
@@ -180,9 +198,10 @@ tl: { slug: "tl/affiliate-program-para-sa-creator/beauty", card: "Luxury, everyd
     start: ["Dito magsimula", "Storefront app: isang approval, daan-daang brand sa bawat tier sa ibaba."],
     luxury: ["Luxury tier", "Buuin ang buong high-end look: luxury makeup, designer fashion, heels at bag (bago at pre-owned) at fine jewelry. Mas kaunti ang benta pero mas malaki ang order, kaya kahit maliit ang rate ay lumalaki."],
     everyday: ["Everyday favorites", "Mga brand na binibili na ng followers mo buwan-buwan. Dito galing ang karamihan ng clicks at paulit-ulit na benta mo."],
+    reach: ["Iba pang paraan bukod sa affiliate", "Walang affiliate program? Maraming brand ang nakikipagtulungan pa rin sa creator sa pamamagitan ng PR gifting, ambassador program o pro artist discount. Ito ang mga official page na nilalathala nila."],
     indie: ["Emerging at indie", "Bago, artsy at independent na brand para sa followers na gustong mauna sa uso. Kadalasang mas mataas ang bayad ng maliliit na brand at mas mabilis silang sumagot sa creator."],
   },
-  cats: {
+  cats: { reach: "PR, ambassador at pro program",
     lux_beauty: "Luxury makeup at skincare", lux_fashion: "Designer fashion", lux_shoes: "Heels at bag (bago at pre-owned)", lux_jewelry: "Fine jewelry", indie_makeup: "Indie at artistry makeup", indie_fashion: "Independent designer at accessories", indie_find: "Maghanap ng iba pang maliit na brand (creator app)",
     beauty: "Makeup at beauty", clothes: "Damit", shoes: "Sapatos", jewelry: "Alahas at accessories", shops: "Creator storefront (maraming brand, isang sign-up)" },
   shopsNote: "Kung bago ka, dito ka magsimula. Isang approval, may link ka na sa daan-daang brand, at mas madaling makapasok sa mga brand program sa ibaba kapag may storefront ka na na may clicks.",

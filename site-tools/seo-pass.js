@@ -28,9 +28,10 @@ const sec = `\n## Free downloads\n\nPrintable forms anyone can download for free
 llms = llms.replace(/\n## Free downloads[^]*?(?=\n## |$)/, "");
 llms = llms.includes("\n## Shop by industry") ? llms.replace("\n## Shop by industry", sec + "\n## Shop by industry") : llms + sec;
 // llms.txt: creator affiliate directory
-const CR = require("./creator.js"), U = sl => `https://xn--chismosacaf-lbb.com/${sl}/`;
+const PI = require("./pitch.js"), CR = require("./creator.js"), U = sl => `https://xn--chismosacaf-lbb.com/${sl}/`;
 const csec = `\n## Free resources for creators\n\n- [${CR.HUB.en.h1}](${U(CR.HUB.en.slug)}): ${CR.HUB.en.desc}\n` +
-  CR.NICHES.map(n => `- [${n.en.h1}](${U(n.en.slug)}): ${n.en.desc} Also in [Spanish](${U(n.es.slug)}) and [Tagalog](${U(n.tl.slug)}).`).join("\n") + "\n";
+  CR.NICHES.map(n => `- [${n.en.h1}](${U(n.en.slug)}): ${n.en.desc} Also in [Spanish](${U(n.es.slug)}) and [Tagalog](${U(n.tl.slug)}).`).join("\n") + "\n" +
+  `- [${PI.en.h1}](${U(PI.en.slug)}): ${PI.en.desc}\n`;
 llms = llms.replace(/\n## Free resources for creators[^]*?(?=\n## |$)/, "");
 llms = llms.includes("\n## Shop by industry") ? llms.replace("\n## Shop by industry", csec + "\n## Shop by industry") : llms + csec;
 fs.writeFileSync(LP, llms);

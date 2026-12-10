@@ -2,6 +2,12 @@
 const { NET } = require("../creator-net.js");
 // [name, apply through, reported pay (null = not published), cookie in days (null = varies / not published), link]
 const CATS = [
+  // Ways in without (or beyond) an affiliate program: brand-published pages only, never personal emails.
+  { key: "reach", items: [
+    { n: "Gymshark Athlete", b: ["amb"], u: "https://support.gymshark.com/en-US/article/gymshark-athlete", note: { en: "Scouted, no application form. Their yearly Gymshark66 challenge can lead to Athlete status. 18+.", es: "Los eligen ellos, no hay formulario. Su reto anual Gymshark66 puede llevar a ser atleta. Mayores de 18.", tl: "Sila ang naghahanap, walang application form. Puwedeng humantong sa Athlete status ang taunang Gymshark66 challenge nila. 18+." } },
+    { n: "Bucked Up", b: ["amb", "aff"], u: "https://help.buckedup.com/books/general-information/page/what-is-the-ambassador-program", note: { en: "Ambassador application: you get a discount code for followers and earn commission on orders that use it.", es: "Solicitud de embajador: te dan un código de descuento para tus seguidores y ganas comisión por los pedidos que lo usan.", tl: "Ambassador application: may discount code ka para sa followers at kikita ka ng commission sa order na gagamit nito." } },
+    { n: "Ghost", b: ["gift"], u: "https://help.ghostlifestyle.com/en-US/influencer-inquiry-390847", note: { en: "Influencer inquiry form. Not every request gets a reply.", es: "Formulario para influencers. No todas las solicitudes reciben respuesta.", tl: "Influencer inquiry form. Hindi lahat ng request ay sinasagot." } },
+  ]},
   { key: "shops", items: [
     ["Amazon Influencer", "Amazon", "1–4%", 1, "https://affiliate-program.amazon.com/influencers"],
     ["ShopMy", "ShopMy", "10–30%", null, "https://shopmy.us/home/creators"],
@@ -39,14 +45,14 @@ const CATS = [
   ]},
 ];
 
-module.exports = { key: "fitness", order: ["shops", "supps", "clothes", "gear", "tech"], CATS,
+module.exports = { key: "fitness", order: ["shops", "supps", "clothes", "gear", "tech", "reach"], CATS,
 en: { slug: "creator-affiliate-programs/fitness", nav: "Fitness creators",
   card: "Supplements, gym wear, home gym and wearables: Myprotein, Gymshark, Lululemon, Rogue, Garmin and more.",
   title: "Affiliate Programs for Fitness and Bodybuilding Creators",
   desc: "Free list of affiliate programs for fitness, gym and bodybuilding creators: Myprotein, Naked Nutrition, Gymshark, Lululemon, Rogue, REP, Titan, Garmin, Amazon and more. What each pays and where to apply.",
   h1: "Affiliate programs for fitness creators",
   lead: "Your followers copy your pre-workout, your lifting shoes and your home gym. Get paid when they do. Here are the programs worth applying to, sorted the way gym people shop: supplements, gym wear, equipment and wearables.",
-  cats: { shops: "Storefronts (many brands, one sign-up)", supps: "Supplements & nutrition", clothes: "Gym clothing", gear: "Equipment & home gym", tech: "Wearables & recovery" },
+  cats: { reach: "Ambassador & sponsorship programs", shops: "Storefronts (many brands, one sign-up)", supps: "Supplements & nutrition", clothes: "Gym clothing", gear: "Equipment & home gym", tech: "Wearables & recovery" },
   shopsNote: "Good for getting started, but check the math: Amazon reportedly pays about 1% on supplements and 3% on sports gear, so brand programs below usually pay more for the same sale.",
   stepsH: "How to set it up in one afternoon",
   steps: [
@@ -69,7 +75,7 @@ es: { slug: "es/programas-de-afiliados-para-creadores/fitness", nav: "Creadores 
   desc: "Lista gratis de programas de afiliados para creadores de fitness, gym y fisicoculturismo: Myprotein, Naked Nutrition, Gymshark, Lululemon, Rogue, REP, Titan, Garmin, Amazon y más. Cuánto pagan y dónde aplicar.",
   h1: "Programas de afiliados para creadores de fitness",
   lead: "Tus seguidores copian tu pre-entreno, tus tenis para levantar y tu gym en casa. Que te paguen cuando lo hacen. Aquí están los programas que valen la pena, ordenados como compra la gente del gym: suplementos, ropa, equipo y relojes.",
-  cats: { shops: "Tiendas (muchas marcas, un solo registro)", supps: "Suplementos y nutrición", clothes: "Ropa de gym", gear: "Equipo y gym en casa", tech: "Relojes y recuperación" },
+  cats: { reach: "Programas de embajadores y patrocinios", shops: "Tiendas (muchas marcas, un solo registro)", supps: "Suplementos y nutrición", clothes: "Ropa de gym", gear: "Equipo y gym en casa", tech: "Relojes y recuperación" },
   shopsNote: "Sirven para empezar, pero haz cuentas: se reporta que Amazon paga cerca de 1% en suplementos y 3% en artículos deportivos, así que los programas de marca de abajo normalmente pagan más por la misma venta.",
   stepsH: "Cómo armarlo en una tarde",
   steps: [
@@ -92,7 +98,7 @@ tl: { slug: "tl/affiliate-program-para-sa-creator/fitness", nav: "Fitness creato
   desc: "Libreng listahan ng affiliate program para sa fitness, gym at bodybuilding creator: Myprotein, Naked Nutrition, Gymshark, Lululemon, Rogue, REP, Titan, Garmin, Amazon at iba pa. Magkano ang bayad at saan mag-apply.",
   h1: "Affiliate program para sa fitness creator",
   lead: "Ginagaya ng followers mo ang pre-workout, lifting shoes at home gym mo. Mabayaran ka kapag ginawa nila iyon. Narito ang mga program na sulit applyan, nakaayos ayon sa kung paano mamili ang mga taga-gym: supplement, gym wear, equipment at wearable.",
-  cats: { shops: "Storefront (maraming brand, isang sign-up)", supps: "Supplement at nutrition", clothes: "Damit pang-gym", gear: "Equipment at home gym", tech: "Wearable at recovery" },
+  cats: { reach: "Ambassador at sponsorship program", shops: "Storefront (maraming brand, isang sign-up)", supps: "Supplement at nutrition", clothes: "Damit pang-gym", gear: "Equipment at home gym", tech: "Wearable at recovery" },
   shopsNote: "Maganda para magsimula, pero kuwentahin muna: reported na mga 1% lang ang bayad ng Amazon sa supplement at 3% sa sports gear, kaya kadalasang mas malaki ang bayad ng mga brand program sa ibaba para sa parehong benta.",
   stepsH: "Paano i-set up sa isang hapon",
   steps: [
