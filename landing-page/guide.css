@@ -8,7 +8,9 @@
 .tier-indie .tierhead{background:#3b1f5c}.tier-indie .tierhead .ftag{background:#B8F25C;color:#1a1817}.tier-indie .aff{border-top-color:#7A3FC0}.tier-indie .aff a.btn{background:#5B2A99}.tier-indie .aff .rate{color:#5B2A99}
 .badges{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0}.bdg{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:#fff;border:1px solid var(--line);white-space:nowrap}
 .bdg-aff{background:#E8F6EF;border-color:#9BD3B5}.bdg-gift{background:#FFF0F7;border-color:#F7B5D6}.bdg-amb{background:#FFF7DD;border-color:#E8C866}.bdg-pro{background:#EEF0FF;border-color:#AEB6F2}.bdg-press{background:#F1F1F1}
-.aff.reach{border-top-color:#C9962B}.aff.reach .rnote{font-size:15px;margin:10px 0 12px}.tier-reach .tierhead{background:#24473D}.tier-reach .tierhead .ftag{background:#C9962B;color:#1a1817}.aff.reach a.btn{background:#24473D}
+.aff.reach{background:#F4E6D2;border:1px solid #D9BF9C;border-top:6px dashed #B98B5E;border-radius:6px}.aff.reach .rnote{font-size:15px;margin:10px 0 12px;color:#3a2f27}.aff.reach a.btn{background:#1F2A44}
+.tier-reach .tierhead{background:linear-gradient(115deg,#E7D8FF 0%,#CDEBFF 30%,#D4FBE8 55%,#FFE3D1 80%,#F9D2F0 100%);color:#1a1817;border:1px solid #d9cde8}.tier-reach .tierhead p{color:#1a1817}
+.tier-reach .tierhead .ftag{background:#1a1817;color:#fff;border-radius:4px;outline:2px dashed #fff;outline-offset:-5px;padding:6px 14px}
 .legend{margin-top:14px}.legend summary{cursor:pointer;font-weight:700}.legend p{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .pb-types{display:grid;gap:8px;margin-bottom:14px}.pb-types label{display:flex!important;align-items:center;gap:10px;min-height:48px;border:2px solid var(--ink);border-radius:8px;padding:0 14px;margin:0;cursor:pointer}.pb-types label:has(input:checked){background:var(--ink);color:var(--bg)}
 .pb textarea{font:inherit;font-size:16px;line-height:1.5;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);width:100%;resize:vertical}.pb-out{position:sticky;top:12px}@media(max-width:900px){.pb-out{position:static}}
