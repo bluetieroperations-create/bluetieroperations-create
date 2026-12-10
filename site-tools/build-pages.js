@@ -32,8 +32,9 @@ function page(p, l) {
   const d = p[l], u = UI[l];
   const alts = LANGS.map(x => `<link rel="alternate" hreflang="${x}" href="${url(p, x)}">`).join("\n") + `\n<link rel="alternate" hreflang="x-default" href="${url(p, "en")}">`;
   const product = { "@context": "https://schema.org", "@type": "Product", "@id": url(p, l) + "#product", name: d.name, description: d.desc, url: url(p, l), inLanguage: l,
-    image: SITE + (p.image || "/og-image.png"), brand: { "@id": `${SITE}/#org` },
-    offers: { "@type": "Offer", price: p.priceNum, priceCurrency: "USD", availability: "https://schema.org/InStock", url: p.gumroad } };
+    image: SITE + (p.image || "/og-image.png"), brand: { "@type": "Brand", name: "Chismosa Media" },
+    offers: { "@type": "Offer", price: p.priceNum, priceCurrency: "USD", availability: "https://schema.org/InStock", url: p.gumroad,
+      shippingDetails: { "@type": "OfferShippingDetails", doesNotShip: true, shippingDestination: { "@type": "DefinedRegion", addressCountry: "US" } } } };
   const faq = { "@context": "https://schema.org", "@type": "FAQPage", inLanguage: l, mainEntity: d.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   const crumbs = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
     { "@type": "ListItem", position: 1, name: u.home, item: SITE + HOME[l] },
