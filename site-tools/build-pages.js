@@ -820,6 +820,8 @@ let home = fs.readFileSync(HP, "utf8");
 const pages = Object.fromEntries(P.map(p => [p.key, Object.fromEntries(LANGS.map(l => [l, `/${p[l].slug}/`]))]));
 home = home.replace(/\/\* PAGES:start[^]*?PAGES:end \*\//, `/* PAGES:start (written by site-tools/build-pages.js) */\nconst PAGES = ${JSON.stringify(pages)};\n/* PAGES:end */`);
 home = home.replace(/\/\* ABOUT:start[^]*?ABOUT:end \*\//, `/* ABOUT:start (written by site-tools/build-pages.js) */\nconst ABOUT = ${JSON.stringify(Object.fromEntries(LANGS.map(l => [l, `/${A[l].slug}/`])))};\n/* ABOUT:end */`);
+{ const lat = Object.fromEntries(LANGS.map(l => [l, { "": `/${CR.HUB[l].slug}/`, latam: `/${CR.HUB[l].slug}/#latam-philippines`, pitch: `/${PI[l].slug}/`, ...Object.fromEntries(CR.NICHES.map(n => [n.key, `/${n[l].slug}/`])) }]));
+  home = home.replace(/\/\* CRL:start[^]*?CRL:end \*\//, `/* CRL:start (written by site-tools/build-pages.js) */\nconst CRL = ${JSON.stringify(lat)};\n/* CRL:end */`); }
 home = home.replace(/\/\* PRIV:start[^]*?PRIV:end \*\//, `/* PRIV:start (written by site-tools/build-pages.js) */\nconst PRIV = ${JSON.stringify(Object.fromEntries(LANGS.map(l => [l, `/${PV[l].slug}/`])))};\n/* PRIV:end */`);
 const NAMES = { en: "English", es: "Español", tl: "Tagalog" };
 const list = LANGS.map(l => `<p lang="${l}"><b>${NAMES[l]}:</b> ${P.map(p => `<a href="/${p[l].slug}/">${esc(p[l].name)}</a>`).join(" ")}</p>`).join("");
