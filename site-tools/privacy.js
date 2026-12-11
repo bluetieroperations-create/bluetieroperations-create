@@ -4,7 +4,7 @@
 // Body items: a string is a paragraph, { h } a heading, { ul: [...] } a list. {email} becomes the contact link.
 // Update `updated` (and the text) whenever the site starts collecting something new (newsletter, analytics, ads).
 module.exports = {
-  updated: "2026-12-10",
+  updated: "2026-12-11",
   en: {
     slug: "privacy",
     nav: "Privacy",
@@ -13,7 +13,7 @@ module.exports = {
     h1: "Privacy policy",
     lead: "The short version: we don't ask for your information on this website, we don't use tracking or ad scripts, and we don't sell anything about you.",
     updatedLabel: "Last updated",
-    updatedDate: "December 10, 2026",
+    updatedDate: "December 11, 2026",
     body: [
       "This policy covers chismosacafé.com, run by Chismosa Media (\"we\", \"us\"). If you have a question, write to {email}.",
       { h: "What we collect on this website" },
@@ -21,6 +21,7 @@ module.exports = {
       { h: "What other companies see when you visit" },
       { ul: [
         "Hosting: our site is hosted by Cloudflare. Like any web host, it handles basic technical details of each visit (such as your IP address and browser type) to deliver the page and protect the site from attacks.",
+        "Country welcome: our home page asks Cloudflare which country you are visiting from (worked out from your IP address) so it can show a welcome for visitors in Latin America or the Philippines. This happens in your browser, and we don't store it.",
         "Fonts: our pages load a font from Google Fonts, so Google receives your IP address and browser details when the font downloads.",
         "Links you click: when you open Gumroad, Instagram, a brand or an affiliate program from our site, that company's own privacy policy applies.",
       ] },
@@ -54,7 +55,7 @@ module.exports = {
     h1: "Política de privacidad",
     lead: "En pocas palabras: no te pedimos información en este sitio, no usamos scripts de rastreo ni de anuncios y no vendemos nada sobre ti.",
     updatedLabel: "Última actualización",
-    updatedDate: "10 de diciembre de 2026",
+    updatedDate: "11 de diciembre de 2026",
     body: [
       "Esta política cubre chismosacafé.com, administrado por Chismosa Media (\"nosotros\"). Si tienes una pregunta, escríbenos a {email}.",
       { h: "Lo que recopilamos en este sitio" },
@@ -62,6 +63,7 @@ module.exports = {
       { h: "Lo que ven otras empresas cuando nos visitas" },
       { ul: [
         "Hosting: nuestro sitio está alojado en Cloudflare. Como cualquier servicio de hosting, maneja datos técnicos básicos de cada visita (como tu dirección IP y tu tipo de navegador) para mostrar la página y proteger el sitio contra ataques.",
+        "Bienvenida por país: nuestra página de inicio le pregunta a Cloudflare desde qué país nos visitas (según tu dirección IP) para mostrar una bienvenida a visitantes de Latinoamérica o Filipinas. Esto pasa en tu navegador y no lo guardamos.",
         "Tipografía: nuestras páginas cargan una fuente de Google Fonts, así que Google recibe tu dirección IP y datos de tu navegador cuando se descarga.",
         "Enlaces en los que haces clic: cuando abres Gumroad, Instagram, una marca o un programa de afiliados desde nuestro sitio, aplica la política de privacidad de esa empresa.",
       ] },
@@ -95,7 +97,7 @@ module.exports = {
     h1: "Privacy policy",
     lead: "Sa madaling salita: hindi kami humihingi ng impormasyon mo sa website na ito, hindi kami gumagamit ng tracking o ad script, at hindi namin ibinebenta ang anumang tungkol sa iyo.",
     updatedLabel: "Huling update",
-    updatedDate: "Disyembre 10, 2026",
+    updatedDate: "Disyembre 11, 2026",
     body: [
       "Saklaw ng policy na ito ang chismosacafé.com, na pinapatakbo ng Chismosa Media (\"kami\"). Kung may tanong ka, sumulat sa {email}.",
       { h: "Ano ang kinokolekta namin sa website na ito" },
@@ -103,6 +105,7 @@ module.exports = {
       { h: "Ano ang nakikita ng ibang kumpanya kapag bumisita ka" },
       { ul: [
         "Hosting: naka-host ang site namin sa Cloudflare. Gaya ng kahit anong web host, hinahawakan nito ang mga basic na teknikal na detalye ng bawat bisita (tulad ng IP address at uri ng browser mo) para maipakita ang page at maprotektahan ang site laban sa atake.",
+        "Welcome ayon sa bansa: tinatanong ng home page namin sa Cloudflare kung saang bansa ka bumibisita (batay sa IP address mo) para magpakita ng welcome sa mga bisita mula sa Latin America o Pilipinas. Nangyayari ito sa browser mo, at hindi namin ito sine-save.",
         "Font: naglo-load ang mga page namin ng font mula sa Google Fonts, kaya natatanggap ng Google ang IP address at detalye ng browser mo kapag nada-download ang font.",
         "Mga link na kini-click mo: kapag binuksan mo ang Gumroad, Instagram, isang brand o affiliate program mula sa site namin, ang sariling privacy policy ng kumpanyang iyon ang masusunod.",
       ] },
