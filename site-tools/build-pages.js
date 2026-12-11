@@ -6,6 +6,7 @@ const P = require("./products.js");
 const A = require("./about.js");
 const TL = require("./tool.js");
 const CR = require("./creator.js");
+const RG = require("./creators/regions.js");
 const PI = require("./pitch.js");
 const MY = require("./my-links.js");
 const PV = require("./privacy.js");
@@ -143,7 +144,8 @@ const CSS = `.affcat{margin:34px 0 0}.affcat h2{margin-bottom:6px}.affgrid{displ
 .tier-indie .tierhead{background:#3b1f5c}.tier-indie .tierhead .ftag{background:#B8F25C;color:#1a1817}.tier-indie .aff{border-top-color:#7A3FC0}.tier-indie .aff a.btn{background:#5B2A99}.tier-indie .aff .rate{color:#5B2A99}
 .badges{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0}.bdg{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:#fff;border:1px solid var(--line);white-space:nowrap}
 .bdg-aff{background:#E8F6EF;border-color:#9BD3B5}.bdg-gift{background:#FFF0F7;border-color:#F7B5D6}.bdg-amb{background:#FFF7DD;border-color:#E8C866}.bdg-pro{background:#EEF0FF;border-color:#AEB6F2}.bdg-press{background:#F1F1F1}
-.aff.reach{background:#F4E6D2;border:1px solid #D9BF9C;border-top:6px dashed #B98B5E;border-radius:6px}.aff.reach .rnote{font-size:15px;margin:10px 0 12px;color:#3a2f27}.aff.reach a.btn{background:#1F2A44}
+.aff.reach{background:#F4E6D2;border:1px solid #D9BF9C;border-top:6px dashed #B98B5E;border-radius:6px}.aff.aff .rnote{font-size:15px;margin:10px 0 12px;color:#3a2f27}
+.reach .rnote{font-size:15px;margin:10px 0 12px;color:#3a2f27}.aff.reach a.btn{background:#1F2A44}
 .tier-reach .tierhead{background:linear-gradient(115deg,#E7D8FF 0%,#CDEBFF 30%,#D4FBE8 55%,#FFE3D1 80%,#F9D2F0 100%);color:#1a1817;border:1px solid #d9cde8}.tier-reach .tierhead p{color:#1a1817}
 .tier-reach .tierhead .ftag{background:#1a1817;color:#fff;border-radius:4px;outline:2px dashed #fff;outline-offset:-5px;padding:6px 14px}
 .legend{margin-top:14px}.legend summary{cursor:pointer;font-weight:700}.legend p{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -668,6 +670,11 @@ ${nav}
 <section class="band panel"><div class="wrap">
   <h2>${esc(H.pick)}</h2>
   ${nicheCards(l)}
+</div></section>
+<section class="band" id="latam-philippines"><div class="wrap">
+  <h2>${esc(RG.text[l].h)}</h2>
+  <p>${esc(RG.text[l].p)}</p>
+  ${RG.cats.map(c => `<h3 class="affcat">${esc(RG.text[l].cats[c.key])}</h3><div class="affgrid">${c.items.map(it => `<div class="aff"><b>${esc(it.n)}</b><p class="rnote">${esc(it.note[l])}</p>${it.u ? `<a class="btn" href="${joinUrl(it.n, it.u)}" rel="sponsored noopener" target="_blank" aria-label="${esc(RG.text[l].apply)}: ${esc(it.n)}">${esc(RG.text[l].apply)} →</a>` : ""}</div>`).join("")}</div>`).join("")}
 </div></section>
 <section class="band"><div class="wrap">
   <h2>${esc(H.readyH)}</h2>
