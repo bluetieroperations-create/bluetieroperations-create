@@ -2,3 +2,4 @@ products/
 
 # Cloudflare local dev cache
 .wrangler/
+video-tools/models/
