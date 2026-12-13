@@ -7,6 +7,7 @@ const A = require("./about.js");
 const TL = require("./tool.js");
 const CR = require("./creator.js");
 const RG = require("./creators/regions.js");
+const OURS = require("./creators/ours.js");
 const PI = require("./pitch.js");
 const MY = require("./my-links.js");
 const PV = require("./privacy.js");
@@ -166,7 +167,7 @@ body.n-gaming{--acc:#2F5BEA;--acc2:#1E3FB0;--accbg:light-dark(#EAF0FF,#141c33)}
 .bundlebox img{width:100%;height:auto;border-radius:6px;display:block}.bundlebox h3{margin:6px 0 8px;color:var(--bg);font-size:1.4rem}.bundlebox p{margin:0 0 12px}
 .bundlebox .tag{display:inline-block;background:var(--claret);color:#fff;border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}.bundlebox s{opacity:.7}
 @media(max-width:600px){.bundlebox{grid-template-columns:1fr}.bundlebox img{max-width:320px}}
-.probox{margin-top:22px;border:2px solid var(--acc);border-radius:12px;padding:20px 22px;background:var(--accbg)}.probox h3{margin:0 0 10px;color:var(--acc2)}.procols{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}.probox ul{list-style:none;padding:0;margin:6px 0 10px}.probox li{padding:4px 0}.probox a{color:var(--acc2);font-weight:700}@media(max-width:600px){.procols{grid-template-columns:1fr}}
+.probox{margin-top:22px;border:2px solid var(--acc);border-radius:12px;padding:20px 22px;background:var(--accbg)}.probox h3{margin:0 0 10px;color:var(--acc2)}.procols{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}.probox ul{list-style:none;padding:0;margin:6px 0 10px}.probox li{padding:4px 0}.probox a{color:var(--acc2);font-weight:700}.probox a.btn{color:#fff}@media(max-width:600px){.procols{grid-template-columns:1fr}}
 .thanks{margin:18px 0 0;padding:14px 18px;border-left:5px solid #C9962B;background:#F3F8F5;border-radius:0 12px 12px 0;color:#24473D;font-size:1.05rem;line-height:1.5}.thanks b{display:block;font-size:1.2rem;margin-bottom:4px}
 .freebox{background:#990f3d;color:#fff;border-radius:14px;padding:22px;box-shadow:0 12px 30px rgba(153,15,61,.3)}.freebox p{color:#fff}
 .freebox .ftag{display:inline-block;background:#fff;color:#990f3d;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:3px 12px;font-size:13px;margin:0 0 10px}
@@ -676,6 +677,11 @@ ${nav}
   <h2>${esc(H.pick)}</h2>
   ${nicheCards(l)}
 </div></section>
+${OURS.live ? `<section class="band" id="earn-with-us"><div class="wrap"><div class="probox">
+  <h2>${esc(OURS[l].h)}</h2>
+  <p>${esc(OURS[l].p)}</p>
+  <p><a class="btn" href="${OURS.url}" target="_blank" rel="noopener">${esc(OURS[l].btn)} →</a></p>
+</div></div></section>` : ""}
 <section class="band" id="latam-philippines"><div class="wrap">
   <h2>${esc(RG.text[l].h)}</h2>
   <p>${esc(RG.text[l].p)}</p>
