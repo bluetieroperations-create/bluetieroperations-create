@@ -128,7 +128,7 @@ details p{color:var(--soft);font-size:16px}
 .freezone{background:#990f3d;color:#fff}.freezone h2,.freezone h3,.freezone .lead,.freezone .points li{color:#fff}
 .freezone .freecard{background:#fff5f2;color:#1a1817;border-radius:12px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.25)}.freezone .freecard .small{color:#5a4f4b}.freezone .freecard .freemore a{color:#990f3d}
 .freetag{display:inline-block;background:#fff;color:#990f3d;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:4px 14px;margin:0 0 10px;font-size:14px}
-.fzh{font-size:clamp(34px,5vw,54px);margin:0 0 8px}.freezone .audit{margin-top:32px;padding-top:28px;border-top:1px solid rgba(255,255,255,.3)}.freezone .audit h2{font-size:clamp(26px,3vw,34px)}.freezone .fzsub{margin:40px 0 6px}.fzmore{margin:30px 0 0;font-size:18px;line-height:1.5}.fzmore a{color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap}.fzmore small{display:block;opacity:.85;font-size:14px;margin-top:4px}
+.fzh{font-size:clamp(34px,5vw,54px);margin:0 0 8px}.freezone .audit{margin-top:32px;padding-top:28px;border-top:1px solid rgba(255,255,255,.3)}.freezone .audit h2{font-size:clamp(26px,3vw,34px)}.freezone .fzsub{margin:40px 0 6px}.paidl{display:block;font-size:12.5px;font-weight:700;color:#990f3d;margin:1px 0 2px}.fzmore{margin:30px 0 0;font-size:18px;line-height:1.5}.fzmore a{color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap}.fzmore small{display:block;opacity:.85;font-size:14px;margin-top:4px}
 .fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:16px}
 .fcard{position:relative;display:flex;flex-direction:column;background:#fff5f2;color:#1a1817;border-radius:12px;overflow:hidden;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.2);transition:transform .15s}
 .fcard:hover{transform:translateY(-4px)}.fcard img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;object-position:top;border-bottom:1px solid #e8bfb4;display:block}
@@ -457,7 +457,7 @@ const CONFIG = {
     book:  {en:"", es:"", tl:""}      // en and es: Amazon; tl: Google Play Books
   },
   ref: {                              // your referral links, as you get approved
-    ghl:"/go/ghl", skool:"/go/skool", capcut:"https://capcutaffiliateprogram.pxf.io/aN73GM", mailerlite:"", activecampaign:"", klaviyo:"",
+    ghl:"https://www.gohighlevel.com/?fp_ref=chismosacafe", skool:"/go/skool", capcut:"https://capcutaffiliateprogram.pxf.io/aN73GM", mailerlite:"", activecampaign:"", klaviyo:"",
     pandadoc:"", betterproposals:"", notion:"", canva:"", quickbooks:"", wave:"", gumroad:""
   }
 };
@@ -472,6 +472,7 @@ const GUIDES = [                    // grouped by goal; each group is a row of c
 
 /* English for script-drawn parts */
 const EN = {
+  paidLink:"Paid link: we earn a commission if you buy",
   routeAria:"The system the guides teach: TikTok gets you noticed, Meta turns interest into leads, email follows up until they book",
   stops:[["TikTok Ads","Gets you noticed"],["Meta Ads","Turns interest into leads"],["Email","Follows up for you"],["Booked","A paying customer"]],
   groups:{new:{h:"New: fresh from the café", p:"Our newest kits, and a logo with a secret."}, get:{h:"Get customers", p:"Ads, email and Google reviews that bring people to your door."}, run:{h:"Run your business", p:"Look professional and keep customers coming back."}, all:{h:"Save with the bundle", p:"Everything together, or the whole system as a book."}},
@@ -529,7 +530,7 @@ const T = {
     fName:"Nombre", fEmail:"Email", fLang:"Idioma", fSubmit:"Quiero la guía gratis",
     fMoreH:"También gratis:", fMore:"Generador de código QR con tu logo + letrero de Wi-Fi",
     fNote:"Gratis en Gumroad: escribe $0 y tu email, y los 3 PDFs llegan al momento. También te avisaremos por email cuando salga una guía nueva. Puedes darte de baja cuando quieras.",
-    toolsH:"Herramientas que usan las guías", toolsLead:"El software que las guías te enseñan a usar. Muchas tienen planes gratis para empezar.",
+    paidLink:"Enlace pagado: ganamos una comisión si compras", toolsH:"Herramientas que usan las guías", toolsLead:"El software que las guías te enseñan a usar. Muchas tienen planes gratis para empezar.",
     disc:"Algunos enlaces de arriba y dentro de las guías son de afiliado. Si te registras con ellos, podemos recibir una comisión sin costo extra para ti. Solo incluimos herramientas que las guías realmente usan.",
     faqH:"Preguntas",
     q1:"¿Es una suscripción?", a1:"No. Cada guía se paga una sola vez. Descargas el PDF y es tuyo.",
@@ -597,7 +598,7 @@ const T = {
     fName:"Pangalan", fEmail:"Email", fLang:"Wika", fSubmit:"Kunin ang libreng guide",
     fMoreH:"Libre rin:", fMore:"QR code maker na may logo mo + Wi-Fi sign",
     fNote:"Libre sa Gumroad: ilagay ang $0 at ang email mo, at darating agad ang 3 PDF. Mag-e-email din kami kapag may bagong guide. Puwede kang mag-unsubscribe kahit kailan.",
-    toolsH:"Mga tool na ginagamit ng mga guide", toolsLead:"Ang software na itinuturo ng mga guide. Marami ang may libreng plan para makapagsimula.",
+    paidLink:"Paid link: kumikita kami ng komisyon kapag bumili ka", toolsH:"Mga tool na ginagamit ng mga guide", toolsLead:"Ang software na itinuturo ng mga guide. Marami ang may libreng plan para makapagsimula.",
     disc:"Ang ilang link sa itaas at sa loob ng mga guide ay affiliate links. Kung mag-sign up ka gamit ang mga ito, maaari kaming kumita ng komisyon nang walang dagdag na bayad sa iyo. Isinasama lang namin ang mga tool na talagang ginagamit sa mga guide.",
     faqH:"Mga tanong",
     q1:"Subscription ba ito?", a1:"Hindi. Isang beses lang ang bayad sa bawat guide. I-download mo ang PDF at sa iyo na ito.",
@@ -744,7 +745,8 @@ const renderTools = () => {
   document.getElementById("toolList").innerHTML = TOOLS.map((grp, i) =>
     `<div><h3>${esc(cats.at(i))}</h3><ul>${grp.map(t => {
       const r = (t.k && CONFIG.ref[t.k]) || "";
-      return `<li><a href="${esc(r || t.s)}" target="_blank" rel="${r ? "sponsored noopener" : "noopener"}">${esc(t.n)}</a><span>${esc(uses[t.id])}</span></li>`;
+      const paid = r && /^https?:/.test(r) ? `<small class="paidl">${esc(str("paidLink"))}</small>` : "";
+      return `<li><a href="${esc(r || t.s)}" target="_blank" rel="${r ? "sponsored noopener" : "noopener"}">${esc(t.n)}</a>${paid}<span>${esc(uses[t.id])}</span></li>`;
     }).join("")}</ul></div>`).join("");
 };
 
