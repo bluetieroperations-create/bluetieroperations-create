@@ -1,7 +1,7 @@
 // "Promote our guides" card on the creator hub: Chismosa Media's own Gumroad affiliate sign-up form.
 module.exports = {
   url: "https://bluetier.gumroad.com/affiliates",
-  live: false, // set to true once the sign-up link above opens a form (it showed Gumroad 404 on 2026-12-13)
+  live: true,
   en: { h: "Earn 30% promoting our guides",
     p: "Like our guides? Join the Chismosa Media affiliate program on Gumroad. You earn 30% of every sale of our 12 paid kits and bundles (less your share of Gumroad's fees), in English, Spanish and Tagalog. Your link counts for 30 days after each click. We review every request.",
     btn: "Apply to be our affiliate" },
