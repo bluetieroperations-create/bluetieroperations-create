@@ -127,7 +127,7 @@ ${d.feature ? `<section class="band psst"><div class="wrap psstwrap">
 </div></section>
 </main>
 <footer class="band"><div class="wrap foot">
-  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p>${esc(u.disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a> · ${privLink(l)}</p></div>
+  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p>${esc(u.disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="https://www.tiktok.com/@chismosa.media" rel="me noopener">TikTok</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a> · ${privLink(l)}</p></div>
   <div><p><b>${esc(u.all)}</b></p><ul>${allLinks}</ul></div>
 </div></footer>
 </body>
@@ -328,7 +328,7 @@ ${ld(pg)}
 </div></article>
 </main>
 <footer class="band"><div class="wrap foot">
-  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p>${esc(u.disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · ${mail} · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a> · ${privLink(l)}</p></div>
+  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p>${esc(u.disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · ${mail} · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="https://www.tiktok.com/@chismosa.media" rel="me noopener">TikTok</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a> · ${privLink(l)}</p></div>
   <div><p><b>${esc(u.all)}</b></p><ul>${allLinks}</ul></div>
 </div></footer>
 </body>
@@ -445,7 +445,7 @@ ${ld(faq)}
 </div></section>
 </main>
 <footer class="band"><div class="wrap foot">
-  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a> · ${privLink(l)}</p></div>
+  <div><p><b>Chismosa Media</b></p><p>${esc(u.tag)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="https://www.tiktok.com/@chismosa.media" rel="me noopener">TikTok</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a> · ${privLink(l)}</p></div>
   <div><p><b>${esc(u.all)}</b></p><ul>${allLinks}</ul></div>
 </div></footer>
 <script>window.QM_TEXT = ${JSON.stringify(t).replace(/</g, "\\u003c")};</script>
@@ -499,7 +499,7 @@ const navFoot = (l, switcher) => [`<nav aria-label="Main"><div class="wrap">
   <a class="l" href="${HOME[l]}#guides">${esc(UI[l].all)}</a>
   <div class="langs" role="group" aria-label="${esc(UI[l].lang)}">${switcher}</div>
 </div></nav>`, `<footer class="band"><div class="wrap foot">
-  <div><p><b>Chismosa Media</b></p><p>${esc(UI[l].tag)}</p><p>${esc(UI[l].disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a> · <a href="/${CR.HUB[l].slug}/">${esc(CR.HUB[l].nav)}</a> · ${privLink(l)}</p></div>
+  <div><p><b>Chismosa Media</b></p><p>${esc(UI[l].tag)}</p><p>${esc(UI[l].disc)}</p><p><a href="${HOME[l]}">${DISPLAY}</a> · <a href="mailto:hola@xn--chismosacaf-lbb.com">hola@chismosacafé.com</a> · <a href="https://www.instagram.com/chismosa.media/" rel="me noopener">Instagram</a> · <a href="https://www.tiktok.com/@chismosa.media" rel="me noopener">TikTok</a> · <a href="/${A[l].slug}/">${esc(A[l].nav)}</a> · <a href="/${CR.HUB[l].slug}/">${esc(CR.HUB[l].nav)}</a> · ${privLink(l)}</p></div>
   <div><p><b>${esc(IN.HUB[l].nav)}</b></p><ul>${IN.IND.map(i => `<li><a href="/${i[l].slug}/">${esc(i[l].nav)}</a></li>`).join("")}</ul></div>
 </div></footer>
 </body>
