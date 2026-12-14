@@ -53,7 +53,8 @@ Watching v1 back, it sounded read-aloud. What we changed:
 5. **Uneven pauses, not a metronome.** v1 paused ~1 s after every sentence. Now each line is spoken in one take (FLOW = True), short beats inside a thought, and a longer `"pause"` only where the topic turns.
 6. **Screen text is a caption, not the script.** A few words per slide that match what's being said.
 7. **Check it:** transcribe the voice with faster-whisper and look at the gaps (aim for 0.3-1.0 s, varied).
-8. **Background music:** `make_music.py out.wav <seconds>` writes an original upbeat loop (F major, 112 BPM), made in code,
+8. **Background music:** (dreamy "backrooms but hopeful" option: `make_music_dreamy.py out.wav <seconds>`, 82 BPM, maj7 pads, light hum and echo)
+   Upbeat option: `make_music.py out.wav <seconds>` writes an original upbeat loop (F major, 112 BPM), made in code,
    so there's nothing to license. Mix it about 15 dB under the voice and duck it while she talks:
    `ffmpeg -i voice.wav -i music.wav -filter_complex "[1:a]volume=0.16,highpass=f=60[m];[m][0:a]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[d];[0:a][d]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5" mixed.wav`
 9. **Tagalog:** the voice mispronounces it. Leave language names out of the voiceover (put them in the caption) until we fix it.
