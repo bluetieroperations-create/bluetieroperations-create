@@ -39,7 +39,9 @@ case study and a future guide (no income claims). Budget: $0 (no paid ads).
 - Dec 14 00:15 UTC: Instagram Reel, scan-to-pay (Zazzle paid link disclosed, AI label).
 - Dec 14: Instagram Reel, free templates (media id 18140755501737931, AI label). Video:
   landing-page/media/free-templates-reel-en.mp4; script video-tools/scripts/free-templates-en.json.
-- Dec 15 idea: something different (real-life clip of a printed template, carousel, Story poll, or ES version).
+- Dec 14 (US Pacific): Instagram Reel, MUA Creator Kit v4 (music only, original music from
+  video-tools/make_music.py, AI label; media id 18035380973862994). Video: landing-page/media/mua-kit-reel.mp4.
+- Next idea: something different (real-life clip of a printed template, carousel, Story poll, or ES version).
 
 ## Side track: ads work for clients
 User wants to learn Google/Meta Ads by running ads for clients (client pays ad spend).
