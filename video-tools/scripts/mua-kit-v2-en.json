@@ -1,8 +1,16 @@
-["Okay, makeup artists. Be honest with me.",
+[
+ "Okay, makeup artists. Be honest with me.",
  "You finish a full glam, you're tired, and your phone lights up. How much for my wedding?",
- {"t": "Then a brand slides in, offering free product for a post. And you're not sure what to say.", "pause": 0.75},
+ {
+  "t": "Then a brand slides in, offering free product for a post. And you're not sure what to say.",
+  "pause": 0.75
+ },
  "So we made Booked and Posted. It's the business side of makeup, in one place.",
  "There's a photo release, so clients can say yes to being posted. Plus price lists for brides and brands.",
  "You get replies to copy for that how much question, and a plan that turns one client into a week of posts.",
- {"t": "It comes in English, Spanish, and Tagalog. And the photo release? That part's free.", "pause": 0.7},
- "Find it on chismosa café dot com. The link's in my bio."]
+ {
+  "t": "Oh, and the photo release? That part's free.",
+  "pause": 0.7
+ },
+ "Find it on chismosa café dot com. The link's in my bio."
+]
