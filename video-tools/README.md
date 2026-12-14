@@ -43,3 +43,13 @@ python3 video-tools/encode_slides.py path/to/slide durs.json voice.wav "products
 ```
 
 Slides are 1080x1920 PNGs named `slide0.png`, `slide1.png`, … (one per script line). Finished videos go in `products/` (not committed).
+
+## Lessons from the MUA Creator Kit Reel (Dec 15, 2026)
+Watching v1 back, it sounded read-aloud. What we changed:
+1. **No lists read out loud.** "A media kit, brand emails, pro discounts, and..." sounds like a menu. Pick 2-3 highlights; the caption carries the full list.
+2. **Every sentence has a verb.** Fragments ("A photo release, so you can post...") get flat, odd intonation from the voice.
+3. **Tell one small story first.** A real moment ("your phone lights up at 11 PM: how much for my wedding?") before the product.
+4. **Avoid words the voice can split.** "If you do makeup" was heard as "if you make up". Rephrase ("Okay, makeup artists").
+5. **Uneven pauses, not a metronome.** v1 paused ~1 s after every sentence. Now each line is spoken in one take (FLOW = True), short beats inside a thought, and a longer `"pause"` only where the topic turns.
+6. **Screen text is a caption, not the script.** A few words per slide that match what's being said.
+7. **Check it:** transcribe the voice with faster-whisper and look at the gaps (aim for 0.3-1.0 s, varied).

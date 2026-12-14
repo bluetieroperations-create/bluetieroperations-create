@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Chismosa house voiceover: Kokoro "af_heart", calm pace, steady flow, warm room sound.
 Usage: python chismosa_voice.py scripts/<name>.json out.wav durations.json
-The script JSON is a list of lines, one per slide. Each line is 1-3 short sentences.
+The script JSON is a list of lines, one per slide. Each line is 1-3 short sentences,
+or {"t": "...", "pause": 0.8} to hold longer (or shorter) after that line.
 Writes the mixed voiceover (44.1 kHz stereo) and the slide durations (seconds) for encode_slides.py.
 Settings below are the approved "house voice" (Dec 13, 2026). Change only on purpose."""
 import json, re, random, subprocess, sys, os
@@ -11,8 +12,9 @@ from kokoro_onnx import Kokoro
 MODELS = os.environ.get("KOKORO_DIR", os.path.join(os.path.dirname(__file__), "models"))
 VOICE = "af_heart"                 # Kokoro v1.0, Apache-2.0
 SPEEDS = [0.95, 0.97, 0.99, 1.0]   # each sentence picks one: natural, uneven pace
-SENT = 0.42                        # pause between sentences (+ -0.04..+0.06 jitter)
-LINE = 0.62                        # extra hold at the end of each slide
+SENT = 0.42                        # pause between sentences, only for long lines that must be split
+LINE = 0.45                        # default hold after each line; a line can set its own with {"t": ..., "pause": s}
+FLOW = True                        # Dec 15: speak each line in ONE take, so sentences flow like real speech
 LEAD = 0.6                         # silence before the first word
 TRANS = 0.4                        # slide transition length (must match encode_slides.py)
 SR = 24000
@@ -38,14 +40,17 @@ def main(script, out, durs_out, seed=3):
     tmp = out + ".parts"; os.makedirs(tmp, exist_ok=True)
     durs, parts = [], []
     for i, t in enumerate(lines):
+        hold = LINE
+        if isinstance(t, dict): hold = t.get("pause", LINE); t = t["t"]
         sents = [s.strip() for s in re.findall(r"[^.?!]+[.?!]+", t)] or [t]
+        if FLOW and len(tok.phonemize(t, "en-us")) < 400: sents = [t]
         buf = []
         for s in sents:
             buf += [say(s, random.choice(SPEEDS)), np.zeros(int(SR * (SENT + random.uniform(-0.04, 0.06))), np.float32)]
         a = np.concatenate(buf[:-1]); f = int(0.02 * SR)
         a[:f] *= np.linspace(0, 1, f); a[-f:] *= np.linspace(1, 0, f)
         p = os.path.join(tmp, f"{i}.wav"); sf.write(p, a, SR)
-        durs.append(round(len(a) / SR + LINE, 2)); parts.append(p)
+        durs.append(round(len(a) / SR + hold, 2)); parts.append(p)
     durs[0] = round(durs[0] + LEAD, 2); durs[-1] = round(durs[-1] + 1.0, 2)
     inp, f, start = [], [], 0
     for i, p in enumerate(parts):
