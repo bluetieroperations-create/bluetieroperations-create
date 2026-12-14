@@ -20,3 +20,29 @@
 - Google review sign voiceover Reel (EN), one day after the scan-to-pay Reel.
 - Instagram cleanup: delete duplicate posts (review steps, tax set-aside, 3 texts) and caption
   the blank Dec 9 06:10 carousel (ask first).
+
+## How Chismosa connects (light omnichannel plan, decided Dec 14, 2026)
+Not full omnichannel yet (0 TikTok followers, Instagram posts reach 0-7). A few channels that hand people to each other:
+- Get found: Instagram Reels + TikTok. Same video on both, one post a day per platform.
+- Hub: chismosacafé.com. Every post points here (free templates, guides, EN/ES/TL).
+- Keep them: Gumroad emails to followers and buyers (free, built in). Drafts only; the user sends them.
+- Sell: Gumroad checkout.
+- Later, #3: Pinterest (pins for each free template, EN + ES). Add it once Instagram or TikTok
+  reliably reaches a few hundred people per post.
+- Skip for now: Facebook Page, YouTube, X, LinkedIn, Threads.
+Rules: one message, look and voice everywhere; every channel leads to the next
+(video -> site -> free template -> email -> paid kit); EN/ES/TL on every channel.
+Track real weekly numbers (views, site visits, downloads, sales) in a sheet: it becomes the
+case study and a future guide (no income claims). Budget: $0 (no paid ads).
+
+## Posted so far
+- Dec 14 00:15 UTC: Instagram Reel, scan-to-pay (Zazzle paid link disclosed, AI label).
+- Dec 14: Instagram Reel, free templates (media id 18140755501737931, AI label). Video:
+  landing-page/media/free-templates-reel-en.mp4; script video-tools/scripts/free-templates-en.json.
+- Dec 15 idea: something different (real-life clip of a printed template, carousel, Story poll, or ES version).
+
+## Side track: ads work for clients
+User wants to learn Google/Meta Ads by running ads for clients (client pays ad spend).
+Step 1: free Google Ads Search certification on Skillshop (75 min exam, 80% to pass, valid 1 year).
+Claude tutors and quizzes; the user takes the exam alone (no AI during the exam).
+Step 2: EN/ES "I'll run your ads" offer + outreach message to local businesses.
