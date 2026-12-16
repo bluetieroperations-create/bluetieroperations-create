@@ -41,6 +41,13 @@ case study and a future guide (no income claims). Budget: $0 (no paid ads).
   landing-page/media/free-templates-reel-en.mp4; script video-tools/scripts/free-templates-en.json.
 - Dec 14 (US Pacific): Instagram Reel, MUA Creator Kit v4 (music only, original music from
   video-tools/make_music.py, AI label; media id 18035380973862994). Video: landing-page/media/mua-kit-reel.mp4.
+- Dec 14 19:48 UTC: TikTok, "Rejected by Etsy" lessons (posted by the user by hand).
+- Dec 16 15:17 UTC: Instagram Reel, "We got rejected by Etsy" lessons (scheduled post; it ran late
+  after a session restart; AI label; media id 18138855961812272,
+  https://www.instagram.com/reel/DhA56poBF-L/). Video: landing-page/media/etsy-lessons-reel.mp4.
+  The Windsor call timed out but posted once (checked recent media before any retry).
+- TikTok test A (Canva Type Pop visuals + Kokoro voice 1 af_heart or 9 af_aoede, plain, music
+  under; no spoken brand/website: the voice mispronounces "Chismosa"). Files in products/.
 - Next idea: something different (real-life clip of a printed template, carousel, Story poll, or ES version).
 
 ## Side track: ads work for clients
